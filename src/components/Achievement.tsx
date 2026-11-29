@@ -1,225 +1,397 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { ChevronLeft, ChevronRight, X, Maximize2 } from 'lucide-react';
 import { SectionHeader } from './SectionHeader';
 import actionPlanSolo from '../assets/action-plan-solo.jpg';
 import actionPlanTeam from '../assets/action-plan-team.jpg';
-import badmintonAction from '../assets/badminton-action.jpg';
 import badmintonCert from '../assets/badminton-cert.jpg';
+import badmintonJump from '../assets/badminton-jump.jpg';
+import badmintonAction from '../assets/badminton-action.jpg';
 
-const achievements = [
+interface AchievementGroup {
+  id: string;
+  number: string;
+  badge: string;
+  place: string;
+  title: string;
+  org: string;
+  year: string;
+  description: string;
+  focus: string;
+}
+
+interface AchievementSlide {
+  id: string;
+  groupIndex: number;
+  src: string;
+  alt: string;
+  caption: string;
+  objectPosition: string;
+}
+
+const ACHIEVEMENT_GROUPS: AchievementGroup[] = [
   {
+    id: 'action-plan',
     number: '01',
-    badge: 'National Academic & Strategic Recognition',
+    badge: 'National Academic Competition',
     place: '1st Place',
     title: 'Action Plan Competition',
-    org: 'Representing Maranatha Christian University',
-    venue: 'Universitas Kristen Duta Wacana (UKDW) — Yogyakarta',
+    org: 'Maranatha Christian University · UKDW Yogyakarta',
     year: '2025',
     description:
-      'Won 1st Place in an Action Plan Competition while representing Maranatha Christian University at UKDW. Contributed as the team\'s content planner and website developer — responsible for crafting the content strategy, structuring the action plan narrative, and building the project\'s website.',
-    tags: ['Content Planning', 'Website Development', 'Visual Communication', 'Team Collaboration', 'Strategic Action Plan', 'Creative Direction'],
-    photos: [
-      { src: actionPlanSolo, alt: '1st Best Action Plan — Solo', label: 'BK2PTKI Student Camp 2025', caption: '1st Best Action Plan', sub: 'Kelompok 1 — Pemberdayaan Perempuan Wantrabat', aspect: 'aspect-[3/4]' },
-      { src: actionPlanTeam, alt: 'Team Photo — Action Plan', label: 'Team', caption: 'Team Kelompok 1 & 3 — UK Team On 2024', sub: '', aspect: 'aspect-[16/9]' },
-    ],
-    accentColor: '#0F4C81',
+      'Won 1st Best Action Plan representing Maranatha Christian University at UKDW Yogyakarta, leading content strategy, narrative direction, and the project website.',
+    focus: 'Content Planning · Web Development · Creative Direction',
   },
   {
+    id: 'badminton',
     number: '02',
     badge: 'University Sports Championship',
     place: '3rd Place',
     title: "Men's Doubles Badminton",
-    org: 'POM Maranatha 2025',
-    venue: 'Universitas Kristen Maranatha — Bandung',
+    org: 'POM Maranatha · Bandung',
     year: '2025',
     description:
-      "Achieved 3rd Place (Bronze) in the Men's Doubles Badminton category at POM Maranatha 2025, an inter-faculty sports competition at Maranatha Christian University. Competed with dedication, representing the faculty on court.",
-    tags: ['Badminton', 'Doubles Category', 'POM Maranatha', 'University Sports', 'Athletics', 'Competition'],
-    photos: [
-      { src: badmintonAction, alt: 'Badminton — in action', label: 'POM Maranatha 2025', caption: "Men's Doubles — In Action", sub: 'POM Maranatha 2025', aspect: 'aspect-[3/4]' },
-      { src: badmintonCert, alt: 'Badminton Certificate', label: 'Certificate of Achievement', caption: '2nd Runner Up Certificate', sub: 'Badminton League', aspect: 'aspect-[3/4]' },
-    ],
-    accentColor: '#B45309',
+      "Secured 3rd Place (2nd Runner Up) in Men's Doubles Badminton at POM Maranatha 2025, representing the faculty in inter-faculty competition.",
+    focus: 'Badminton · Doubles Category · POM Maranatha',
   },
 ];
 
+const SLIDES: AchievementSlide[] = [
+  {
+    id: 'action-plan-solo',
+    groupIndex: 0,
+    src: actionPlanSolo,
+    alt: '1st Best Action Plan award at UKDW Yogyakarta',
+    caption: '1st Best Action Plan · Kelompok 1',
+    objectPosition: '50% 66%',
+  },
+  {
+    id: 'action-plan-team',
+    groupIndex: 0,
+    src: actionPlanTeam,
+    alt: 'Maranatha team on stage at UKDW Action Plan Competition',
+    caption: 'Maranatha Delegation · Stage Recognition',
+    objectPosition: '50% 45%',
+  },
+  {
+    id: 'badminton-cert',
+    groupIndex: 1,
+    src: badmintonCert,
+    alt: 'Badminton League 2nd Runner Up trophy and certificate',
+    caption: 'Trophy & Certificate · 2nd Runner Up',
+    objectPosition: '50% 72%',
+  },
+  {
+    id: 'badminton-jump',
+    groupIndex: 1,
+    src: badmintonJump,
+    alt: 'Badminton jump smash during POM Maranatha 2025',
+    caption: 'Jump Smash · Match Highlight',
+    objectPosition: '50% 56%',
+  },
+  {
+    id: 'badminton-action',
+    groupIndex: 1,
+    src: badmintonAction,
+    alt: 'Badminton rally in action at POM Maranatha 2025',
+    caption: 'Court Rally · Men’s Doubles',
+    objectPosition: '50% 54%',
+  },
+];
+
+const AUTOPLAY_MS = 3000;
+
 export const Achievement: React.FC = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const prefersReducedMotion = useReducedMotion() ?? false;
+
+  const currentSlide = SLIDES[activeIndex];
+  const currentGroup = ACHIEVEMENT_GROUPS[currentSlide.groupIndex];
+  const autoplayActive = !lightboxOpen && !prefersReducedMotion;
+
+  const goNext = useCallback(() => {
+    setActiveIndex((prev) => (prev + 1) % SLIDES.length);
+  }, []);
+
+  const goPrev = useCallback(() => {
+    setActiveIndex((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
+  }, []);
+
+  const selectGroup = (groupIdx: number) => {
+    const firstSlideOfGroup = SLIDES.findIndex((s) => s.groupIndex === groupIdx);
+    if (firstSlideOfGroup !== -1) {
+      setActiveIndex(firstSlideOfGroup);
+    }
+  };
+
+  useEffect(() => {
+    if (!autoplayActive) return;
+    const timer = window.setInterval(goNext, AUTOPLAY_MS);
+    return () => window.clearInterval(timer);
+  }, [autoplayActive, goNext]);
+
+  useEffect(() => {
+    if (!lightboxOpen) {
+      document.body.style.overflow = '';
+      return;
+    }
+
+    document.body.style.overflow = 'hidden';
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxOpen(false);
+      else if (e.key === 'ArrowRight') goNext();
+      else if (e.key === 'ArrowLeft') goPrev();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [lightboxOpen, goNext, goPrev]);
+
   return (
-    <section id="achievement" className="py-24 md:py-32 bg-[#F7F7F5] border-b border-[#DDDDD8]">
+    <section
+      id="achievement"
+      className="py-14 md:py-20 bg-[#EFE9DF]/45 dark:bg-[#171412] border-b border-[#E3DDD3] dark:border-white/10 transition-colors duration-300"
+    >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        {/* Section Header */}
-        <SectionHeader number="05" label="ACHIEVEMENT" title="Achievement" />
+        <SectionHeader
+          number="05"
+          label="ACHIEVEMENT"
+          title="Achievement"
+          description="Academic recognition and inter-faculty sports highlights."
+          align="between"
+        />
 
-        {/* Achievement Cards with Prestigious Typography Entrance */}
-        <div className="space-y-20 md:space-y-28">
-          {achievements.map((ach, idx) => (
-            <motion.div
-              key={ach.number}
-              initial={{ opacity: 0, y: 35 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start"
-            >
-              {/* Left: Info Card */}
-              <div className="lg:col-span-6 border border-[#DDDDD8] bg-white/40 hover:bg-white/70 transition-colors p-8 sm:p-10 relative overflow-hidden shadow-2xs">
-                {/* Watermark number */}
-                <div className="absolute right-2 -bottom-6 text-[140px] sm:text-[180px] font-black text-[#DDDDD8]/20 select-none pointer-events-none leading-none">
-                  {ach.number}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Column: Clean Synchronized Editorial Details + Group Switcher */}
+          <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentGroup.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                className="space-y-4"
+              >
+                <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.18em]">
+                  <span className="text-[#FF4829] font-medium">{currentGroup.badge}</span>
+                  <span className="text-[#77716E] dark:text-[#A8A29E]">{currentGroup.year}</span>
                 </div>
 
-                <div className="relative z-10 space-y-5">
-                  {/* Badge */}
-                  <motion.span
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.1 }}
-                    className="text-xs font-mono tracking-widest uppercase font-bold block"
-                    style={{ color: ach.accentColor }}
-                  >
-                    {ach.badge}
-                  </motion.span>
-
-                  {/* Place: Powerful Typography Reveal */}
-                  <motion.h2
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-5xl sm:text-6xl md:text-7xl font-black text-[#111111] tracking-tighter uppercase leading-[0.95]"
-                  >
-                    {ach.place}
-                  </motion.h2>
-
-                  {/* Expanding Underline Rule */}
-                  <div className="w-full h-[1px] bg-[#DDDDD8] overflow-hidden my-3">
-                    <motion.div
-                      initial={{ scaleX: 0 }}
-                      whileInView={{ scaleX: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                      style={{ backgroundColor: ach.accentColor }}
-                      className="w-full h-full origin-left"
-                    />
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="text-2xl sm:text-3xl font-bold text-[#111111] uppercase tracking-tight">
-                    {ach.title}
+                <div>
+                  <h3 className="text-4xl sm:text-5xl font-black text-[#171412] dark:text-[#F6F4F0] tracking-[-0.03em] uppercase leading-none">
+                    {currentGroup.place}
                   </h3>
-
-                  {/* Org + Venue */}
-                  <div className="pt-2 border-t border-[#DDDDD8] flex flex-col gap-1 text-xs sm:text-sm font-mono text-[#6B6B6B]">
-                    <span className="text-[#111111] font-semibold">{ach.org}</span>
-                    <span>{ach.venue}</span>
-                    <span className="font-bold" style={{ color: ach.accentColor }}>{ach.year}</span>
-                  </div>
-
-                  {/* Description */}
-                  <p className="text-sm sm:text-base text-[#6B6B6B] leading-relaxed">
-                    {ach.description}
+                  <p className="mt-2 text-lg sm:text-xl font-bold text-[#171412] dark:text-[#F6F4F0] tracking-tight">
+                    {currentGroup.title}
                   </p>
-
-                  {/* Tags */}
-                  <div className="pt-2 border-t border-[#DDDDD8] space-y-3">
-                    <span className="text-xs font-mono tracking-widest text-[#666666] uppercase block">
-                      {idx === 0 ? 'My Contributions' : 'Categories'}
-                    </span>
-                    <div className="grid grid-cols-2 gap-2">
-                      {ach.tags.map((item, i) => (
-                        <div key={i} className="flex items-center space-x-2 text-xs text-[#111111] py-1 border-b border-[#EEEEEA]">
-                          <span className="w-1.5 h-1.5 shrink-0" style={{ backgroundColor: ach.accentColor }} />
-                          <span>{item}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
                 </div>
-              </div>
 
-              {/* Right: Photos with Editorial Reveals & Custom Cursor */}
-              <div className="lg:col-span-6">
-                {idx === 0 ? (
-                  /* Action Plan: tall + wide stack */
-                  <div className="space-y-4">
-                    <div
-                      data-cursor="VIEW"
-                      className="relative overflow-hidden aspect-[3/4] bg-[#E8E8E4] border border-[#DDDDD8] group shadow-2xs"
-                    >
-                      <img
-                        src={actionPlanSolo}
-                        alt="Alexsander Josse — 1st Best Action Plan"
-                        className="w-full h-full object-cover object-center group-hover:scale-104 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-                      <div className="absolute bottom-4 left-4 right-4 pointer-events-none">
-                        <span className="text-[10px] font-mono tracking-widest text-[#93C5FD] uppercase">
-                          BK2PTKI Student Camp 2025
-                        </span>
-                        <p className="text-sm font-bold text-white mt-1">1st Best Action Plan</p>
-                        <p className="text-[11px] text-white/70">Kelompok 1 — Pemberdayaan Perempuan Wantrabat</p>
-                      </div>
+                <p className="text-xs font-mono text-[#77716E] dark:text-[#A8A29E]">
+                  {currentGroup.org}
+                </p>
+
+                <p className="text-sm sm:text-[15px] text-[#77716E] dark:text-[#A8A29E] leading-relaxed">
+                  {currentGroup.description}
+                </p>
+
+                <p className="pt-1 text-[11px] font-mono tracking-[0.12em] uppercase text-[#171412]/75 dark:text-[#F6F4F0]/70">
+                  {currentGroup.focus}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Minimal Achievement Switcher Tabs */}
+            <div className="pt-6 border-t border-[#E3DDD3] dark:border-white/10 space-y-2.5">
+              {ACHIEVEMENT_GROUPS.map((group, idx) => {
+                const isSelected = currentSlide.groupIndex === idx;
+                return (
+                  <button
+                    key={group.id}
+                    type="button"
+                    onClick={() => selectGroup(idx)}
+                    className={`w-full text-left py-2.5 px-3 rounded-[8px] flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#FBF9F5] dark:bg-[#1C1917] border border-[#E3DDD3] dark:border-white/12'
+                        : 'border border-transparent hover:bg-[#FBF9F5]/60 dark:hover:bg-white/5 opacity-65 hover:opacity-100'
+                    }`}
+                  >
+                    <div className="flex items-baseline gap-3 min-w-0">
+                      <span
+                        className={`text-[11px] font-mono font-medium ${
+                          isSelected ? 'text-[#FF4829]' : 'text-[#77716E] dark:text-[#A8A29E]'
+                        }`}
+                      >
+                        {group.number}
+                      </span>
+                      <span className="text-sm font-bold text-[#171412] dark:text-[#F6F4F0] truncate">
+                        {group.place} · {group.title}
+                      </span>
                     </div>
-                    <div
-                      data-cursor="VIEW"
-                      className="relative overflow-hidden aspect-[16/9] bg-[#E8E8E4] border border-[#DDDDD8] group shadow-2xs"
-                    >
-                      <img
-                        src={actionPlanTeam}
-                        alt="Team photo — Action Plan"
-                        className="w-full h-full object-cover object-center group-hover:scale-104 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                        loading="lazy"
+                    <span className="text-[11px] font-mono text-[#77716E] dark:text-[#A8A29E] shrink-0">
+                      {group.year}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right Column: Large Auto-Sliding Carousel Moving Right Every 3 Seconds */}
+          <div className="lg:col-span-7 space-y-3">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[12px] border border-[#E3DDD3] dark:border-white/10 bg-[#171412] group">
+              <AnimatePresence initial={false}>
+                <motion.div
+                  key={currentSlide.id}
+                  initial={prefersReducedMotion ? { opacity: 0 } : { x: '-100%' }}
+                  animate={prefersReducedMotion ? { opacity: 1 } : { x: '0%' }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { x: '100%' }}
+                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 size-full will-change-transform"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setLightboxOpen(true)}
+                    data-cursor="VIEW"
+                    aria-label={`View ${currentSlide.caption} full size`}
+                    className="relative block size-full cursor-pointer focus:outline-none"
+                  >
+                    <img
+                      src={currentSlide.src}
+                      alt={currentSlide.alt}
+                      style={{ objectPosition: currentSlide.objectPosition }}
+                      className="size-full object-cover"
+                      loading="eager"
+                    />
+                  </button>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Subtle Top-Right Zoom Hint */}
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                aria-label="Open fullscreen preview"
+                className="absolute top-3.5 right-3.5 z-20 p-2 rounded-full bg-[#171412]/65 hover:bg-[#FF4829] text-[#F6F4F0] backdrop-blur-xs opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all cursor-pointer"
+              >
+                <Maximize2 className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Minimal 5-Segment Auto Progress Line Only */}
+            <div className="grid grid-cols-5 gap-2">
+              {SLIDES.map((slide, idx) => {
+                const isCurrent = idx === activeIndex;
+                const isPast = idx < activeIndex;
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    aria-label={`Show slide ${idx + 1}: ${slide.caption}`}
+                    className="relative h-1 rounded-full bg-[#E3DDD3] dark:bg-white/15 overflow-hidden cursor-pointer"
+                  >
+                    {isPast && <span className="absolute inset-0 bg-[#FF4829]/55" />}
+                    {isCurrent && (
+                      <motion.span
+                        key={`${slide.id}-${autoplayActive ? 'play' : 'pause'}`}
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{
+                          duration: autoplayActive ? AUTOPLAY_MS / 1000 : 0.25,
+                          ease: 'linear',
+                        }}
+                        className="absolute inset-0 bg-[#FF4829] origin-left"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-                      <div className="absolute bottom-3 left-3 right-3 pointer-events-none">
-                        <p className="text-[11px] font-mono text-white/80">Team Kelompok 1 &amp; 3 — UK Team On 2024</p>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  /* Badminton: 2-col uniform grid */
-                  <div className="grid grid-cols-2 gap-4">
-                    <div
-                      data-cursor="VIEW"
-                      className="relative overflow-hidden aspect-[3/4] bg-[#E8E8E4] border border-[#DDDDD8] group shadow-2xs"
-                    >
-                      <img
-                        src={badmintonAction}
-                        alt="Badminton — in action"
-                        className="w-full h-full object-cover object-center group-hover:scale-104 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-                      <div className="absolute bottom-3 left-3 right-3 pointer-events-none">
-                        <p className="text-[10px] font-mono text-white/90 font-bold uppercase tracking-wider">In Action</p>
-                        <p className="text-[9px] text-white/70">POM Maranatha 2025</p>
-                      </div>
-                    </div>
-                    <div
-                      data-cursor="VIEW"
-                      className="relative overflow-hidden aspect-[3/4] bg-[#E8E8E4] border border-[#DDDDD8] group shadow-2xs"
-                    >
-                      <img
-                        src={badmintonCert}
-                        alt="Certificate of Achievement"
-                        className="w-full h-full object-cover object-top group-hover:scale-104 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-                      <div className="absolute bottom-3 left-3 right-3 pointer-events-none">
-                        <p className="text-[10px] font-mono text-white/90 font-bold uppercase tracking-wider">Certificate</p>
-                        <p className="text-[9px] text-white/70">Badminton League — 2nd Runner Up</p>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          ))}
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
+
+      {/* Fullscreen Uncropped Lightbox */}
+      <AnimatePresence>
+        {lightboxOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-50 bg-[#171412]/96 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-8 text-[#F6F4F0] select-none"
+            onClick={() => setLightboxOpen(false)}
+          >
+            <div
+              className="flex items-center justify-between pb-4 border-b border-white/10"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center space-x-3">
+                <span className="text-[11px] font-mono tracking-widest text-[#FF4829] uppercase font-semibold">
+                  {currentGroup.place} · {currentGroup.title}
+                </span>
+                <span className="text-xs font-mono text-white/60">
+                  {activeIndex + 1} / {SLIDES.length}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(false)}
+                className="p-2 text-white/80 hover:text-white hover:bg-white/10 rounded-full transition-colors cursor-pointer"
+                aria-label="Close preview"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div
+              className="relative flex-1 flex items-center justify-center my-4 overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={goPrev}
+                className="absolute left-2 sm:left-6 z-10 p-3 rounded-full bg-[#171412]/70 hover:bg-[#FF4829] text-white border border-white/20 transition-colors cursor-pointer"
+                aria-label="Previous photo"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <motion.img
+                key={currentSlide.id}
+                src={currentSlide.src}
+                alt={currentSlide.alt}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                className="max-h-[78vh] w-auto max-w-full object-contain rounded-[6px] border border-white/10 shadow-2xl"
+              />
+
+              <button
+                type="button"
+                onClick={goNext}
+                className="absolute right-2 sm:right-6 z-10 p-3 rounded-full bg-[#171412]/70 hover:bg-[#FF4829] text-white border border-white/20 transition-colors cursor-pointer"
+                aria-label="Next photo"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div
+              className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <p className="text-sm font-semibold text-white">{currentSlide.caption}</p>
+              <p className="text-[11px] font-mono text-white/55">{currentGroup.org}</p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

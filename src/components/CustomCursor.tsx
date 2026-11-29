@@ -1,11 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useTheme } from '../context/ThemeContext';
 
 export const CustomCursor: React.FC = () => {
   const [isEnabled, setIsEnabled] = useState(false);
   const [cursorText, setCursorText] = useState<string | null>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [inEliasHero, setInEliasHero] = useState(false);
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
 
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
@@ -15,7 +19,6 @@ export const CustomCursor: React.FC = () => {
   const animationFrameId = useRef<number | null>(null);
 
   useEffect(() => {
-    // Only enable on desktop with fine pointer and no reduced-motion preference
     const mediaFine = window.matchMedia('(pointer: fine)');
     const mediaReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -28,11 +31,17 @@ export const CustomCursor: React.FC = () => {
 
     const handlePointerMove = (e: PointerEvent) => {
       mousePos.current = { x: e.clientX, y: e.clientY };
-      if (!isVisible) setIsVisible(true);
+      setIsVisible(true);
 
-      // Check for elements with data-cursor attribute or interactive roles
       const target = e.target as HTMLElement | null;
       if (!target) return;
+
+      // Yield to Elias hero's native InkCursor inside the hero
+      if (target.closest('[data-slot="elias"]')) {
+        setInEliasHero(true);
+        return;
+      }
+      setInEliasHero(false);
 
       const cursorTarget = target.closest('[data-cursor]');
       if (cursorTarget) {
@@ -46,28 +55,20 @@ export const CustomCursor: React.FC = () => {
       }
     };
 
-    const handleMouseLeave = () => {
-      setIsVisible(false);
-    };
-
-    const handleMouseEnter = () => {
-      setIsVisible(true);
-    };
+    const handleMouseLeave = () => setIsVisible(false);
+    const handleMouseEnter = () => setIsVisible(true);
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     document.documentElement.addEventListener('mouseleave', handleMouseLeave);
     document.documentElement.addEventListener('mouseenter', handleMouseEnter);
 
-    // Smooth Lerp loop for luxury cursor lagging
     const lerp = (start: number, end: number, factor: number) => start + (end - start) * factor;
 
     const render = () => {
-      // Direct dot positioning
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${mousePos.current.x}px, ${mousePos.current.y}px, 0) translate(-50%, -50%)`;
       }
 
-      // Smooth trailing ring
       ringPos.current.x = lerp(ringPos.current.x, mousePos.current.x, 0.18);
       ringPos.current.y = lerp(ringPos.current.y, mousePos.current.y, 0.18);
 
@@ -89,53 +90,57 @@ export const CustomCursor: React.FC = () => {
         cancelAnimationFrame(animationFrameId.current);
       }
     };
-  }, [isVisible]);
+  }, []);
 
   if (!isEnabled) return null;
 
+  const showCursor = isVisible && !inEliasHero;
+
   return (
     <div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden">
-      {/* Precision Lead Dot */}
+      {/* Vermilion Ink Lead Dot (consistent with Hero InkCursor) */}
       <div
         ref={dotRef}
-        style={{ opacity: isVisible && !cursorText ? 1 : 0 }}
-        className="fixed top-0 left-0 w-2 h-2 rounded-full bg-[#111111] transition-opacity duration-200 pointer-events-none"
+        style={{ opacity: showCursor && !cursorText ? 1 : 0 }}
+        className="fixed top-0 left-0 w-2.5 h-2.5 rounded-full bg-[#FF4829] ring-2 ring-[#F6F4F0] dark:ring-[#141210] transition-opacity duration-200 pointer-events-none"
       />
 
-      {/* Trailing Responsive Ring / Text Capsule */}
+      {/* Trailing Ring / Contextual Pill */}
       <div
         ref={ringRef}
-        style={{ opacity: isVisible ? 1 : 0 }}
+        style={{ opacity: showCursor ? 1 : 0 }}
         className="fixed top-0 left-0 transition-opacity duration-200 pointer-events-none flex items-center justify-center"
       >
         <AnimatePresence mode="wait">
           {cursorText ? (
-            /* Contextual Badge Pill */
             <motion.div
               key="badge"
-              initial={{ scale: 0.6, opacity: 0 }}
+              initial={{ scale: 0.65, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.6, opacity: 0 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="bg-[#111111]/90 backdrop-blur-xs text-[#F7F7F5] px-3.5 py-1.5 rounded-full shadow-lg border border-white/20 whitespace-nowrap"
+              exit={{ scale: 0.65, opacity: 0 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="bg-[#FF4829] text-[#F6F4F0] px-3.5 py-1.5 rounded-full shadow-md whitespace-nowrap"
             >
-              <span className="text-[10px] font-mono font-bold tracking-[0.2em] uppercase select-none">
+              <span className="text-[10px] font-mono font-semibold tracking-[0.18em] uppercase select-none">
                 {cursorText}
               </span>
             </motion.div>
           ) : (
-            /* Ambient Ring */
             <motion.div
               key="ring"
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{
-                scale: isHovered ? 1.5 : 1,
-                opacity: isHovered ? 0.75 : 0.45,
-                borderColor: isHovered ? '#0F4C81' : '#111111',
+                scale: isHovered ? 1.45 : 1,
+                opacity: isHovered ? 0.9 : 0.4,
+                borderColor: isHovered
+                  ? '#FF4829'
+                  : isDark
+                    ? 'rgba(246, 244, 240, 0.35)'
+                    : 'rgba(23, 20, 18, 0.35)',
               }}
               exit={{ scale: 0.8, opacity: 0 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="w-8 h-8 rounded-full border border-[#111111]/40"
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="w-8 h-8 rounded-full border-[1.5px]"
             />
           )}
         </AnimatePresence>

@@ -1,20 +1,25 @@
 import React, { useState, useEffect } from 'react';
-import { X, ChevronLeft, ChevronRight, ArrowUpRight, Maximize2 } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, ArrowUpRight, Maximize2, ChevronDown, ChevronUp } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { PhotoItem } from '../types';
 import { GALLERY_ITEMS, PERSONAL_INFO } from '../data/portfolioData';
-import { SectionHeader } from './SectionHeader';
-import { MagneticButton } from './MagneticButton';
+import Endless from '@/components/ui/endless';
 
 export const CreativeGallery: React.FC = () => {
+  const [showArchive, setShowArchive] = useState(false);
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
 
   const categories = ['All', 'Nature', 'Portrait', 'Personal'];
 
-  const filteredItems = activeCategory === 'All'
-    ? GALLERY_ITEMS
-    : GALLERY_ITEMS.filter((item) => item.category === activeCategory);
+  const filteredItems =
+    activeCategory === 'All'
+      ? GALLERY_ITEMS
+      : GALLERY_ITEMS.filter((item) => item.category === activeCategory);
+
+  const corridorImages = GALLERY_ITEMS.map((item) => ({
+    src: item.imageUrl,
+    alt: item.title,
+  }));
 
   // Lightbox keyboard navigation
   useEffect(() => {
@@ -49,121 +54,147 @@ export const CreativeGallery: React.FC = () => {
   const currentPhoto = selectedPhotoIndex !== null ? filteredItems[selectedPhotoIndex] : null;
 
   return (
-    <section id="creative" className="py-24 md:py-36 bg-[#F7F7F5] border-b border-[#DDDDD8]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        {/* Section Header */}
-        <SectionHeader
-          number="03"
-          label="CREATIVE"
-          title="Through My Lens"
-          description="Photography and visual stories shaped by people, places, movement, and moments."
-          align="between"
-        />
+    <section
+      id="creative"
+      className="bg-[#F6F4F0] dark:bg-[#141210] border-b border-[#E3DDD3] dark:border-white/10 transition-colors duration-300"
+    >
+      {/* 3D Endless Photography Corridor (GSAP) anchored to Hero Ink (#171412), Cream (#F6F4F0), & Vermilion (#FF4829) */}
+      <Endless
+        images={corridorImages}
+        eyebrow="03 / THROUGH MY LENS"
+        title="Photography"
+        caption="Visual stories across Bandung, Yogyakarta & Papua"
+        backgroundColor="#171412"
+        titleColor="#F6F4F0"
+        captionColor="#A8A29E"
+        accentColor="#FF4829"
+        height="min(84vh, 760px)"
+      />
 
-        {/* Category Filters */}
-        <div className="flex flex-wrap items-center gap-2 md:gap-3 mb-12">
-          {categories.map((cat) => {
-            const isActive = activeCategory === cat;
-            return (
-              <button
-                key={cat}
-                id={`filter-photo-${cat.toLowerCase()}`}
-                onClick={() => setActiveCategory(cat)}
-                className={`text-xs font-bold tracking-[0.18em] uppercase px-4 py-2.5 transition-all duration-300 border cursor-pointer ${
-                  isActive
-                    ? 'bg-[#111111] text-[#F7F7F5] border-[#111111] shadow-2xs'
-                    : 'bg-transparent text-[#6B6B6B] border-[#DDDDD8] hover:border-[#111111] hover:text-[#111111]'
-                }`}
-              >
-                {cat}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Editorial Uniform Grid with Staggered Scroll Reveal */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {filteredItems.map((photo, index) => (
-            <motion.div
-              key={photo.id}
-              id={`gallery-item-${photo.id}`}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.6, delay: (index % 3) * 0.12, ease: [0.22, 1, 0.36, 1] }}
-              onClick={() => setSelectedPhotoIndex(index)}
-              data-cursor="EXPLORE"
-              className="group relative overflow-hidden bg-[#E8E8E4] border border-[#DDDDD8] cursor-pointer aspect-[3/4] w-full shadow-2xs"
-            >
-              <img
-                src={photo.imageUrl}
-                alt={photo.title}
-                className="w-full h-full object-cover object-center group-hover:scale-104 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                loading="lazy"
-              />
-
-              {/* Editorial Hover Information Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between text-white pointer-events-none">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono tracking-widest uppercase bg-white/20 backdrop-blur-xs px-2.5 py-1">
-                    {photo.category}
-                  </span>
-                  <Maximize2 className="w-4 h-4 text-white/90" />
-                </div>
-
-                <div className="space-y-1">
-                  <h3 className="text-sm sm:text-base font-bold tracking-tight">
-                    {photo.title}
-                  </h3>
-                  {photo.location && (
-                    <p className="text-xs text-white/70 font-mono">
-                      {photo.location} {photo.year && `• ${photo.year}`}
-                    </p>
-                  )}
-                  {photo.cameraInfo && (
-                    <p className="text-[10px] text-white/50 font-mono tracking-widest italic">
-                      {photo.cameraInfo}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              {/* Subtle persistent category tag */}
-              <div className="absolute bottom-3 left-3 bg-[#F7F7F5]/90 backdrop-blur-xs px-2.5 py-0.5 text-[10px] font-mono tracking-wider text-[#111111] uppercase border border-[#DDDDD8] group-hover:opacity-0 transition-opacity">
-                {photo.category}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Section 15 — Photography Portfolio Link */}
-        <div className="mt-20 pt-16 border-t border-[#DDDDD8] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div>
-            <span className="text-xs font-mono tracking-[0.25em] text-[#6B6B6B] uppercase block mb-1">
-              Visual Archive
+      {/* Compact Control Bar: Expand Full Archive ("Tampilkan Lebih Banyak") + @alxv.films Link */}
+      <div className="max-w-7xl mx-auto px-6 md:px-12 py-8 md:py-10">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <span className="text-[11px] font-mono tracking-[0.22em] text-[#FF4829] uppercase font-medium block">
+              03 / Visual Archive · {GALLERY_ITEMS.length} Curated Frames
             </span>
-            <p className="text-xl sm:text-2xl font-black tracking-tight text-[#111111] uppercase">
-              MORE VISUAL STORIES
+            <p className="text-sm sm:text-base text-[#77716E] dark:text-[#A8A29E]">
+              Jelajahi koleksi fotografi pilihan atau buka arsip lengkap untuk melihat detail tiap frame.
             </p>
           </div>
 
-          <MagneticButton
-            id="view-photography-portfolio-link"
-            href={PERSONAL_INFO.socials.photographyInstagram.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cursor="OPEN ↗"
-            className="self-start sm:self-auto"
-          >
-            <div className="inline-flex items-center space-x-3 px-8 py-4 bg-[#111111] text-[#F7F7F5] hover:bg-[#0F4C81] transition-all duration-300 text-xs font-bold tracking-[0.2em] group shadow-sm">
-              <span>VIEW PHOTOGRAPHY PORTFOLIO</span>
-              <ArrowUpRight className="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </div>
-          </MagneticButton>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              id="toggle-photography-archive"
+              aria-expanded={showArchive}
+              onClick={() => setShowArchive((prev) => !prev)}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[#171412]/30 dark:border-white/25 bg-[#FBF9F5] dark:bg-[#1C1917] text-[#171412] dark:text-[#F6F4F0] hover:border-[#FF4829] hover:text-[#FF4829] dark:hover:border-[#FF4829] dark:hover:text-[#FF4829] text-xs font-semibold tracking-[0.12em] uppercase transition-colors cursor-pointer"
+            >
+              <span>
+                {showArchive
+                  ? 'Sembunyikan Arsip Foto'
+                  : `Tampilkan Lebih Banyak (${GALLERY_ITEMS.length} Foto)`}
+              </span>
+              {showArchive ? (
+                <ChevronUp className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="w-4 h-4" aria-hidden="true" />
+              )}
+            </button>
+
+            <a
+              id="view-photography-portfolio-link"
+              href={PERSONAL_INFO.socials.photographyInstagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="OPEN ↗"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#171412] dark:bg-[#F6F4F0] text-[#F6F4F0] dark:text-[#171412] hover:bg-[#FF4829] dark:hover:bg-[#FF4829] dark:hover:text-[#F6F4F0] text-xs font-semibold tracking-[0.12em] uppercase transition-colors cursor-pointer"
+            >
+              <span>@alxv.films</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          </div>
         </div>
+
+        {/* Expandable Compact Photo Archive (Collapsed by Default to Keep Page Short) */}
+        <AnimatePresence initial={false}>
+          {showArchive && (
+            <motion.div
+              key="photo-archive-drawer"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="pt-8 mt-8 border-t border-[#E3DDD3] dark:border-white/10">
+                {/* Category Filters */}
+                <div className="flex flex-wrap items-center gap-2 mb-6">
+                  {categories.map((cat) => {
+                    const isActive = activeCategory === cat;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        id={`filter-photo-${cat.toLowerCase()}`}
+                        onClick={() => setActiveCategory(cat)}
+                        className={`text-[11px] font-mono tracking-[0.16em] uppercase px-4 py-2 rounded-full transition-colors border cursor-pointer ${
+                          isActive
+                            ? 'bg-[#171412] dark:bg-[#F6F4F0] text-[#F6F4F0] dark:text-[#171412] border-[#171412] dark:border-[#F6F4F0]'
+                            : 'bg-transparent text-[#77716E] dark:text-[#A8A29E] border-[#E3DDD3] dark:border-white/15 hover:border-[#171412] dark:hover:border-white hover:text-[#171412] dark:hover:text-white'
+                        }`}
+                      >
+                        {cat}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Tight 4-Column Editorial Photo Grid */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                  {filteredItems.map((photo, index) => (
+                    <button
+                      type="button"
+                      key={photo.id}
+                      id={`gallery-item-${photo.id}`}
+                      onClick={() => setSelectedPhotoIndex(index)}
+                      data-cursor="VIEW"
+                      className="group relative overflow-hidden rounded-[6px] bg-[#EFE9DF] dark:bg-[#1C1917] border border-[#E3DDD3] dark:border-white/10 cursor-pointer aspect-[3/4] w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
+                    >
+                      <img
+                        src={photo.imageUrl}
+                        alt={photo.title}
+                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                        loading="lazy"
+                      />
+
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#171412]/85 via-[#171412]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4 flex flex-col justify-between text-[#F6F4F0]">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] font-mono tracking-widest uppercase bg-[#FF4829] text-[#F6F4F0] px-2 py-0.5 rounded-full">
+                            {photo.category}
+                          </span>
+                          <Maximize2 className="w-3.5 h-3.5 text-white/90" aria-hidden="true" />
+                        </div>
+                        <div>
+                          <h3 className="text-sm font-bold tracking-tight leading-snug">{photo.title}</h3>
+                          {photo.location && (
+                            <p className="text-[11px] text-white/75 font-mono mt-0.5">
+                              {photo.location}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
-      {/* Fullscreen Cinematic Editorial Lightbox */}
+      {/* Fullscreen Editorial Lightbox */}
       <AnimatePresence>
         {selectedPhotoIndex !== null && currentPhoto && (
           <motion.div
@@ -171,21 +202,16 @@ export const CreativeGallery: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 bg-[#111111]/95 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-8 text-white select-none"
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-50 bg-[#171412]/96 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-8 text-[#F6F4F0] select-none"
             onClick={() => setSelectedPhotoIndex(null)}
           >
-            {/* Lightbox Header */}
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3 }}
+            <div
               className="flex items-center justify-between pb-4 border-b border-white/10"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center space-x-4">
-                <span className="text-xs font-mono tracking-widest text-[#0F4C81] uppercase font-bold bg-white/10 px-2.5 py-1">
+              <div className="flex items-center space-x-3">
+                <span className="text-[11px] font-mono tracking-widest text-[#FF4829] uppercase font-semibold">
                   {currentPhoto.category}
                 </span>
                 <span className="text-xs font-mono text-white/60">
@@ -194,72 +220,64 @@ export const CreativeGallery: React.FC = () => {
               </div>
 
               <button
+                type="button"
                 id="lightbox-close-btn"
                 onClick={() => setSelectedPhotoIndex(null)}
-                className="p-2 text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-2 text-white/80 hover:text-white hover:bg-white/10 rounded-full transition-colors cursor-pointer"
                 aria-label="Close Lightbox"
               >
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               </button>
-            </motion.div>
+            </div>
 
-            {/* Lightbox Center Content with Graceful Image Expansion */}
             <div
               className="relative flex-1 flex items-center justify-center my-4 overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Previous Button */}
               <button
+                type="button"
                 id="lightbox-prev-btn"
-                onClick={(e) => {
-                  e.stopPropagation();
+                onClick={() =>
                   setSelectedPhotoIndex(
                     (selectedPhotoIndex - 1 + filteredItems.length) % filteredItems.length
-                  );
-                }}
-                className="absolute left-2 sm:left-6 z-10 p-3 bg-black/40 hover:bg-black/80 text-white border border-white/20 transition-colors cursor-pointer"
+                  )
+                }
+                className="absolute left-2 sm:left-6 z-10 p-3 rounded-full bg-[#171412]/70 hover:bg-[#FF4829] text-white border border-white/20 transition-colors cursor-pointer"
                 aria-label="Previous photograph"
               >
-                <ChevronLeft className="w-6 h-6" />
+                <ChevronLeft className="w-5 h-5" />
               </button>
 
-              {/* Main Image */}
               <motion.div
                 key={currentPhoto.id}
-                initial={{ opacity: 0, scale: 0.93 }}
+                initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 className="max-w-5xl max-h-[75vh] flex items-center justify-center p-2"
               >
                 <img
                   src={currentPhoto.imageUrl}
                   alt={currentPhoto.title}
-                  className="max-h-[75vh] w-auto max-w-full object-contain border border-white/10 shadow-2xl"
+                  className="max-h-[75vh] w-auto max-w-full object-contain rounded-[4px] border border-white/10 shadow-2xl"
                   referrerPolicy="no-referrer"
                 />
               </motion.div>
 
-              {/* Next Button */}
               <button
+                type="button"
                 id="lightbox-next-btn"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSelectedPhotoIndex((selectedPhotoIndex + 1) % filteredItems.length);
-                }}
-                className="absolute right-2 sm:right-6 z-10 p-3 bg-black/40 hover:bg-black/80 text-white border border-white/20 transition-colors cursor-pointer"
+                onClick={() =>
+                  setSelectedPhotoIndex((selectedPhotoIndex + 1) % filteredItems.length)
+                }
+                className="absolute right-2 sm:right-6 z-10 p-3 rounded-full bg-[#171412]/70 hover:bg-[#FF4829] text-white border border-white/20 transition-colors cursor-pointer"
                 aria-label="Next photograph"
               >
-                <ChevronRight className="w-6 h-6" />
+                <ChevronRight className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Lightbox Caption Bar */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              transition={{ duration: 0.3 }}
+            <div
               className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
               onClick={(e) => e.stopPropagation()}
             >
@@ -267,16 +285,13 @@ export const CreativeGallery: React.FC = () => {
                 <h4 className="text-base font-bold tracking-tight text-white mb-0.5">
                   {currentPhoto.title}
                 </h4>
-                <p className="text-white/70 max-w-2xl leading-relaxed">
-                  {currentPhoto.caption}
-                </p>
+                <p className="text-white/70 max-w-2xl leading-relaxed">{currentPhoto.caption}</p>
               </div>
-
-              <div className="flex items-center space-x-4 font-mono text-white/50 text-[11px]">
+              <div className="flex items-center space-x-3 font-mono text-white/50 text-[11px]">
                 {currentPhoto.location && <span>{currentPhoto.location}</span>}
-                {currentPhoto.cameraInfo && <span>• {currentPhoto.cameraInfo}</span>}
+                {currentPhoto.cameraInfo && <span>· {currentPhoto.cameraInfo}</span>}
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

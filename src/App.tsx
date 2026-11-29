@@ -1,26 +1,23 @@
 import React, { useState } from 'react';
+import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Introduction } from './components/Introduction';
 import { SelectedWork } from './components/SelectedWork';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { CreativeGallery } from './components/CreativeGallery';
-import { SportsCreative } from './components/SportsCreative';
 import { Experience } from './components/Experience';
 import { Achievement } from './components/Achievement';
 import { AboutMe } from './components/AboutMe';
 import { Capabilities } from './components/Capabilities';
-import { EasteriaFeature } from './components/EasteriaFeature';
-import { PersonalSection } from './components/PersonalSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { PageLoader } from './components/PageLoader';
 import { CustomCursor } from './components/CustomCursor';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Project } from './types';
 import { PROJECTS } from './data/portfolioData';
 
-export default function App() {
+function PortfolioApp() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const scrollToContact = () => {
@@ -31,67 +28,65 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7F5] text-[#111111] selection:bg-[#0F4C81] selection:text-white">
-      {/* ─── Global: Cinematic Page Loader (first visit only) ─── */}
-      <PageLoader />
+    <div className="min-h-screen bg-[#F6F4F0] dark:bg-[#141210] text-[#171412] dark:text-[#F6F4F0] selection:bg-[#FF4829] selection:text-[#F6F4F0] transition-colors duration-300 relative overflow-x-clip">
+      <div className="relative z-10">
+        {/* ─── Global: Custom Cursor (desktop pointer only, yields to Elias InkCursor in hero) ─── */}
+        <CustomCursor />
 
-      {/* ─── Global: Custom Cursor (desktop pointer only) ─── */}
-      <CustomCursor />
+        {/* ─── Global: Scroll Progress Bar ─── */}
+        <ScrollProgress />
 
-      {/* ─── Global: Scroll Progress Bar ─── */}
-      <ScrollProgress />
+        {/* ─── Sticky Editorial Navigation (appears cleanly after scrolling past Hero) ─── */}
+        <Navbar onContactClick={scrollToContact} />
 
-      {/* ─── Sticky Editorial Navigation ─── */}
-      <Navbar onContactClick={scrollToContact} />
+        <div>
+          {/* Hero Section (Elias Editorial Hero with built-in InkSplash intro) */}
+          <Hero onContactClick={scrollToContact} />
 
-      <main>
-        {/* Hero Section */}
-        <Hero onContactClick={scrollToContact} />
+          {/* 01 / Introduction */}
+          <Introduction />
 
-        {/* 01 — Introduction */}
-        <Introduction />
+          {/* 02 / About Me & Education */}
+          <AboutMe />
 
-        {/* 02 — About Me & Education */}
-        <AboutMe />
+          {/* 03 / Creative Portfolio: Through My Lens */}
+          <CreativeGallery />
 
-        {/* 03 — Creative Portfolio: Through My Lens */}
-        <CreativeGallery />
+          {/* 04 / Work Experience */}
+          <Experience />
 
-        {/* Sports / Visual Media: PS. Victor Waang */}
-        <SportsCreative />
+          {/* 05 / Achievement */}
+          <Achievement />
 
-        {/* 04 — Experience */}
-        <Experience />
+          {/* 06 / Selected Work */}
+          <SelectedWork onOpenCaseStudy={(proj) => setSelectedProject(proj)} />
 
-        {/* 05 — Achievement */}
-        <Achievement />
+          {/* 07 / Skills & Logo Marquee */}
+          <Capabilities />
 
-        {/* 06 — Selected Work */}
-        <SelectedWork onOpenCaseStudy={(proj) => setSelectedProject(proj)} />
+          {/* Contact & Socials */}
+          <ContactSection onOpenMessageModal={scrollToContact} />
+        </div>
 
-        {/* 07 — Capabilities & Toolbox */}
-        <Capabilities />
+        {/* Footer */}
+        <Footer />
 
-        {/* From Idea to Reality — Building Easteria */}
-        <EasteriaFeature />
-
-        {/* Beyond Work & Currently */}
-        <PersonalSection />
-
-        {/* Contact & Socials */}
-        <ContactSection onOpenMessageModal={scrollToContact} />
-      </main>
-
-      {/* Footer */}
-      <Footer />
-
-      {/* Case Study Detail Modal Overlay */}
-      <CaseStudyModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-        onSelectAnother={(proj) => setSelectedProject(proj)}
-        allProjects={PROJECTS}
-      />
+        {/* Case Study Detail Modal Overlay */}
+        <CaseStudyModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+          onSelectAnother={(proj) => setSelectedProject(proj)}
+          allProjects={PROJECTS}
+        />
+      </div>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <PortfolioApp />
+    </ThemeProvider>
   );
 }

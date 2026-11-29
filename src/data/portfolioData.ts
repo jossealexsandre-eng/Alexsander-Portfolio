@@ -18,17 +18,17 @@ export const PERSONAL_INFO = {
     personalInstagram: {
       handle: "@bangpenom",
       url: "https://instagram.com/bangpenom",
-      label: "Instagram — @bangpenom"
+      label: "Instagram · @bangpenom"
     },
     photographyInstagram: {
       handle: "@alxv.films",
       url: "https://instagram.com/alxv.films",
-      label: "Photography — @alxv.films"
+      label: "Photography · @alxv.films"
     },
     linkedin: {
       name: "Alexsander Josse Sulistio",
       url: "http://www.linkedin.com/in/alexsander-josse-sulistio-718b702b5",
-      label: "LinkedIn — Alexsander Josse"
+      label: "LinkedIn · Alexsander Josse"
     }
   }
 };
@@ -92,7 +92,7 @@ export const PROJECTS: Project[] = [
         }
       ],
       outcome: "E-TIFA establishes a dependable digital foundation for fisheries records in Biak, Papua, demonstrating how structured information systems bridge technical engineering with regional coastal infrastructure needs.",
-      reflection: "Building E-TIFA reinforced the importance of context-sensitive software engineering—designing systems that solve real-world administrative friction for local communities with clarity, speed, and reliability."
+      reflection: "Building E-TIFA reinforced the importance of context-sensitive software engineering, designing systems that solve real-world administrative friction for local communities with clarity, speed, and reliability."
     }
   },
   {
@@ -150,7 +150,7 @@ export const PROJECTS: Project[] = [
     id: "easteria",
     number: "03",
     title: "EASTERIA",
-    subtitle: "Easteria — Nongs and Chill",
+    subtitle: "Easteria · Nongs and Chill",
     category: "Brunch & Breakfast / Digital Marketing",
     location: "Biak, Papua",
     year: "Est. 22 Juli 2026",
@@ -163,7 +163,7 @@ export const PROJECTS: Project[] = [
     technologies: ["Digital Marketing", "Brand Strategy", "Content Creation", "Food Photography", "Social Media"],
     imageUrl: easteriaKedai,
     caseStudy: {
-      overview: "Easteria — Nongs and Chill adalah rumah makan brunch yang didirikan pada tanggal 22 Juli 2026 di Biak, Papua. Mengutamakan aneka menu sarapan dan hidangan brunch segar, Easteria dirancang sebagai oase kuliner pagi dan tempat berkumpul yang hangat untuk menikmati waktu santai bersama kerabat maupun rekan kerja.",
+      overview: "Easteria (Nongs and Chill) adalah rumah makan brunch yang didirikan pada tanggal 22 Juli 2026 di Biak, Papua. Mengutamakan aneka menu sarapan dan hidangan brunch segar, Easteria dirancang sebagai oase kuliner pagi dan tempat berkumpul yang hangat untuk menikmati waktu santai bersama kerabat maupun rekan kerja.",
       problem: "Kebutuhan akan destinasi sarapan dan brunch yang menyajikan hidangan lezat dengan estetika visual kontemporer, suasana nongkrong santai, dan kemudahan informasi digital di Biak masih sangat langka. Diperlukan strategi digital marketing yang konsisten untuk memperkenalkan Kedai Easteria ke masyarakat lokal dan komunitas muda Biak.",
       objective: "Sebagai Pengurus Digital Marketing, merancang dan mengeksekusi kehadiran visual menyeluruh untuk Easteria: mulai dari logo identitas kedai, aktivasi Instagram resmi (@hello.easteria), fotografi menu sarapan yang menggugah selera, hingga integrasi navigasi Google Maps.",
       visualDirection: "Identitas visual ramah dengan logo hijau berkarakter senyum & daun organik, palet warna earth-tone hangat, dan atmosfer kedai terbuka yang nyaman khas Kedai Easteria Biak.",
@@ -195,7 +195,7 @@ export const PROJECTS: Project[] = [
       galleryImages: [
         {
           url: easteriaLogo,
-          caption: "Logo Resmi Easteria — Nongs and Chill"
+          caption: "Logo Resmi Easteria · Nongs and Chill"
         },
         {
           url: easteriaKedai,
@@ -240,7 +240,7 @@ export const GALLERY_ITEMS: PhotoItem[] = [
     year: "2025",
     aspect: "tall",
     imageUrl: "/lens-gelato.jpg?v=2",
-    caption: "A warm afternoon, a cone of chocolate and vanilla gelato at Tempo Gelato — savoring the quiet pleasure of a moment.",
+    caption: "A warm afternoon, a cone of chocolate and vanilla gelato at Tempo Gelato, savoring the quiet pleasure of a moment.",
     cameraInfo: "alxv.films"
   },
   {
@@ -251,7 +251,7 @@ export const GALLERY_ITEMS: PhotoItem[] = [
     year: "2025",
     aspect: "tall",
     imageUrl: "/lens-bw-portrait.jpg?v=2",
-    caption: "Through wild grass and monochrome light — a candid moment of laughter and ease, captured in black and white.",
+    caption: "Through wild grass and monochrome light, a candid moment of laughter and ease, captured in black and white.",
     cameraInfo: "alxv.films"
   },
   {
@@ -273,7 +273,7 @@ export const GALLERY_ITEMS: PhotoItem[] = [
     year: "2024",
     aspect: "tall",
     imageUrl: "/lens-silhouette.jpg?v=2",
-    caption: "A lone silhouette perched above the crashing surf at golden hour — stillness found between the waves.",
+    caption: "A lone silhouette perched above the crashing surf at golden hour, stillness found between the waves.",
     cameraInfo: "alxv.films"
   },
   {
@@ -284,7 +284,7 @@ export const GALLERY_ITEMS: PhotoItem[] = [
     year: "2025",
     aspect: "tall",
     imageUrl: "/lens-portrait-green.jpg?v=1",
-    caption: "A diptych study — quiet confidence framed by foreground blur and urban green. Two moments, one story.",
+    caption: "A diptych study of quiet confidence framed by foreground blur and urban green. Two moments, one story.",
     cameraInfo: "alxv.films"
   },
   {
@@ -295,7 +295,7 @@ export const GALLERY_ITEMS: PhotoItem[] = [
     year: "2024",
     aspect: "tall",
     imageUrl: "/lens-prambanan-sunset.jpg?v=1",
-    caption: "The temple spires of Prambanan rise against a molten orange sky — sun and moon visible at once, an ancient witness to time.",
+    caption: "The temple spires of Prambanan rise against a molten orange sky with sun and moon visible at once, an ancient witness to time.",
     cameraInfo: "alxv.films"
   },
   {
@@ -306,7 +306,7 @@ export const GALLERY_ITEMS: PhotoItem[] = [
     year: "2024",
     aspect: "tall",
     imageUrl: "/lens-prambanan-tower.jpg?v=1",
-    caption: "Looking up at the main tower of Prambanan, framed by darkness on the left — a study in scale, shadow, and sacred geometry.",
+    caption: "Looking up at the main tower of Prambanan, framed by darkness on the left. A study in scale, shadow, and sacred geometry.",
     cameraInfo: "alxv.films"
   },
   {
@@ -328,7 +328,7 @@ export const GALLERY_ITEMS: PhotoItem[] = [
     year: "2025",
     aspect: "tall",
     imageUrl: "/lens-wild-grass.jpg?v=1",
-    caption: "Monochrome wild reeds bending gently with the breeze — an intimate study of stillness and natural rhythm.",
+    caption: "Monochrome wild reeds bending gently with the breeze, an intimate study of stillness and natural rhythm.",
     cameraInfo: "alxv.films"
   },
   {
@@ -339,7 +339,7 @@ export const GALLERY_ITEMS: PhotoItem[] = [
     year: "2025",
     aspect: "tall",
     imageUrl: "/lens-graduation-thesis.jpg?v=1",
-    caption: "Holding the completed thesis high against the campus facade — celebrating a defining milestone of academic dedication and triumph.",
+    caption: "Holding the completed thesis high against the campus facade, celebrating a defining milestone of academic dedication and triumph.",
     cameraInfo: "alxv.films"
   },
   {
@@ -350,95 +350,100 @@ export const GALLERY_ITEMS: PhotoItem[] = [
     year: "2025",
     aspect: "tall",
     imageUrl: "/lens-fern-frond.jpg?v=1",
-    caption: "Sunlight traces the delicate architecture of a wild fern against the deep darkness — nature’s quiet geometry in vivid green.",
+    caption: "Sunlight traces the delicate architecture of a wild fern against the deep darkness, showing nature’s quiet geometry in vivid green.",
     cameraInfo: "alxv.films"
   }
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
+    id: "799hi-creatives",
+    role: "Founder & Web Developer",
+    type: "Web Studio",
+    organization: "799Hi Creatives",
+    location: "Bandung, Indonesia",
+    period: "2025 to Present",
+    description: "Designing and shipping modern responsive websites under 799Hi Creatives, spanning personal portfolios, custom budgeting web apps, hospitality sites, and interactive wedding invitations.",
+    responsibilities: [
+      "Personal Portfolios",
+      "Custom Web Apps",
+      "Cafe & Brand Sites",
+      "Digital Invitations"
+    ]
+  },
+  {
     id: "easteria-marketing",
     role: "Digital Marketing Officer",
     type: "F&B / Hospitality",
-    organization: "Easteria — Nongs and Chill",
+    organization: "Easteria · Nongs and Chill",
     location: "Biak, Papua",
-    period: "July 2026 — Present",
-    description: "Leading digital marketing strategy, managing the official social media account (@hello.easteria), visual branding, and promoting the breakfast & brunch culinary experience at Kedai Easteria, Biak.",
+    period: "July 2026 to Present",
+    description: "Leading digital marketing, social media (@hello.easteria), food photography, and visual branding for Kedai Easteria in Biak, Papua.",
     responsibilities: [
-      "Digital Marketing Strategy",
-      "Social Media Management (@hello.easteria)",
-      "Food & Beverage Photography",
-      "Video Reels & Content Creation",
-      "Brand Visual Identity",
-      "Customer Engagement & Promotion"
+      "Digital Marketing",
+      "Social Media (@hello.easteria)",
+      "Food Photography",
+      "Reels & Brand Identity"
     ]
   },
   {
     id: "free-and-safe",
-    role: "Visual Content Creator — Part-Time",
-    type: "Part-Time",
+    role: "Visual Content Creator",
+    type: "Part Time",
     organization: "Free and Safe Indonesia",
     location: "Bandung, Indonesia",
-    period: "2026 — Present",
-    description: "Working as a part-time Visual Content Creator, supporting the organization through photography, videography, editing, and creative visual content.",
+    period: "2026 to Present",
+    description: "Producing photography, videography, event coverage, and edited social media content for Free and Safe Indonesia in Bandung.",
     responsibilities: [
       "Photography",
       "Videography",
-      "Event documentation",
-      "Video editing",
-      "Social media content",
-      "Visual storytelling",
-      "Creative collaboration"
+      "Event Coverage",
+      "Video Editing"
     ]
   },
   {
     id: "ps-victor-waang",
     role: "Spiritual Content Editor",
-    organization: "PS. Victor Waang",
+    type: "Spiritual Media",
+    organization: "Ps. Victor Waang",
     location: "Biak, Papua",
     period: "Creative Contributor",
-    description: "Worked as a spiritual content editor for Ps. Victor Waang, transforming sermon messages into impactful short-form video reels, inspiring quotes, and faith-driven social media content to reach and bless a broader audience.",
+    description: "Editing sermon video reels, editorial posters, and digital ministry visuals for Ps. Victor Waang.",
     responsibilities: [
-      "Sermon video editing",
-      "Spiritual content curation",
-      "Social media reels & stories",
-      "Creative typography & posters",
-      "Visual storytelling",
-      "Faith-based messaging",
-      "Digital ministry distribution"
+      "Sermon Video Editing",
+      "Short Form Reels",
+      "Editorial Posters",
+      "Digital Ministry Media"
     ]
   },
   {
     id: "ukor-maranatha",
     role: "President",
+    type: "Student Organization",
     organization: "UKOR Maranatha",
     location: "Bandung, Indonesia",
     period: "2025",
-    description: "Led the student sports and esports organization, coordinating teams, programs, events, communication, and organizational activities.",
+    description: "Led the university sports and esports organization at Maranatha, overseeing core committees, campus tournaments, and member programs.",
     responsibilities: [
-      "Leadership",
-      "Team management",
-      "Communication",
-      "Event planning",
-      "Organization",
-      "Collaboration",
-      "Creative coordination"
+      "Organization Leadership",
+      "Tournament Operations",
+      "Committee Management",
+      "Event Strategy"
     ]
   },
   {
     id: "fisheries-biak",
     role: "Fisheries Administrator",
     type: "Government / Public Sector",
-    organization: "Dinas Perikanan Biak — E-TIFA",
+    organization: "Dinas Perikanan Biak (E-TIFA)",
     location: "Biak, Papua",
-    period: "2022 — 2023",
-    description: "Served as a Fisheries Administrator in Biak, Papua, supporting maritime data administration, vessel registry, and the operations of the E-TIFA (Electronic Tracking & Information Fisheries Application) system.",
+    period: "2022 to 2023",
+    description: "Managed maritime vessel registry, catch log records, and daily operations for the E-TIFA fisheries information system in Biak, Papua.",
     responsibilities: [
-      "Fisheries data recording & administration",
-      "Vessel & catch log management",
-      "Coordination with local fisheries stakeholders",
-      "Field documentation & reporting",
-      "Maritime resource monitoring"
+      "Vessel Registry",
+      "Catch Log Records",
+      "E-TIFA Operations",
+      "Field Reporting"
     ]
   }
 ];
@@ -552,10 +557,10 @@ export const PERSONAL_FACTS = [
   },
   {
     label: "SPORT",
-    detail: "Enthusiastic about all sports — from football and basketball to badminton and beyond."
+    detail: "Enthusiastic about all sports, from football and basketball to badminton and beyond."
   },
   {
     label: "GAMING",
-    detail: "Mobile Legends — Immortal."
+    detail: "Mobile Legends · Immortal."
   }
 ];

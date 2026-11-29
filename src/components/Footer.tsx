@@ -1,91 +1,89 @@
 import React from 'react';
-import { ArrowUp } from 'lucide-react';
+import DoodleCrewFooter, { CrewMember, FooterColumn } from '@/components/ui/doodle-crew-footer';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { MagneticButton } from './MagneticButton';
+import { useTheme } from '../context/ThemeContext';
+
+const BANGPENOM_CREW: CrewMember[] = [
+  { kind: 'yeti', letter: 0, seat: 'front', offset: -0.3, name: 'Bruno', says: 'Yuk ngopi di Easteria Biak!' },
+  { kind: 'bird', letter: 1, seat: 'top', offset: 0.02, name: 'Pip', says: 'Follow @bangpenom dong!' },
+  { kind: 'mushroom', letter: 3, seat: 'front', offset: 0.1, scale: 0.92, name: 'Morel', says: 'Code, lens, & visual stories.' },
+  { kind: 'kid', letter: 5, seat: 'top', offset: -0.04, name: 'Juno', says: 'Bandung × Biak, Papua!' },
+  { kind: 'ghost', letter: 7, seat: 'behind', offset: 0, name: 'Boo', says: 'Klik proyeknya, keren lho!' },
+  { kind: 'cat', letter: 8, seat: 'front', offset: 0.38, flip: true, name: 'Patch', says: 'Cek @alxv.films buat foto lainnya.' },
+];
+
+const FOOTER_COLUMNS: FooterColumn[] = [
+  {
+    title: 'Explore',
+    links: [
+      { label: 'About', href: '#about' },
+      { label: 'Photography', href: '#creative' },
+      { label: 'Experience', href: '#experience' },
+      { label: 'Achievement', href: '#achievement' },
+    ],
+  },
+  {
+    title: 'Selected Work',
+    links: [
+      { label: 'E-TIFA Fisheries', href: '#work' },
+      { label: 'Maranatha Pro League', href: '#work' },
+      { label: 'Easteria Biak', href: '#work' },
+      { label: 'Skills', href: '#skills' },
+    ],
+  },
+  {
+    title: 'Creative',
+    links: [
+      { label: '@bangpenom', href: PERSONAL_INFO.socials.personalInstagram.url, external: true },
+      { label: '@alxv.films', href: PERSONAL_INFO.socials.photographyInstagram.url, external: true },
+      { label: 'Easteria IG', href: 'https://instagram.com/hello.easteria', external: true },
+      { label: 'Work Experience', href: '#experience' },
+    ],
+  },
+  {
+    title: 'Connect',
+    links: [
+      { label: 'Send a Message', href: '#contact' },
+      { label: 'LinkedIn', href: PERSONAL_INFO.socials.linkedin.url, external: true },
+      { label: 'Email Directly', href: `mailto:${PERSONAL_INFO.email}` },
+      { label: 'Download CV', href: '/CV_Alexsander_Josse_Sulistio.pdf' },
+    ],
+  },
+];
 
 export const Footer: React.FC = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
 
   return (
-    <footer id="colophon" className="bg-[#111111] text-[#F7F7F5] py-20 border-t border-[#222222]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16">
-        {/* Top Tier: Brand & Locations */}
-        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-12 border-b border-[#222222] pb-16">
-          <div className="space-y-3">
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight uppercase text-white">
-              {PERSONAL_INFO.name}
-            </h2>
-            <p className="text-sm sm:text-base text-[#999999] tracking-wider uppercase font-medium">
-              {PERSONAL_INFO.positioning}
-            </p>
-            <div className="pt-2 text-xs font-mono text-[#666666] space-y-1">
-              <p>Based in {PERSONAL_INFO.location}</p>
-              <p>{PERSONAL_INFO.origin}</p>
-            </div>
-          </div>
-
-          {/* Social Links & Back to Top */}
-          <div className="flex flex-col sm:flex-row sm:items-end gap-8 lg:gap-16 justify-between lg:justify-end">
-            <div className="space-y-3 text-xs font-mono">
-              <span className="text-[#666666] uppercase block tracking-widest">
-                Network
-              </span>
-              <div className="flex flex-col space-y-2">
-                <a
-                  href={PERSONAL_INFO.socials.personalInstagram.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="OPEN ↗"
-                  className="text-white hover:text-[#0F4C81] transition-colors inline-block w-fit"
-                >
-                  Instagram — @bangpenom ↗
-                </a>
-                <a
-                  href={PERSONAL_INFO.socials.photographyInstagram.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="OPEN ↗"
-                  className="text-white hover:text-[#0F4C81] transition-colors inline-block w-fit"
-                >
-                  Photography — @alxv.films ↗
-                </a>
-                <a
-                  href={PERSONAL_INFO.socials.linkedin.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="OPEN ↗"
-                  className="text-white hover:text-[#0F4C81] transition-colors inline-block w-fit"
-                >
-                  LinkedIn — Alexsander Josse ↗
-                </a>
-              </div>
-            </div>
-
-            <MagneticButton
-              onClick={scrollToTop}
-              className="self-start sm:self-auto"
-            >
-              <div className="inline-flex items-center space-x-2 text-xs font-mono text-[#999999] hover:text-white border border-[#333333] hover:border-white/50 px-4 py-2.5 transition-colors cursor-pointer group">
-                <span>BACK TO TOP</span>
-                <ArrowUp className="w-3.5 h-3.5 transform group-hover:-translate-y-0.5 transition-transform" />
-              </div>
-            </MagneticButton>
-          </div>
-        </div>
-
-        {/* Bottom Tier: Statement & Copyright */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pt-4 text-xs">
-          <div className="font-extrabold tracking-[0.25em] text-white uppercase">
-            {PERSONAL_INFO.statement}
-          </div>
-
-          <div className="text-[#666666] font-mono">
-            © 2026 Alexsander Josse. All rights reserved.
-          </div>
-        </div>
-      </div>
-    </footer>
+    <div className="w-full border-t border-[#E3DDD3] dark:border-white/10">
+      <DoodleCrewFooter
+        wordmark="BANGPENOM"
+        brand="bangpenom"
+        blurb="Alexsander Josse, Creative Technologist & Visual Storyteller crafting web systems, photography, and digital brand experiences between Bandung & Biak, Papua."
+        tagline=""
+        columns={FOOTER_COLUMNS}
+        actions={[]}
+        crew={BANGPENOM_CREW}
+        doodles={['flame', 'star', 'sparkle', 'bolt', 'heart', 'plane', 'spiral']}
+        doodleCount={10}
+        palette={
+          isDark
+            ? { background: '#141210', ink: '#F6F4F0', accent: '#FF4829' }
+            : { background: '#F6F4F0', ink: '#171412', accent: '#FF4829' }
+        }
+        fontFamily="'Inter', 'Arial Black', sans-serif"
+        serifFamily="'Figtree', Georgia, serif"
+        copyright="© 2026 BANGPENOM · Alexsander Josse Sulistio. Bandung & Biak, Papua."
+        legal={[]}
+        socials={[
+          { label: '@bangpenom', href: PERSONAL_INFO.socials.personalInstagram.url, external: true },
+          { label: '@alxv.films', href: PERSONAL_INFO.socials.photographyInstagram.url, external: true },
+          { label: 'LinkedIn', href: PERSONAL_INFO.socials.linkedin.url, external: true },
+        ]}
+        backToTop
+        height="520px"
+      />
+    </div>
   );
 };

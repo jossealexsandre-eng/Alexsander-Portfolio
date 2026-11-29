@@ -1,5 +1,5 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import React from 'react';
+import { motion } from 'motion/react';
 
 interface SectionHeaderProps {
   number: string;
@@ -20,40 +20,14 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
   align = 'left',
   extraRight,
 }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  // Subtle typography parallax for large titles
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start end', 'end start'],
-  });
-
-  const headingY = useTransform(scrollYProgress, [0, 1], [-8, 8]);
-
   return (
-    <div ref={containerRef} className={`mb-12 md:mb-16 ${className}`}>
-      {/* Editorial Number & Label with Expanding Line */}
-      <div className="flex items-center space-x-4 mb-4">
-        <motion.span
-          initial={{ opacity: 0, x: -10 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="text-xs font-mono tracking-[0.25em] text-[#6B6B6B] uppercase shrink-0"
-        >
-          {number} — {label}
-        </motion.span>
-
-        {/* Thin expanding accent line */}
-        <div className="flex-1 h-[1px] bg-[#DDDDD8]/60 overflow-hidden">
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full h-full bg-[#DDDDD8] origin-left"
-          />
-        </div>
+    <div className={`mb-8 md:mb-12 ${className}`}>
+      {/* Editorial Number & Label with Hairline Rule */}
+      <div className="flex items-center space-x-4 mb-3">
+        <span className="text-[11px] font-mono tracking-[0.22em] text-[#FF4829] uppercase shrink-0 font-medium">
+          {number} / {label}
+        </span>
+        <div className="flex-1 h-[1px] bg-[#E3DDD3] dark:bg-white/10" />
       </div>
 
       {/* Main Heading & Description */}
@@ -61,36 +35,27 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
         <div
           className={`flex flex-col ${
             align === 'between'
-              ? 'md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#DDDDD8]'
-              : 'space-y-4'
+              ? 'md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#E3DDD3] dark:border-white/10'
+              : 'space-y-3'
           }`}
         >
           <motion.h2
-            style={{ y: headingY }}
-            initial={{ opacity: 0, y: 25 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="text-4xl sm:text-5xl md:text-6xl font-black text-[#111111] tracking-tight uppercase"
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="text-3xl sm:text-4xl md:text-5xl font-black text-[#171412] dark:text-[#F6F4F0] tracking-[-0.03em] uppercase leading-[1.02]"
           >
             {title}
           </motion.h2>
 
           {description && (
-            <motion.p
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="text-sm md:text-base text-[#6B6B6B] max-w-md leading-relaxed"
-            >
+            <p className="text-sm md:text-[15px] text-[#77716E] dark:text-[#A8A29E] max-w-md leading-relaxed">
               {description}
-            </motion.p>
+            </p>
           )}
 
-          {extraRight && (
-            <div className="mt-4 md:mt-0">{extraRight}</div>
-          )}
+          {extraRight && <div className="mt-3 md:mt-0">{extraRight}</div>}
         </div>
       )}
     </div>
