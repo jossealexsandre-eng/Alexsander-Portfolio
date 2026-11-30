@@ -31,6 +31,7 @@ export interface EndlessProps {
   title?: string;
   eyebrow?: string;
   caption?: string;
+  titlePosition?: "center" | "top";
   backgroundColor?: string;
   titleColor?: string;
   captionColor?: string;
@@ -88,12 +89,22 @@ const css = `
   background-color: var(--endless-bg, #171412);
   border-radius: 6px;
   overflow: hidden;
+  box-shadow: 0 20px 44px -18px rgba(23, 20, 18, 0.24);
   -webkit-transform-style: preserve-3d;
   transform-style: preserve-3d;
   transform-origin: 50% 50%;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   will-change: transform;
+}
+
+.endless-root.endless-title-top .endless-scene {
+  -webkit-perspective-origin: 50% 56%;
+  perspective-origin: 50% 56%;
+}
+
+.endless-root.endless-title-top .endless-plane {
+  top: 56%;
 }
 
 .endless-root .endless-plane img {
@@ -115,8 +126,19 @@ const css = `
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
   text-align: center;
+}
+
+.endless-root.endless-title-top .endless-center {
+  top: 2.25rem;
+  transform: translateX(-50%);
+}
+
+@media (min-width: 768px) {
+  .endless-root.endless-title-top .endless-center {
+    top: 2.75rem;
+  }
 }
 
 .endless-root .endless-eyebrow {
@@ -221,6 +243,7 @@ export default function Endless({
   title = "Endless",
   eyebrow,
   caption = "Ideas that move brands forward",
+  titlePosition = "center",
   backgroundColor = "#171412",
   titleColor = "#f6f4f0",
   captionColor = "#a8a29e",
@@ -328,7 +351,7 @@ export default function Endless({
   return (
     <section
       ref={rootRef}
-      className={`endless-root ${className}`}
+      className={`endless-root ${titlePosition === "top" ? "endless-title-top" : ""} ${className}`}
       style={styleVars}
       aria-label="Endless 3D photography corridor"
     >
@@ -346,24 +369,26 @@ export default function Endless({
         {eyebrow && <span className="endless-eyebrow">{eyebrow}</span>}
         <h2 className="endless-title">{title}</h2>
       </div>
-      <div className="endless-footer">
-        <svg
-          className="endless-globe"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          height="22"
-          width="22"
-          aria-hidden="true"
-        >
-          <path
-            stroke="currentColor"
-            strokeWidth="1.2"
-            d="M23 12c0 -6.075 -4.925 -11 -11 -11m11 11c0 6.075 -4.925 11 -11 11m11 -11c0 2.21 -4.925 4 -11 4S1 14.21 1 12M12 1C5.925 1 1 5.925 1 12M12 1c2.761 0 5 4.925 5 11s-2.239 11 -5 11m0 -22C9.239 1 7 5.925 7 12s2.239 11 5 11M1 12c0 6.075 4.925 11 11 11"
-          />
-        </svg>
-        <p className="endless-caption">{caption}</p>
-      </div>
+      {caption && (
+        <div className="endless-footer">
+          <svg
+            className="endless-globe"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            height="22"
+            width="22"
+            aria-hidden="true"
+          >
+            <path
+              stroke="currentColor"
+              strokeWidth="1.2"
+              d="M23 12c0 -6.075 -4.925 -11 -11 -11m11 11c0 6.075 -4.925 11 -11 11m11 -11c0 2.21 -4.925 4 -11 4S1 14.21 1 12M12 1C5.925 1 1 5.925 1 12M12 1c2.761 0 5 4.925 5 11s-2.239 11 -5 11m0 -22C9.239 1 7 5.925 7 12s2.239 11 5 11M1 12c0 6.075 4.925 11 11 11"
+            />
+          </svg>
+          <p className="endless-caption">{caption}</p>
+        </div>
+      )}
     </section>
   );
 }

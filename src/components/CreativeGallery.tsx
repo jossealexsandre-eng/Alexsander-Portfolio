@@ -2,9 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight, ArrowUpRight, Maximize2, ChevronDown, ChevronUp } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { GALLERY_ITEMS, PERSONAL_INFO } from '../data/portfolioData';
+import { useTheme } from '../context/ThemeContext';
 import Endless from '@/components/ui/endless';
 
 export const CreativeGallery: React.FC = () => {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [showArchive, setShowArchive] = useState(false);
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
@@ -58,17 +61,17 @@ export const CreativeGallery: React.FC = () => {
       id="creative"
       className="bg-[#F6F4F0] dark:bg-[#141210] border-b border-[#E3DDD3] dark:border-white/10 transition-colors duration-300"
     >
-      {/* 3D Endless Photography Corridor (GSAP) anchored to Hero Ink (#171412), Cream (#F6F4F0), & Vermilion (#FF4829) */}
+      {/* 3D Endless Photography Corridor (GSAP) Clean White Light Mode / Warm Ink Dark Mode */}
       <Endless
         images={corridorImages}
         eyebrow="03 / THROUGH MY LENS"
         title="Photography"
-        caption="Visual stories across Bandung, Yogyakarta & Papua"
-        backgroundColor="#171412"
-        titleColor="#F6F4F0"
-        captionColor="#A8A29E"
+        titlePosition="top"
+        caption=""
+        backgroundColor={isDark ? '#141210' : '#FFFFFF'}
+        titleColor={isDark ? '#F6F4F0' : '#171412'}
         accentColor="#FF4829"
-        height="min(84vh, 760px)"
+        height="min(82vh, 720px)"
       />
 
       {/* Compact Control Bar: Expand Full Archive ("Tampilkan Lebih Banyak") + @alxv.films Link */}
