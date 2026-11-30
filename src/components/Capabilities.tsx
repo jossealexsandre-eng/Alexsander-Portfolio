@@ -1,5 +1,13 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useState, useRef, useEffect } from 'react';
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useSpring,
+  useTransform,
+  useReducedMotion,
+  MotionValue,
+} from 'motion/react';
 import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import {
   siHtml5,
@@ -232,24 +240,48 @@ const FloatingLogo: React.FC<FloatingLogoProps> = ({
   );
 };
 
-const SkillsSlideshowContent: React.FC = () => {
+function useIsLargeDesktop(): boolean {
+  const [isLarge, setIsLarge] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const update = () => setIsLarge(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  return isLarge;
+}
+
+interface SkillsSlideshowContentProps {
+  listY: MotionValue<number>;
+  previewY: MotionValue<number>;
+}
+
+const SkillsSlideshowContent: React.FC<SkillsSlideshowContentProps> = ({ listY, previewY }) => {
   const { activeSlide, changeSlide } = useHoverSliderContext();
   const currentSlide = SKILL_SLIDES[activeSlide] ?? SKILL_SLIDES[0];
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       {/* Left: Interactive Staggered Editorial Discipline Titles */}
-      <div className="lg:col-span-7 flex flex-col divide-y divide-[#E3DDD3] dark:divide-white/10 border-t border-b border-[#E3DDD3] dark:border-white/10">
+      <motion.div
+        style={{ y: listY }}
+        className="lg:col-span-7 flex flex-col divide-y divide-[#E3DDD3] dark:divide-white/10 border-t border-b border-[#E3DDD3] dark:border-white/10 will-change-transform"
+      >
         {SKILL_SLIDES.map((slide, index) => {
           const isActive = activeSlide === index;
           return (
-            <div
-              key={slide.id}
-              onMouseEnter={() => changeSlide(index)}
-              onClick={() => changeSlide(index)}
-              className="group py-5 sm:py-6 cursor-pointer transition-colors"
-            >
-              <div className="flex items-center justify-between gap-4">
+            <div key={slide.id} className="group py-5 sm:py-6 transition-colors">
+              <button
+                type="button"
+                onMouseEnter={() => changeSlide(index)}
+                onFocus={() => changeSlide(index)}
+                onClick={() => changeSlide(index)}
+                aria-expanded={isActive}
+                className="w-full min-h-[44px] flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829] rounded"
+              >
                 <div className="flex items-baseline gap-4 sm:gap-6 min-w-0">
                   <span
                     className={`text-xs font-mono tracking-[0.18em] shrink-0 transition-colors duration-300 ${
@@ -264,8 +296,7 @@ const SkillsSlideshowContent: React.FC = () => {
                   <TextStaggerHover
                     index={index}
                     text={slide.title}
-                    tabIndex={0}
-                    className="cursor-pointer text-2xl sm:text-4xl md:text-[42px] font-black uppercase tracking-[-0.03em] text-[#171412] dark:text-[#F6F4F0] focus:outline-none focus-visible:text-[#FF4829]"
+                    className="text-2xl sm:text-4xl md:text-[42px] font-black uppercase tracking-[-0.03em] text-[#171412] dark:text-[#F6F4F0]"
                   />
                 </div>
 
@@ -279,7 +310,7 @@ const SkillsSlideshowContent: React.FC = () => {
                 >
                   <ArrowUpRight className="w-4 h-4" />
                 </span>
-              </div>
+              </button>
 
               <AnimatePresence initial={false}>
                 {isActive && (
@@ -298,10 +329,10 @@ const SkillsSlideshowContent: React.FC = () => {
             </div>
           );
         })}
-      </div>
+      </motion.div>
 
-      {/* Right: Clip-Path Animated Editorial Preview Frame */}
-      <div className="lg:col-span-5">
+      {/* Right: Clip-Path Animated Editorial Preview Frame with Scroll Parallax */}
+      <motion.div style={{ y: previewY }} className="lg:col-span-5 will-change-transform">
         <div
           data-cursor="VIEW"
           className="relative aspect-[4/3] w-full rounded-[12px] overflow-hidden border border-[#E3DDD3] dark:border-white/10 bg-[#171412]"
@@ -320,6 +351,8 @@ const SkillsSlideshowContent: React.FC = () => {
                     imageUrl={slide.imageUrl}
                     src={slide.imageUrl}
                     alt={slide.title}
+                    width={960}
+                    height={720}
                     style={
                       slide.objectPosition
                         ? { objectPosition: slide.objectPosition }
@@ -349,7 +382,7 @@ const SkillsSlideshowContent: React.FC = () => {
             </span>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };
@@ -359,46 +392,76 @@ export const Capabilities: React.FC = () => {
   const isDark = theme === 'dark';
   const [paused, setPaused] = useState(false);
   const [inspected, setInspected] = useState<BrandLogo | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion() ?? false;
+  const isLargeDesktop = useIsLargeDesktop();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 115,
+    damping: 26,
+    mass: 0.35,
+  });
+
+  const listY = useTransform(
+    smoothProgress,
+    [0, 1],
+    isLargeDesktop && !prefersReducedMotion ? [-10, 12] : [0, 0]
+  );
+  const previewY = useTransform(
+    smoothProgress,
+    [0, 1],
+    isLargeDesktop && !prefersReducedMotion ? [26, -24] : [0, 0]
+  );
+
+  // Opposite scroll-driven horizontal parallax shifts on the two brand marquee tracks
+  const track1ShiftX = useTransform(
+    smoothProgress,
+    [0, 1],
+    prefersReducedMotion ? [0, 0] : isLargeDesktop ? [-36, 36] : [-14, 14]
+  );
+  const track2ShiftX = useTransform(
+    smoothProgress,
+    [0, 1],
+    prefersReducedMotion ? [0, 0] : isLargeDesktop ? [36, -36] : [14, -14]
+  );
 
   return (
     <section
+      ref={sectionRef}
       id="skills"
-      className="py-14 md:py-20 bg-[#EFE9DF] dark:bg-[#1B1816] transition-colors duration-300"
+      className="py-14 md:py-22 bg-[#EFE9DF] dark:bg-[#1B1816] transition-colors duration-300 overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <SectionHeader
           number="07"
           label="SKILLS"
           title="Skills"
-          description="Hover each discipline to preview my work across engineering, visual craft, branding, and leadership."
+          description="Select or hover each discipline to preview work across engineering, visual craft, branding, and leadership."
           align="between"
         />
 
-        {/* Interactive Animated Hover Slideshow (replaces static skill cards) */}
+        {/* Interactive Animated Hover Slideshow with Parallax Preview Frame */}
         <HoverSlider>
-          <SkillsSlideshowContent />
+          <SkillsSlideshowContent listY={listY} previewY={previewY} />
         </HoverSlider>
 
-        {/* Clean Frameless Dual-Direction Brand Logo Marquee (Zero Box / Zero Background) */}
+        {/* Clean Frameless Dual-Direction Brand Logo Marquee with Scroll-Linked Horizontal Drift */}
         <div className="mt-14 md:mt-16 pt-10 border-t border-[#E3DDD3] dark:border-white/10">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
-            <div className="flex items-center gap-2.5">
-              <span
-                className={`w-1.5 h-1.5 rounded-full bg-[#FF4829] ${
-                  paused ? 'opacity-40' : 'animate-pulse'
-                }`}
-                aria-hidden="true"
-              />
-              <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-[#171412] dark:text-[#F6F4F0] font-medium">
-                {inspected ? `${inspected.name} · ${inspected.group}` : 'Tools & Daily Stack'}
-              </span>
-            </div>
+            <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-[#171412] dark:text-[#F6F4F0] font-medium">
+              {inspected ? `${inspected.name} · ${inspected.group}` : 'Tools & Daily Stack'}
+            </span>
 
             <button
               type="button"
               onClick={() => setPaused((prev) => !prev)}
               aria-pressed={paused}
-              className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] text-[#77716E] dark:text-[#A8A29E] hover:text-[#FF4829] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3 text-[11px] font-mono uppercase tracking-[0.18em] text-[#77716E] dark:text-[#A8A29E] hover:text-[#FF4829] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829] rounded"
             >
               {paused ? (
                 <>
@@ -414,80 +477,84 @@ export const Capabilities: React.FC = () => {
             </button>
           </div>
 
-          {/* Track 1: Engineering Logos Sliding RIGHT */}
-          <div className="skills-track-shell">
-            <div className="skills-marquee-mask overflow-hidden pt-9 pb-4">
-              <div
-                className={`skills-marquee-track skills-marquee-right ${
-                  paused ? 'skills-marquee-paused' : ''
-                }`}
-              >
-                <div className="flex shrink-0 items-center gap-10 sm:gap-14 md:gap-16 pr-10 sm:pr-14 md:pr-16">
-                  {ENGINEERING_LOGOS.map((logo) => (
-                    <FloatingLogo
-                      key={logo.id}
-                      logo={logo}
-                      isDark={isDark}
-                      suffix="a"
-                      onInspect={setInspected}
-                    />
-                  ))}
-                </div>
+          {/* Track 1: Engineering Logos Sliding RIGHT + Scroll Horizontal Parallax */}
+          <div className="skills-track-shell overflow-hidden">
+            <motion.div style={{ x: track1ShiftX }} className="will-change-transform">
+              <div className="skills-marquee-mask overflow-hidden pt-9 pb-4">
                 <div
-                  className="flex shrink-0 items-center gap-10 sm:gap-14 md:gap-16 pr-10 sm:pr-14 md:pr-16"
-                  aria-hidden="true"
+                  className={`skills-marquee-track skills-marquee-right ${
+                    paused ? 'skills-marquee-paused' : ''
+                  }`}
                 >
-                  {ENGINEERING_LOGOS.map((logo) => (
-                    <FloatingLogo
-                      key={`${logo.id}-clone`}
-                      logo={logo}
-                      isDark={isDark}
-                      suffix="b"
-                      isClone
-                      onInspect={setInspected}
-                    />
-                  ))}
+                  <div className="flex shrink-0 items-center gap-10 sm:gap-14 md:gap-16 pr-10 sm:pr-14 md:pr-16">
+                    {ENGINEERING_LOGOS.map((logo) => (
+                      <FloatingLogo
+                        key={logo.id}
+                        logo={logo}
+                        isDark={isDark}
+                        suffix="a"
+                        onInspect={setInspected}
+                      />
+                    ))}
+                  </div>
+                  <div
+                    className="flex shrink-0 items-center gap-10 sm:gap-14 md:gap-16 pr-10 sm:pr-14 md:pr-16"
+                    aria-hidden="true"
+                  >
+                    {ENGINEERING_LOGOS.map((logo) => (
+                      <FloatingLogo
+                        key={`${logo.id}-clone`}
+                        logo={logo}
+                        isDark={isDark}
+                        suffix="b"
+                        isClone
+                        onInspect={setInspected}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
 
-          {/* Track 2: AI & Creative Logos Sliding LEFT */}
-          <div className="skills-track-shell">
-            <div className="skills-marquee-mask overflow-hidden pt-8 pb-3">
-              <div
-                className={`skills-marquee-track skills-marquee-left ${
-                  paused ? 'skills-marquee-paused' : ''
-                }`}
-              >
-                <div className="flex shrink-0 items-center gap-10 sm:gap-14 md:gap-16 pr-10 sm:pr-14 md:pr-16">
-                  {AI_CREATIVE_LOGOS.map((logo) => (
-                    <FloatingLogo
-                      key={logo.id}
-                      logo={logo}
-                      isDark={isDark}
-                      suffix="a"
-                      onInspect={setInspected}
-                    />
-                  ))}
-                </div>
+          {/* Track 2: AI & Creative Logos Sliding LEFT + Opposite Scroll Horizontal Parallax */}
+          <div className="skills-track-shell overflow-hidden">
+            <motion.div style={{ x: track2ShiftX }} className="will-change-transform">
+              <div className="skills-marquee-mask overflow-hidden pt-8 pb-3">
                 <div
-                  className="flex shrink-0 items-center gap-10 sm:gap-14 md:gap-16 pr-10 sm:pr-14 md:pr-16"
-                  aria-hidden="true"
+                  className={`skills-marquee-track skills-marquee-left ${
+                    paused ? 'skills-marquee-paused' : ''
+                  }`}
                 >
-                  {AI_CREATIVE_LOGOS.map((logo) => (
-                    <FloatingLogo
-                      key={`${logo.id}-clone`}
-                      logo={logo}
-                      isDark={isDark}
-                      suffix="b"
-                      isClone
-                      onInspect={setInspected}
-                    />
-                  ))}
+                  <div className="flex shrink-0 items-center gap-10 sm:gap-14 md:gap-16 pr-10 sm:pr-14 md:pr-16">
+                    {AI_CREATIVE_LOGOS.map((logo) => (
+                      <FloatingLogo
+                        key={logo.id}
+                        logo={logo}
+                        isDark={isDark}
+                        suffix="a"
+                        onInspect={setInspected}
+                      />
+                    ))}
+                  </div>
+                  <div
+                    className="flex shrink-0 items-center gap-10 sm:gap-14 md:gap-16 pr-10 sm:pr-14 md:pr-16"
+                    aria-hidden="true"
+                  >
+                    {AI_CREATIVE_LOGOS.map((logo) => (
+                      <FloatingLogo
+                        key={`${logo.id}-clone`}
+                        logo={logo}
+                        isDark={isDark}
+                        suffix="b"
+                        isClone
+                        onInspect={setInspected}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

@@ -1,6 +1,13 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { ArrowUpRight, Copy, Check, Mail, Download, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useSpring,
+  useTransform,
+  useReducedMotion,
+} from 'motion/react';
 import emailjs from '@emailjs/browser';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
@@ -15,8 +22,48 @@ interface ContactSectionProps {
   onOpenMessageModal?: () => void;
 }
 
+function useIsLargeDesktop(): boolean {
+  const [isLarge, setIsLarge] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const update = () => setIsLarge(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  return isLarge;
+}
+
 export const ContactSection: React.FC<ContactSectionProps> = () => {
+  const sectionRef = useRef<HTMLElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const prefersReducedMotion = useReducedMotion() ?? false;
+  const isLargeDesktop = useIsLargeDesktop();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 115,
+    damping: 26,
+    mass: 0.35,
+  });
+
+  const leftColY = useTransform(
+    smoothProgress,
+    [0, 1],
+    isLargeDesktop && !prefersReducedMotion ? [-12, 12] : [0, 0]
+  );
+  const formCardY = useTransform(
+    smoothProgress,
+    [0, 1],
+    isLargeDesktop && !prefersReducedMotion ? [22, -18] : [0, 0]
+  );
+
   const [copied, setCopied] = useState(false);
   const [sendStatus, setSendStatus] = useState<SendStatus>('idle');
   const [formState, setFormState] = useState({
@@ -90,13 +137,17 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="contact"
-      className="py-14 md:py-20 bg-[#FFFFFF] dark:bg-[#141210] transition-colors duration-300"
+      className="py-14 md:py-22 bg-[#FFFFFF] dark:bg-[#141210] transition-colors duration-300 overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Left Column */}
-          <div className="lg:col-span-6 flex flex-col justify-between space-y-8">
+          <motion.div
+            style={{ y: leftColY }}
+            className="lg:col-span-6 flex flex-col justify-between space-y-8 will-change-transform"
+          >
             <div className="space-y-4">
               <span className="text-[11px] font-mono tracking-[0.22em] text-[#FF4829] uppercase block font-medium">
                 LET'S TALK
@@ -123,7 +174,7 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="p-1.5 rounded-full hover:bg-[#EFE9DF] dark:hover:bg-white/10 transition-colors text-[#77716E] dark:text-[#A8A29E] hover:text-[#171412] dark:hover:text-white cursor-pointer"
+                    className="w-10 h-10 -mr-1.5 rounded-full hover:bg-[#EFE9DF] dark:hover:bg-white/10 transition-colors text-[#77716E] dark:text-[#A8A29E] hover:text-[#171412] dark:hover:text-white cursor-pointer grid place-items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
                     title="Copy Email Address"
                     aria-label="Copy Email Address"
                   >
@@ -185,10 +236,13 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
                 </a>
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Right Column: Direct Message Form */}
-          <div className="lg:col-span-6">
+          {/* Right Column: Direct Message Form with Subtle Scroll Parallax */}
+          <motion.div
+            style={{ y: formCardY }}
+            className="lg:col-span-6 will-change-transform"
+          >
             <div className="rounded-[10px] bg-[#FBF9F5] dark:bg-[#1C1917] border border-[#E3DDD3] dark:border-white/10 p-6 sm:p-8">
               <div className="mb-5">
                 <span className="text-[11px] font-mono tracking-widest text-[#FF4829] uppercase block mb-1">
@@ -283,9 +337,9 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
                           required
                           value={formState.from_name}
                           onChange={(e) => setFormState({ ...formState, from_name: e.target.value })}
-                          placeholder="e.g. Elena Hartono"
+                          placeholder="Your name or organization"
                           disabled={sendStatus === 'sending'}
-                          className="w-full px-3.5 py-2.5 rounded-[6px] bg-[#F6F4F0] dark:bg-[#141210] border border-[#E3DDD3] dark:border-white/12 focus:border-[#FF4829] focus:outline-none text-sm text-[#171412] dark:text-[#F6F4F0] disabled:opacity-50 transition-colors"
+                          className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[6px] bg-[#F6F4F0] dark:bg-[#141210] border border-[#E3DDD3] dark:border-white/12 focus:border-[#FF4829] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]/40 text-sm text-[#171412] dark:text-[#F6F4F0] disabled:opacity-50 transition-colors"
                         />
                       </div>
 
@@ -303,9 +357,9 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
                           required
                           value={formState.reply_to}
                           onChange={(e) => setFormState({ ...formState, reply_to: e.target.value })}
-                          placeholder="elena@example.com"
+                          placeholder="you@example.com"
                           disabled={sendStatus === 'sending'}
-                          className="w-full px-3.5 py-2.5 rounded-[6px] bg-[#F6F4F0] dark:bg-[#141210] border border-[#E3DDD3] dark:border-white/12 focus:border-[#FF4829] focus:outline-none text-sm text-[#171412] dark:text-[#F6F4F0] disabled:opacity-50 transition-colors"
+                          className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[6px] bg-[#F6F4F0] dark:bg-[#141210] border border-[#E3DDD3] dark:border-white/12 focus:border-[#FF4829] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]/40 text-sm text-[#171412] dark:text-[#F6F4F0] disabled:opacity-50 transition-colors"
                         />
                       </div>
                     </div>
@@ -375,7 +429,7 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
                 )}
               </AnimatePresence>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

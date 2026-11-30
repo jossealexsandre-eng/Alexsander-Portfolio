@@ -1,6 +1,13 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { ChevronLeft, ChevronRight, X, Maximize2 } from 'lucide-react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useSpring,
+  useTransform,
+  useReducedMotion,
+} from 'motion/react';
+import { ChevronLeft, ChevronRight, X, Maximize2, Pause, Play } from 'lucide-react';
 import { SectionHeader } from './SectionHeader';
 import actionPlanSolo from '../assets/action-plan-solo.jpg';
 import actionPlanTeam from '../assets/action-plan-team.jpg';
@@ -101,14 +108,59 @@ const SLIDES: AchievementSlide[] = [
 
 const AUTOPLAY_MS = 3000;
 
+function useIsDesktop(): boolean {
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  return isDesktop;
+}
+
 export const Achievement: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion() ?? false;
+  const isDesktop = useIsDesktop();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 115,
+    damping: 26,
+    mass: 0.35,
+  });
+
+  // Counter-parallax depth between left details and right showcase stage on desktop
+  const detailsY = useTransform(
+    smoothProgress,
+    [0, 1],
+    isDesktop && !prefersReducedMotion ? [-14, 14] : [0, 0]
+  );
+  const stageY = useTransform(
+    smoothProgress,
+    [0, 1],
+    isDesktop && !prefersReducedMotion ? [28, -24] : [0, 0]
+  );
+  const innerPhotoY = useTransform(
+    smoothProgress,
+    [0, 1],
+    prefersReducedMotion ? [0, 0] : isDesktop ? [-18, 18] : [-8, 8]
+  );
 
   const currentSlide = SLIDES[activeIndex];
   const currentGroup = ACHIEVEMENT_GROUPS[currentSlide.groupIndex];
-  const autoplayActive = !lightboxOpen && !prefersReducedMotion;
+  const autoplayActive = !isPaused && !lightboxOpen && !prefersReducedMotion;
 
   const goNext = useCallback(() => {
     setActiveIndex((prev) => (prev + 1) % SLIDES.length);
@@ -152,8 +204,9 @@ export const Achievement: React.FC = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="achievement"
-      className="py-14 md:py-20 bg-[#EFE9DF] dark:bg-[#1B1816] transition-colors duration-300"
+      className="py-14 md:py-22 bg-[#EFE9DF] dark:bg-[#1B1816] transition-colors duration-300 overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <SectionHeader
@@ -166,7 +219,10 @@ export const Achievement: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column: Clean Synchronized Editorial Details + Group Switcher */}
-          <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
+          <motion.div
+            style={{ y: detailsY }}
+            className="lg:col-span-5 flex flex-col justify-between space-y-8 will-change-transform"
+          >
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentGroup.id}
@@ -213,10 +269,11 @@ export const Achievement: React.FC = () => {
                     key={group.id}
                     type="button"
                     onClick={() => selectGroup(idx)}
-                    className={`w-full text-left py-2.5 px-3 rounded-[8px] flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                    aria-pressed={isSelected}
+                    className={`w-full min-h-[44px] text-left py-2.5 px-3.5 rounded-[8px] flex items-center justify-between gap-3 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829] ${
                       isSelected
                         ? 'bg-[#FBF9F5] dark:bg-[#1C1917] border border-[#E3DDD3] dark:border-white/12'
-                        : 'border border-transparent hover:bg-[#FBF9F5]/60 dark:hover:bg-white/5 opacity-65 hover:opacity-100'
+                        : 'border border-transparent hover:bg-[#FBF9F5]/60 dark:hover:bg-white/5 opacity-70 hover:opacity-100'
                     }`}
                   >
                     <div className="flex items-baseline gap-3 min-w-0">
@@ -238,10 +295,13 @@ export const Achievement: React.FC = () => {
                 );
               })}
             </div>
-          </div>
+          </motion.div>
 
-          {/* Right Column: Large Auto-Sliding Carousel Moving Right Every 3 Seconds */}
-          <div className="lg:col-span-7 space-y-3">
+          {/* Right Column: Parallax Showcase Frame + Accessible Controls */}
+          <motion.div
+            style={{ y: stageY }}
+            className="lg:col-span-7 space-y-3 will-change-transform"
+          >
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[12px] border border-[#E3DDD3] dark:border-white/10 bg-[#171412] group">
               <AnimatePresence initial={false}>
                 <motion.div
@@ -257,13 +317,19 @@ export const Achievement: React.FC = () => {
                     onClick={() => setLightboxOpen(true)}
                     data-cursor="VIEW"
                     aria-label={`View ${currentSlide.caption} full size`}
-                    className="relative block size-full cursor-pointer focus:outline-none"
+                    className="relative block size-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FF4829]"
                   >
-                    <img
+                    <motion.img
                       src={currentSlide.src}
                       alt={currentSlide.alt}
-                      style={{ objectPosition: currentSlide.objectPosition }}
-                      className="size-full object-cover"
+                      width={1200}
+                      height={900}
+                      style={{
+                        objectPosition: currentSlide.objectPosition,
+                        y: innerPhotoY,
+                        scale: prefersReducedMotion ? 1 : 1.07,
+                      }}
+                      className="size-full object-cover will-change-transform"
                       loading="eager"
                     />
                   </button>
@@ -275,43 +341,79 @@ export const Achievement: React.FC = () => {
                 type="button"
                 onClick={() => setLightboxOpen(true)}
                 aria-label="Open fullscreen preview"
-                className="absolute top-3.5 right-3.5 z-20 p-2 rounded-full bg-[#171412]/65 hover:bg-[#FF4829] text-[#F6F4F0] backdrop-blur-xs opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all cursor-pointer"
+                className="absolute top-3.5 right-3.5 z-20 w-11 h-11 rounded-full bg-[#171412]/70 hover:bg-[#FF4829] text-[#F6F4F0] backdrop-blur-xs grid place-items-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
               >
                 <Maximize2 className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
-            {/* Minimal 5-Segment Auto Progress Line Only */}
-            <div className="grid grid-cols-5 gap-2">
-              {SLIDES.map((slide, idx) => {
-                const isCurrent = idx === activeIndex;
-                const isPast = idx < activeIndex;
-                return (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    onClick={() => setActiveIndex(idx)}
-                    aria-label={`Show slide ${idx + 1}: ${slide.caption}`}
-                    className="relative h-1 rounded-full bg-[#E3DDD3] dark:bg-white/15 overflow-hidden cursor-pointer"
-                  >
-                    {isPast && <span className="absolute inset-0 bg-[#FF4829]/55" />}
-                    {isCurrent && (
-                      <motion.span
-                        key={`${slide.id}-${autoplayActive ? 'play' : 'pause'}`}
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: 1 }}
-                        transition={{
-                          duration: autoplayActive ? AUTOPLAY_MS / 1000 : 0.25,
-                          ease: 'linear',
-                        }}
-                        className="absolute inset-0 bg-[#FF4829] origin-left"
-                      />
-                    )}
-                  </button>
-                );
-              })}
+            {/* Minimal 5-Segment Progress Rail + Accessible Pause/Prev/Next Controls (R-39) */}
+            <div className="flex items-center gap-3">
+              <div className="flex-1 grid grid-cols-5 gap-2">
+                {SLIDES.map((slide, idx) => {
+                  const isCurrent = idx === activeIndex;
+                  const isPast = idx < activeIndex;
+                  return (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      aria-label={`Show slide ${idx + 1}: ${slide.caption}`}
+                      className="group/bar py-3 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829] rounded"
+                    >
+                      <span className="relative block h-1 rounded-full bg-[#E3DDD3] dark:bg-white/15 overflow-hidden">
+                        {isPast && <span className="absolute inset-0 bg-[#FF4829]/55" />}
+                        {isCurrent && (
+                          <motion.span
+                            key={`${slide.id}-${autoplayActive ? 'play' : 'pause'}`}
+                            initial={{ scaleX: 0 }}
+                            animate={{ scaleX: 1 }}
+                            transition={{
+                              duration: autoplayActive ? AUTOPLAY_MS / 1000 : 0.25,
+                              ease: 'linear',
+                            }}
+                            className="absolute inset-0 bg-[#FF4829] origin-left"
+                          />
+                        )}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setIsPaused((prev) => !prev)}
+                  aria-pressed={isPaused}
+                  aria-label={isPaused ? 'Resume achievement slideshow' : 'Pause achievement slideshow'}
+                  className="w-11 h-11 rounded-full border border-[#E3DDD3] dark:border-white/15 bg-[#FBF9F5] dark:bg-[#1C1917] text-[#171412] dark:text-[#F6F4F0] hover:border-[#FF4829] hover:text-[#FF4829] grid place-items-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
+                >
+                  {isPaused ? (
+                    <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                  ) : (
+                    <Pause className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  aria-label="Previous achievement slide"
+                  className="w-11 h-11 rounded-full border border-[#E3DDD3] dark:border-white/15 bg-[#FBF9F5] dark:bg-[#1C1917] text-[#171412] dark:text-[#F6F4F0] hover:border-[#FF4829] hover:text-[#FF4829] grid place-items-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
+                >
+                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={goNext}
+                  aria-label="Next achievement slide"
+                  className="w-11 h-11 rounded-full border border-[#E3DDD3] dark:border-white/15 bg-[#FBF9F5] dark:bg-[#1C1917] text-[#171412] dark:text-[#F6F4F0] hover:border-[#FF4829] hover:text-[#FF4829] grid place-items-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
+                >
+                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 
@@ -342,7 +444,7 @@ export const Achievement: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setLightboxOpen(false)}
-                className="p-2 text-white/80 hover:text-white hover:bg-white/10 rounded-full transition-colors cursor-pointer"
+                className="w-11 h-11 grid place-items-center text-white/80 hover:text-white hover:bg-white/10 rounded-full transition-colors cursor-pointer"
                 aria-label="Close preview"
               >
                 <X className="w-5 h-5" />
@@ -356,7 +458,7 @@ export const Achievement: React.FC = () => {
               <button
                 type="button"
                 onClick={goPrev}
-                className="absolute left-2 sm:left-6 z-10 p-3 rounded-full bg-[#171412]/70 hover:bg-[#FF4829] text-white border border-white/20 transition-colors cursor-pointer"
+                className="absolute left-2 sm:left-6 z-10 w-11 h-11 grid place-items-center rounded-full bg-[#171412]/70 hover:bg-[#FF4829] text-white border border-white/20 transition-colors cursor-pointer"
                 aria-label="Previous photo"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -375,7 +477,7 @@ export const Achievement: React.FC = () => {
               <button
                 type="button"
                 onClick={goNext}
-                className="absolute right-2 sm:right-6 z-10 p-3 rounded-full bg-[#171412]/70 hover:bg-[#FF4829] text-white border border-white/20 transition-colors cursor-pointer"
+                className="absolute right-2 sm:right-6 z-10 w-11 h-11 grid place-items-center rounded-full bg-[#171412]/70 hover:bg-[#FF4829] text-white border border-white/20 transition-colors cursor-pointer"
                 aria-label="Next photo"
               >
                 <ChevronRight className="w-5 h-5" />

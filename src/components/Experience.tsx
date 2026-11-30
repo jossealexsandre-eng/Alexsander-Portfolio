@@ -316,12 +316,204 @@ const ParallaxPhotoFrame: React.FC<ParallaxPhotoFrameProps> = ({
   );
 };
 
+interface StudioHorizontalRailProps {
+  projects: GalleryPhoto[];
+  progress: MotionValue<number>;
+  reducedMotion: boolean;
+  onSelectProject: (index: number) => void;
+}
+
+const StudioHorizontalRail: React.FC<StudioHorizontalRailProps> = ({
+  projects,
+  progress,
+  reducedMotion,
+  onSelectProject,
+}) => {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const [scrollRatio, setScrollRatio] = useState(0);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+  const [activeCard, setActiveCard] = useState(1);
+
+  // Subtle horizontal scroll-linked parallax drift as user scrolls past this row
+  const railDriftX = useTransform(progress, [0, 1], reducedMotion ? [0, 0] : [18, -18]);
+
+  const syncRailMetrics = () => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, el.scrollLeft / maxScroll)) : 0;
+    setScrollRatio(ratio);
+    setCanPrev(el.scrollLeft > 8);
+    setCanNext(el.scrollLeft < maxScroll - 8);
+    const approxIdx = Math.min(
+      projects.length,
+      Math.max(1, Math.round(ratio * (projects.length - 1)) + 1)
+    );
+    setActiveCard(approxIdx);
+  };
+
+  useEffect(() => {
+    syncRailMetrics();
+    const el = scrollerRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(syncRailMetrics);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [projects.length]);
+
+  const scrollByCard = (direction: -1 | 1) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const step = Math.max(260, Math.round(el.clientWidth * 0.72));
+    el.scrollBy({
+      left: direction * step,
+      behavior: reducedMotion ? 'auto' : 'smooth',
+    });
+  };
+
+  return (
+    <div className="pt-3 space-y-3.5">
+      {/* Studio Header + Interactive Horizontal Controls */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3.5">
+          <img
+            src={logo799Hi}
+            alt="799Hi Creatives Logo"
+            width={112}
+            height={24}
+            className="h-6 w-auto object-contain"
+          />
+          <a
+            href="https://799hi.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 min-h-[44px] text-[11px] font-mono uppercase tracking-[0.16em] text-[#FF4829] hover:text-[#171412] dark:hover:text-[#F6F4F0] transition-colors"
+          >
+            <span>799hi.vercel.app</span>
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <span className="text-[11px] font-mono tracking-[0.16em] uppercase text-[#77716E] dark:text-[#A8A29E] mr-1">
+            {String(activeCard).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+          </span>
+          <button
+            type="button"
+            onClick={() => scrollByCard(-1)}
+            disabled={!canPrev}
+            aria-label="Scroll 799Hi projects left"
+            className="w-11 h-11 rounded-full border border-[#E3DDD3] dark:border-white/15 bg-[#FBF9F5] dark:bg-[#1C1917] text-[#171412] dark:text-[#F6F4F0] hover:border-[#FF4829] hover:text-[#FF4829] disabled:opacity-35 disabled:hover:border-[#E3DDD3] disabled:hover:text-[#171412] dark:disabled:hover:text-[#F6F4F0] grid place-items-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
+          >
+            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollByCard(1)}
+            disabled={!canNext}
+            aria-label="Scroll 799Hi projects right"
+            className="w-11 h-11 rounded-full border border-[#E3DDD3] dark:border-white/15 bg-[#FBF9F5] dark:bg-[#1C1917] text-[#171412] dark:text-[#F6F4F0] hover:border-[#FF4829] hover:text-[#FF4829] disabled:opacity-35 disabled:hover:border-[#E3DDD3] disabled:hover:text-[#171412] dark:disabled:hover:text-[#F6F4F0] grid place-items-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
+          >
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      {/* Horizontal Scrollable Showcase Strip with Gentle Parallax Drift */}
+      <div className="overflow-hidden -mx-1 px-1">
+        <motion.div style={{ x: railDriftX }} className="will-change-transform">
+          <div
+            ref={scrollerRef}
+            onScroll={syncRailMetrics}
+            tabIndex={0}
+            aria-label="799Hi Creatives shipped websites horizontal gallery"
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                scrollByCard(1);
+              } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                scrollByCard(-1);
+              }
+            }}
+            className="flex gap-4 md:gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829] rounded-[10px]"
+          >
+            {projects.map((project, projIdx) => (
+              <figure
+                key={project.label}
+                className="w-[78vw] max-w-[320px] sm:w-[290px] md:w-[310px] shrink-0 snap-start space-y-2.5"
+              >
+                <button
+                  type="button"
+                  onClick={() => onSelectProject(projIdx)}
+                  data-cursor="VIEW"
+                  aria-label={`Inspect ${project.label}`}
+                  className="group relative block aspect-[16/10] w-full overflow-hidden rounded-[8px] border border-[#E3DDD3] dark:border-white/10 bg-[#171412] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
+                >
+                  <img
+                    src={project.src}
+                    alt={project.label}
+                    width={640}
+                    height={400}
+                    style={{ objectPosition: project.objectPosition ?? '50% 0%' }}
+                    className="size-full object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    loading="lazy"
+                  />
+                  <span className="pointer-events-none absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-[#171412]/80 text-[#F6F4F0] text-[10px] font-mono tracking-[0.14em] uppercase border border-white/15">
+                    {String(projIdx + 1).padStart(2, '0')}
+                  </span>
+                </button>
+
+                <figcaption className="flex items-start justify-between gap-2 px-0.5">
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-[#171412] dark:text-[#F6F4F0] truncate">
+                      {project.label}
+                    </p>
+                    {project.role && (
+                      <p className="text-[11px] font-mono text-[#77716E] dark:text-[#A8A29E] truncate">
+                        {project.role}
+                      </p>
+                    )}
+                  </div>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-0.5 min-h-[32px] px-2 text-[10px] font-mono uppercase tracking-[0.14em] text-[#FF4829] hover:text-[#171412] dark:hover:text-[#F6F4F0] transition-colors shrink-0"
+                    >
+                      <span>Live</span>
+                      <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  )}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Live Horizontal Scrub Progress Rail */}
+      <div className="flex items-center gap-3 pt-0.5">
+        <div className="relative flex-1 h-[2px] rounded-full bg-[#E3DDD3] dark:bg-white/12 overflow-hidden">
+          <div
+            className="h-full bg-[#FF4829] rounded-full transition-all duration-150"
+            style={{ width: `${Math.max(14, Math.round(scrollRatio * 100))}%` }}
+          />
+        </div>
+        <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#77716E] dark:text-[#A8A29E] shrink-0">
+          Swipe / Scroll →
+        </span>
+      </div>
+    </div>
+  );
+};
+
 interface ExperienceParallaxRowProps {
   exp: ExperienceItem;
   index: number;
   reducedMotion: boolean;
-  showAll799Hi: boolean;
-  onToggle799Hi: () => void;
   showAllUkorPhotos: boolean;
   onToggleUkorPhotos: () => void;
   onOpenLightbox: (state: LightboxState) => void;
@@ -331,8 +523,6 @@ const ExperienceParallaxRow: React.FC<ExperienceParallaxRowProps> = ({
   exp,
   index,
   reducedMotion,
-  showAll799Hi,
-  onToggle799Hi,
   showAllUkorPhotos,
   onToggleUkorPhotos,
   onOpenLightbox,
@@ -372,9 +562,6 @@ const ExperienceParallaxRow: React.FC<ExperienceParallaxRowProps> = ({
     reducedMotion ? [1, 1] : [0.18, 1]
   );
 
-  const visible799HiProjects = showAll799Hi
-    ? STUDIO_799HI_PROJECTS
-    : STUDIO_799HI_PROJECTS.slice(0, 3);
   const visibleUkorPhotos = showAllUkorPhotos ? UKOR_MOMENTS : UKOR_MOMENTS.slice(0, 3);
   const formattedNumber = String(index + 1).padStart(2, '0');
 
@@ -439,70 +626,21 @@ const ExperienceParallaxRow: React.FC<ExperienceParallaxRowProps> = ({
             )}
           </div>
 
-          {/* 799Hi Creatives: Official Studio Header + Clean Showcase of All Shipped Projects */}
+          {/* 799Hi Creatives: Interactive Horizontal Scroll Rail for All 7 Shipped Projects */}
           {exp.id === '799hi-creatives' && (
-            <div className="pt-3 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3.5">
-                  <img
-                    src={logo799Hi}
-                    alt="799Hi Creatives Logo"
-                    className="h-6 w-auto object-contain"
-                  />
-                  <a
-                    href="https://799hi.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-[0.16em] text-[#FF4829] hover:text-[#171412] dark:hover:text-[#F6F4F0] transition-colors"
-                  >
-                    <span>799hi.vercel.app</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={onToggle799Hi}
-                  aria-expanded={showAll799Hi}
-                  className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.16em] text-[#171412] dark:text-[#F6F4F0] hover:text-[#FF4829] dark:hover:text-[#FF4829] transition-colors cursor-pointer"
-                >
-                  <span>
-                    {showAll799Hi
-                      ? 'Sembunyikan Proyek'
-                      : `Lihat Semua Proyek (+${STUDIO_799HI_PROJECTS.length - 3})`}
-                  </span>
-                  {showAll799Hi ? (
-                    <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
-                  ) : (
-                    <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
-                  )}
-                </button>
-              </div>
-
-              <div className="pb-4 grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-5">
-                {visible799HiProjects.map((project, projIdx) => (
-                  <ParallaxPhotoFrame
-                    key={project.label}
-                    photo={project}
-                    aspectClass="aspect-[16/10]"
-                    colIndex={projIdx}
-                    progress={smoothProgress}
-                    reducedMotion={reducedMotion}
-                    indexLabel={String(projIdx + 1).padStart(2, '0')}
-                    showCaptionBelow
-                    gentleZoom
-                    onClick={() =>
-                      onOpenLightbox({
-                        eyebrow: '799HI CREATIVES · SHIPPED WEBSITES',
-                        footerNote: '799Hi Creatives · https://799hi.vercel.app',
-                        photos: STUDIO_799HI_PROJECTS,
-                        index: projIdx,
-                      })
-                    }
-                  />
-                ))}
-              </div>
-            </div>
+            <StudioHorizontalRail
+              projects={STUDIO_799HI_PROJECTS}
+              progress={smoothProgress}
+              reducedMotion={reducedMotion}
+              onSelectProject={(projIdx) =>
+                onOpenLightbox({
+                  eyebrow: '799HI CREATIVES · SHIPPED WEBSITES',
+                  footerNote: '799Hi Creatives · https://799hi.vercel.app',
+                  photos: STUDIO_799HI_PROJECTS,
+                  index: projIdx,
+                })
+              }
+            />
           )}
 
           {/* Easteria Visual Proof */}
@@ -667,7 +805,6 @@ const ExperienceParallaxRow: React.FC<ExperienceParallaxRowProps> = ({
 export const Experience: React.FC = () => {
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
   const [showAllExperiences, setShowAllExperiences] = useState(false);
-  const [showAll799Hi, setShowAll799Hi] = useState(false);
   const [showAllUkorPhotos, setShowAllUkorPhotos] = useState(false);
   const timelineContainerRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion() ?? false;
@@ -755,8 +892,6 @@ export const Experience: React.FC = () => {
                 exp={exp}
                 index={idx}
                 reducedMotion={prefersReducedMotion}
-                showAll799Hi={showAll799Hi}
-                onToggle799Hi={() => setShowAll799Hi((prev) => !prev)}
                 showAllUkorPhotos={showAllUkorPhotos}
                 onToggleUkorPhotos={() => setShowAllUkorPhotos((prev) => !prev)}
                 onOpenLightbox={setLightbox}

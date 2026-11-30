@@ -287,6 +287,8 @@ const MobileEditorialHero: React.FC<{ introStarted: boolean }> = ({ introStarted
             <img
               src={heroPortraitCutout}
               alt="Alexsander Josse"
+              width={807}
+              height={945}
               fetchPriority="high"
               className="w-full h-auto max-h-[44svh] object-contain object-bottom"
               style={{

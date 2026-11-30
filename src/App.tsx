@@ -49,7 +49,7 @@ function PortfolioApp() {
         {/* ─── Sticky Editorial Navigation (appears cleanly after scrolling past Hero) ─── */}
         <Navbar onContactClick={scrollToContact} />
 
-        <div>
+        <main>
           {/* Hero Section (synced with GlobalIntroSplash on both Mobile & Desktop) */}
           <Hero onContactClick={scrollToContact} introStarted={introOpened} />
 
@@ -139,7 +139,7 @@ function PortfolioApp() {
 
           {/* Contact & Socials */}
           <ContactSection onOpenMessageModal={scrollToContact} />
-        </div>
+        </main>
 
         <WaveDivider
           fromLight="#FFFFFF"
