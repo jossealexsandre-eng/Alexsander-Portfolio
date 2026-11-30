@@ -7,7 +7,7 @@ import {
   useTransform,
   useReducedMotion,
 } from 'motion/react';
-import { ChevronLeft, ChevronRight, X, Maximize2, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X, Maximize2 } from 'lucide-react';
 import { SectionHeader } from './SectionHeader';
 import actionPlanSolo from '../assets/action-plan-solo.jpg';
 import actionPlanTeam from '../assets/action-plan-team.jpg';
@@ -124,7 +124,6 @@ function useIsDesktop(): boolean {
 
 export const Achievement: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion() ?? false;
@@ -160,7 +159,7 @@ export const Achievement: React.FC = () => {
 
   const currentSlide = SLIDES[activeIndex];
   const currentGroup = ACHIEVEMENT_GROUPS[currentSlide.groupIndex];
-  const autoplayActive = !isPaused && !lightboxOpen && !prefersReducedMotion;
+  const autoplayActive = !lightboxOpen && !prefersReducedMotion;
 
   const goNext = useCallback(() => {
     setActiveIndex((prev) => (prev + 1) % SLIDES.length);
@@ -270,17 +269,15 @@ export const Achievement: React.FC = () => {
                     type="button"
                     onClick={() => selectGroup(idx)}
                     aria-pressed={isSelected}
-                    className={`w-full min-h-[44px] text-left py-2.5 px-3.5 rounded-[8px] flex items-center justify-between gap-3 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829] ${
-                      isSelected
-                        ? 'bg-[#FBF9F5] dark:bg-[#1C1917] border border-[#E3DDD3] dark:border-white/12'
-                        : 'border border-transparent hover:bg-[#FBF9F5]/60 dark:hover:bg-white/5 opacity-70 hover:opacity-100'
-                    }`}
+                    className={`w-full min-h-[44px] text-left py-2.5 px-3.5 rounded-[8px] flex items-center justify-between gap-3 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829] ${isSelected
+                      ? 'bg-[#FBF9F5] dark:bg-[#1C1917] border border-[#E3DDD3] dark:border-white/12'
+                      : 'border border-transparent hover:bg-[#FBF9F5]/60 dark:hover:bg-white/5 opacity-70 hover:opacity-100'
+                      }`}
                   >
                     <div className="flex items-baseline gap-3 min-w-0">
                       <span
-                        className={`text-[11px] font-mono font-medium ${
-                          isSelected ? 'text-[#FF4829]' : 'text-[#77716E] dark:text-[#A8A29E]'
-                        }`}
+                        className={`text-[11px] font-mono font-medium ${isSelected ? 'text-[#FF4829]' : 'text-[#77716E] dark:text-[#A8A29E]'
+                          }`}
                       >
                         {group.number}
                       </span>
@@ -347,71 +344,37 @@ export const Achievement: React.FC = () => {
               </button>
             </div>
 
-            {/* Minimal 5-Segment Progress Rail + Accessible Pause/Prev/Next Controls (R-39) */}
-            <div className="flex items-center gap-3">
-              <div className="flex-1 grid grid-cols-5 gap-2">
-                {SLIDES.map((slide, idx) => {
-                  const isCurrent = idx === activeIndex;
-                  const isPast = idx < activeIndex;
-                  return (
-                    <button
-                      key={slide.id}
-                      type="button"
-                      onClick={() => setActiveIndex(idx)}
-                      aria-label={`Show slide ${idx + 1}: ${slide.caption}`}
-                      className="group/bar py-3 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829] rounded"
-                    >
-                      <span className="relative block h-1 rounded-full bg-[#E3DDD3] dark:bg-white/15 overflow-hidden">
-                        {isPast && <span className="absolute inset-0 bg-[#FF4829]/55" />}
-                        {isCurrent && (
-                          <motion.span
-                            key={`${slide.id}-${autoplayActive ? 'play' : 'pause'}`}
-                            initial={{ scaleX: 0 }}
-                            animate={{ scaleX: 1 }}
-                            transition={{
-                              duration: autoplayActive ? AUTOPLAY_MS / 1000 : 0.25,
-                              ease: 'linear',
-                            }}
-                            className="absolute inset-0 bg-[#FF4829] origin-left"
-                          />
-                        )}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="flex items-center gap-1.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setIsPaused((prev) => !prev)}
-                  aria-pressed={isPaused}
-                  aria-label={isPaused ? 'Resume achievement slideshow' : 'Pause achievement slideshow'}
-                  className="w-11 h-11 rounded-full border border-[#E3DDD3] dark:border-white/15 bg-[#FBF9F5] dark:bg-[#1C1917] text-[#171412] dark:text-[#F6F4F0] hover:border-[#FF4829] hover:text-[#FF4829] grid place-items-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
-                >
-                  {isPaused ? (
-                    <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-                  ) : (
-                    <Pause className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-                  )}
-                </button>
-                <button
-                  type="button"
-                  onClick={goPrev}
-                  aria-label="Previous achievement slide"
-                  className="w-11 h-11 rounded-full border border-[#E3DDD3] dark:border-white/15 bg-[#FBF9F5] dark:bg-[#1C1917] text-[#171412] dark:text-[#F6F4F0] hover:border-[#FF4829] hover:text-[#FF4829] grid place-items-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
-                >
-                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={goNext}
-                  aria-label="Next achievement slide"
-                  className="w-11 h-11 rounded-full border border-[#E3DDD3] dark:border-white/15 bg-[#FBF9F5] dark:bg-[#1C1917] text-[#171412] dark:text-[#F6F4F0] hover:border-[#FF4829] hover:text-[#FF4829] grid place-items-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
-                >
-                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
+            {/* Clean Full-Width 5-Segment Auto Progress Line Only */}
+            <div className="grid grid-cols-5 gap-2">
+              {SLIDES.map((slide, idx) => {
+                const isCurrent = idx === activeIndex;
+                const isPast = idx < activeIndex;
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    aria-label={`Show slide ${idx + 1}: ${slide.caption}`}
+                    className="group/bar py-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829] rounded"
+                  >
+                    <span className="relative block h-1 rounded-full bg-[#E3DDD3] dark:bg-white/15 overflow-hidden">
+                      {isPast && <span className="absolute inset-0 bg-[#FF4829]/55" />}
+                      {isCurrent && (
+                        <motion.span
+                          key={`${slide.id}-${autoplayActive ? 'play' : 'pause'}`}
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: 1 }}
+                          transition={{
+                            duration: autoplayActive ? AUTOPLAY_MS / 1000 : 0.25,
+                            ease: 'linear',
+                          }}
+                          className="absolute inset-0 bg-[#FF4829] origin-left"
+                        />
+                      )}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </motion.div>
         </div>

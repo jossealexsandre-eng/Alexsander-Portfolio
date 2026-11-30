@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Instagram, MapPin } from 'lucide-react';
+import { ArrowUpRight, Instagram, MapPin } from 'lucide-react';
 import {
   motion,
   useScroll,
@@ -11,7 +11,6 @@ import {
 } from 'motion/react';
 import { Project } from '../types';
 import { PROJECTS } from '../data/portfolioData';
-import { RealGlassSurface } from './ui/RealGlassSurface';
 
 interface SelectedWorkProps {
   onOpenCaseStudy: (project: Project) => void;
@@ -62,63 +61,39 @@ const HorizontalProjectCard: React.FC<HorizontalProjectCardProps> = ({
       id={`project-${project.id}`}
       className={`group rounded-[12px] border border-[#E3DDD3] dark:border-white/10 bg-[#FBF9F5] dark:bg-[#1C1917] hover:border-[#171412]/30 dark:hover:border-white/25 transition-colors overflow-hidden flex flex-col lg:flex-row items-stretch ${cardClassName}`}
     >
-      {/* Visual Frame with Horizontal Inner Image Parallax & Real Optical Glass Lens */}
-      <div className="w-full lg:w-[54%] shrink-0 relative overflow-hidden bg-[#171412] aspect-[16/10] lg:aspect-auto lg:min-h-[380px] group/img">
-        <button
-          type="button"
-          onClick={() => onOpenCaseStudy(project)}
-          data-cursor="OPEN ↗"
-          aria-label={`Open case study for ${project.title}`}
-          className="flex items-center justify-center size-full cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FF4829]"
-        >
-          <motion.img
-            src={project.imageUrl}
-            alt={project.title}
-            width={1200}
-            height={750}
-            style={{
-              x: imgParallaxX,
-              scale: reducedMotion || isSystemContain ? 1 : 1.1,
-            }}
-            className={`w-full h-full will-change-transform ${isSystemContain ? 'object-contain p-5 sm:p-7' : 'object-cover'
-              } group-hover/img:brightness-105 transition-[filter] duration-500`}
-            loading="lazy"
-            referrerPolicy="no-referrer"
-          />
-        </button>
+      {/* Visual Frame with Horizontal Inner Image Parallax */}
+      <button
+        type="button"
+        onClick={() => onOpenCaseStudy(project)}
+        data-cursor="OPEN ↗"
+        aria-label={`Open case study for ${project.title}`}
+        className="w-full lg:w-[54%] shrink-0 relative overflow-hidden bg-[#171412] flex items-center justify-center aspect-[16/10] lg:aspect-auto lg:min-h-[380px] cursor-pointer group/img text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FF4829]"
+      >
+        <motion.img
+          src={project.imageUrl}
+          alt={project.title}
+          width={1200}
+          height={750}
+          style={{
+            x: imgParallaxX,
+            scale: reducedMotion || isSystemContain ? 1 : 1.1,
+          }}
+          className={`w-full h-full will-change-transform ${isSystemContain ? 'object-contain p-5 sm:p-7' : 'object-cover'
+            } group-hover/img:brightness-105 transition-[filter] duration-500`}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+        />
 
-        {/* Real Optical Glass Spec Card Refracting the Sliding Parallax Photograph */}
-        <div className="pointer-events-none absolute inset-x-3.5 bottom-3.5 z-20">
-          <RealGlassSurface
-            radius={16}
-            bevel={22}
-            refractionScale={34}
-            tone="dark"
-            className="px-4 py-3"
-          >
-            <div className="flex items-center justify-between gap-3">
-              <div className="min-w-0 space-y-0.5">
-                <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.18em]">
-                  <span className="text-[#FF4829] font-semibold">NO. {project.number}</span>
-                  {project.location && (
-                    <span className="text-[#F6F4F0]/85 truncate drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
-                      · {project.location}
-                    </span>
-                  )}
-                </div>
-                <p className="text-xs sm:text-[13px] font-bold text-[#F6F4F0] tracking-tight truncate drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)]">
-                  {project.subtitle}
-                </p>
-              </div>
+        <span className="pointer-events-none absolute top-3.5 left-3.5 bg-[#171412]/90 text-[#F6F4F0] border border-white/15 px-2.5 py-1 rounded-full text-[11px] font-mono tracking-wider uppercase z-10">
+          NO. {project.number}
+        </span>
 
-              <span className="shrink-0 flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.16em] text-[#F6F4F0]/95">
-                {project.year && <span className="hidden sm:inline opacity-80">{project.year}</span>}
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#FF4829]" aria-hidden="true" />
-              </span>
-            </div>
-          </RealGlassSurface>
-        </div>
-      </div>
+        {project.location && (
+          <span className="pointer-events-none absolute bottom-3.5 left-3.5 bg-[#F6F4F0]/92 dark:bg-[#171412]/90 text-[#171412] dark:text-[#F6F4F0] px-2.5 py-1 rounded-full text-[10px] font-mono tracking-wider uppercase z-10">
+            {project.location}
+          </span>
+        )}
+      </button>
 
       {/* Editorial Narrative & Actions */}
       <div className="w-full lg:w-[46%] min-w-0 p-5 sm:p-7 lg:p-8 flex flex-col justify-between gap-5">
@@ -323,28 +298,6 @@ const DesktopStickyHorizontalWork: React.FC<SelectedWorkProps> = ({ onOpenCaseSt
                   );
                 })}
               </div>
-
-              {/* Prev / Next 44x44 Controls */}
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => scrollToProjectIndex(activeIndex - 1)}
-                  disabled={activeIndex === 0}
-                  aria-label="Previous project"
-                  className="w-11 h-11 rounded-full border border-[#E3DDD3] dark:border-white/15 bg-[#FBF9F5] dark:bg-[#1C1917] text-[#171412] dark:text-[#F6F4F0] hover:border-[#FF4829] hover:text-[#FF4829] disabled:opacity-35 grid place-items-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
-                >
-                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollToProjectIndex(activeIndex + 1)}
-                  disabled={activeIndex === PROJECTS.length - 1}
-                  aria-label="Next project"
-                  className="w-11 h-11 rounded-full border border-[#E3DDD3] dark:border-white/15 bg-[#FBF9F5] dark:bg-[#1C1917] text-[#171412] dark:text-[#F6F4F0] hover:border-[#FF4829] hover:text-[#FF4829] disabled:opacity-35 grid place-items-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
-                >
-                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
             </div>
           </div>
 
@@ -444,29 +397,9 @@ const SnapHorizontalWork: React.FC<SelectedWorkProps & { reducedMotion: boolean 
             </p>
           </div>
 
-          <div className="flex items-center gap-2 self-start sm:self-end shrink-0">
-            <span className="text-xs font-mono tracking-[0.16em] text-[#77716E] dark:text-[#A8A29E] mr-1">
-              {String(activeIndex + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
-            </span>
-            <button
-              type="button"
-              onClick={() => scrollToCard(activeIndex - 1)}
-              disabled={activeIndex === 0}
-              aria-label="Previous project"
-              className="w-11 h-11 rounded-full border border-[#E3DDD3] dark:border-white/15 bg-[#FBF9F5] dark:bg-[#1C1917] text-[#171412] dark:text-[#F6F4F0] hover:border-[#FF4829] hover:text-[#FF4829] disabled:opacity-35 grid place-items-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
-            >
-              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToCard(activeIndex + 1)}
-              disabled={activeIndex === PROJECTS.length - 1}
-              aria-label="Next project"
-              className="w-11 h-11 rounded-full border border-[#E3DDD3] dark:border-white/15 bg-[#FBF9F5] dark:bg-[#1C1917] text-[#171412] dark:text-[#F6F4F0] hover:border-[#FF4829] hover:text-[#FF4829] disabled:opacity-35 grid place-items-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
-            >
-              <ChevronRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </div>
+          <span className="text-xs font-mono tracking-[0.16em] text-[#77716E] dark:text-[#A8A29E] self-start sm:self-end shrink-0">
+            {String(activeIndex + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
+          </span>
         </div>
 
         {/* Native Touch Horizontal Snap Reel */}

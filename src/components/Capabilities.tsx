@@ -8,7 +8,7 @@ import {
   useReducedMotion,
   MotionValue,
 } from 'motion/react';
-import { ArrowUpRight, Pause, Play } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import {
   siHtml5,
   siCss,
@@ -390,7 +390,6 @@ const SkillsSlideshowContent: React.FC<SkillsSlideshowContentProps> = ({ listY, 
 export const Capabilities: React.FC = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const [paused, setPaused] = useState(false);
   const [inspected, setInspected] = useState<BrandLogo | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion() ?? false;
@@ -452,40 +451,17 @@ export const Capabilities: React.FC = () => {
 
         {/* Clean Frameless Dual-Direction Brand Logo Marquee with Scroll-Linked Horizontal Drift */}
         <div className="mt-14 md:mt-16 pt-10 border-t border-[#E3DDD3] dark:border-white/10">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+          <div className="mb-2">
             <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-[#171412] dark:text-[#F6F4F0] font-medium">
               {inspected ? `${inspected.name} · ${inspected.group}` : 'Tools & Daily Stack'}
             </span>
-
-            <button
-              type="button"
-              onClick={() => setPaused((prev) => !prev)}
-              aria-pressed={paused}
-              className="inline-flex items-center gap-1.5 min-h-[44px] px-3 text-[11px] font-mono uppercase tracking-[0.18em] text-[#77716E] dark:text-[#A8A29E] hover:text-[#FF4829] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829] rounded"
-            >
-              {paused ? (
-                <>
-                  <Play className="w-3 h-3 fill-current" aria-hidden="true" />
-                  <span>Resume</span>
-                </>
-              ) : (
-                <>
-                  <Pause className="w-3 h-3 fill-current" aria-hidden="true" />
-                  <span>Pause</span>
-                </>
-              )}
-            </button>
           </div>
 
           {/* Track 1: Engineering Logos Sliding RIGHT + Scroll Horizontal Parallax */}
           <div className="skills-track-shell overflow-hidden">
             <motion.div style={{ x: track1ShiftX }} className="will-change-transform">
               <div className="skills-marquee-mask overflow-hidden pt-9 pb-4">
-                <div
-                  className={`skills-marquee-track skills-marquee-right ${
-                    paused ? 'skills-marquee-paused' : ''
-                  }`}
-                >
+                <div className="skills-marquee-track skills-marquee-right">
                   <div className="flex shrink-0 items-center gap-10 sm:gap-14 md:gap-16 pr-10 sm:pr-14 md:pr-16">
                     {ENGINEERING_LOGOS.map((logo) => (
                       <FloatingLogo
@@ -521,11 +497,7 @@ export const Capabilities: React.FC = () => {
           <div className="skills-track-shell overflow-hidden">
             <motion.div style={{ x: track2ShiftX }} className="will-change-transform">
               <div className="skills-marquee-mask overflow-hidden pt-8 pb-3">
-                <div
-                  className={`skills-marquee-track skills-marquee-left ${
-                    paused ? 'skills-marquee-paused' : ''
-                  }`}
-                >
+                <div className="skills-marquee-track skills-marquee-left">
                   <div className="flex shrink-0 items-center gap-10 sm:gap-14 md:gap-16 pr-10 sm:pr-14 md:pr-16">
                     {AI_CREATIVE_LOGOS.map((logo) => (
                       <FloatingLogo

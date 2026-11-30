@@ -331,8 +331,6 @@ const StudioHorizontalRail: React.FC<StudioHorizontalRailProps> = ({
 }) => {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [scrollRatio, setScrollRatio] = useState(0);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
   const [activeCard, setActiveCard] = useState(1);
 
   // Subtle horizontal scroll-linked parallax drift as user scrolls past this row
@@ -344,8 +342,6 @@ const StudioHorizontalRail: React.FC<StudioHorizontalRailProps> = ({
     const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
     const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, el.scrollLeft / maxScroll)) : 0;
     setScrollRatio(ratio);
-    setCanPrev(el.scrollLeft > 8);
-    setCanNext(el.scrollLeft < maxScroll - 8);
     const approxIdx = Math.min(
       projects.length,
       Math.max(1, Math.round(ratio * (projects.length - 1)) + 1)
@@ -395,29 +391,9 @@ const StudioHorizontalRail: React.FC<StudioHorizontalRailProps> = ({
           </a>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-mono tracking-[0.16em] uppercase text-[#77716E] dark:text-[#A8A29E] mr-1">
-            {String(activeCard).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
-          </span>
-          <button
-            type="button"
-            onClick={() => scrollByCard(-1)}
-            disabled={!canPrev}
-            aria-label="Scroll 799Hi projects left"
-            className="w-11 h-11 rounded-full border border-[#E3DDD3] dark:border-white/15 bg-[#FBF9F5] dark:bg-[#1C1917] text-[#171412] dark:text-[#F6F4F0] hover:border-[#FF4829] hover:text-[#FF4829] disabled:opacity-35 disabled:hover:border-[#E3DDD3] disabled:hover:text-[#171412] dark:disabled:hover:text-[#F6F4F0] grid place-items-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
-          >
-            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollByCard(1)}
-            disabled={!canNext}
-            aria-label="Scroll 799Hi projects right"
-            className="w-11 h-11 rounded-full border border-[#E3DDD3] dark:border-white/15 bg-[#FBF9F5] dark:bg-[#1C1917] text-[#171412] dark:text-[#F6F4F0] hover:border-[#FF4829] hover:text-[#FF4829] disabled:opacity-35 disabled:hover:border-[#E3DDD3] disabled:hover:text-[#171412] dark:disabled:hover:text-[#F6F4F0] grid place-items-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
-          >
-            <ChevronRight className="w-4 h-4" aria-hidden="true" />
-          </button>
-        </div>
+        <span className="text-[11px] font-mono tracking-[0.16em] uppercase text-[#77716E] dark:text-[#A8A29E]">
+          {String(activeCard).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+        </span>
       </div>
 
       {/* Horizontal Scrollable Showcase Strip with Gentle Parallax Drift */}
