@@ -9,6 +9,7 @@ import {
   useReducedMotion,
 } from 'motion/react';
 import { SectionHeader } from './SectionHeader';
+import { RealGlassSurface } from './ui/RealGlassSurface';
 import alexAboutPortrait from '../assets/alex-about-portrait.jpg';
 
 function useIsDesktop(): boolean {
@@ -100,6 +101,31 @@ export const AboutMe: React.FC = () => {
                 className="w-full h-full object-cover object-center will-change-transform"
                 loading="lazy"
               />
+
+              {/* Real Optical Glass Card Floating Over Moving Parallax Portrait */}
+              <div className="pointer-events-none absolute inset-x-3.5 bottom-3.5 z-20">
+                <RealGlassSurface
+                  radius={14}
+                  bevel={20}
+                  refractionScale={30}
+                  tone="dark"
+                  className="pointer-events-auto px-4 py-3"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#FF4829] font-semibold">
+                        02 / Portrait
+                      </p>
+                      <p className="text-xs sm:text-sm font-bold text-[#F6F4F0] tracking-tight truncate drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
+                        Alexsander Josse
+                      </p>
+                    </div>
+                    <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#F6F4F0]/90 shrink-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
+                      Biak · Bandung
+                    </span>
+                  </div>
+                </RealGlassSurface>
+              </div>
             </div>
           </motion.div>
 

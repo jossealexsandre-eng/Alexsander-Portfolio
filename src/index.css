@@ -75,6 +75,26 @@ html.dark {
   display: none;
 }
 
+/* Real Optical Glass Surface:
+   - Cross-browser specular glass fallback (Safari / Firefox)
+   - Chromium live pixel-bending SVG <feDisplacementMap> refraction */
+.real-glass-shell {
+  box-shadow:
+    0 14px 32px rgba(23, 20, 18, 0.26),
+    0 2px 8px rgba(23, 20, 18, 0.14);
+}
+
+.real-glass-backdrop {
+  -webkit-backdrop-filter: blur(8px) saturate(1.55) contrast(1.04) brightness(1.04);
+  backdrop-filter: blur(8px) saturate(1.55) contrast(1.04) brightness(1.04);
+}
+
+@supports (backdrop-filter: url(#real-glass-probe)) {
+  .real-glass-backdrop.is-refractive {
+    backdrop-filter: var(--glass-filter-url) blur(1.2px) saturate(1.6) contrast(1.06) brightness(1.05);
+  }
+}
+
 /* Editorial Image Reveal Utilities */
 .clip-curtain {
   clip-path: inset(0 0 0 0);

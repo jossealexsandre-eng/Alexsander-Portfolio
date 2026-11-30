@@ -45,7 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
         id="main-navigation"
         aria-hidden={!scrolled && !mobileMenuOpen}
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${scrolled || mobileMenuOpen
-            ? 'translate-y-0 opacity-100 pointer-events-auto bg-[#F6F4F0]/95 dark:bg-[#141210]/94 backdrop-blur-md py-3 border-b border-[#E3DDD3] dark:border-white/10'
+            ? 'translate-y-0 opacity-100 pointer-events-auto bg-[#F6F4F0]/98 dark:bg-[#141210]/98 py-3 border-b border-[#E3DDD3] dark:border-white/10'
             : '-translate-y-full opacity-0 pointer-events-none py-5'
           }`}
       >

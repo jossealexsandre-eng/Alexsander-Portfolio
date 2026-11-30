@@ -341,7 +341,7 @@ export const Achievement: React.FC = () => {
                 type="button"
                 onClick={() => setLightboxOpen(true)}
                 aria-label="Open fullscreen preview"
-                className="absolute top-3.5 right-3.5 z-20 w-11 h-11 rounded-full bg-[#171412]/70 hover:bg-[#FF4829] text-[#F6F4F0] backdrop-blur-xs grid place-items-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
+                className="absolute top-3.5 right-3.5 z-20 w-11 h-11 rounded-full bg-[#171412]/82 hover:bg-[#FF4829] text-[#F6F4F0] grid place-items-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
               >
                 <Maximize2 className="w-4 h-4" aria-hidden="true" />
               </button>
