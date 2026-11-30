@@ -14,7 +14,6 @@ export const GlobalIntroSplash: React.FC<GlobalIntroSplashProps> = ({ onOpen }) 
   const prefersReducedMotion = useReducedMotion() ?? false;
   const [opening, setOpening] = useState(false);
   const [done, setDone] = useState(prefersReducedMotion);
-  const [percent, setPercent] = useState(0);
   const openedRef = useRef(false);
   const wipeId = useId();
   const clipId = useId();
@@ -35,32 +34,19 @@ export const GlobalIntroSplash: React.FC<GlobalIntroSplashProps> = ({ onOpen }) 
     setDone(true);
   }, [prefersReducedMotion, onOpen]);
 
-  // Smooth 00 -> 100 counter & 2.5s hold before curtain lifts
+  // Hold the intro cleanly for 2.5 seconds before lifting the curtain
   useEffect(() => {
     if (prefersReducedMotion || done) return;
 
-    const start = performance.now();
-    let rafId = 0;
-
-    const tick = (now: number) => {
-      const elapsed = now - start;
-      const ratio = Math.min(1, elapsed / INTRO_HOLD_MS);
-      setPercent(Math.round(ratio * 100));
-
-      if (ratio < 1) {
-        rafId = window.requestAnimationFrame(tick);
-      } else if (!openedRef.current) {
+    const timer = window.setTimeout(() => {
+      if (!openedRef.current) {
         openedRef.current = true;
         setOpening(true);
         onOpen();
       }
-    };
+    }, INTRO_HOLD_MS);
 
-    rafId = window.requestAnimationFrame(tick);
-
-    return () => {
-      window.cancelAnimationFrame(rafId);
-    };
+    return () => window.clearTimeout(timer);
   }, [prefersReducedMotion, done, onOpen]);
 
   // Lock page scroll strictly during the 2.5s intro, unlock as curtain lifts
@@ -94,7 +80,7 @@ export const GlobalIntroSplash: React.FC<GlobalIntroSplashProps> = ({ onOpen }) 
       onAnimationComplete={() => {
         if (opening) setDone(true);
       }}
-      className={`fixed inset-0 z-[99999] flex h-[100dvh] w-full flex-col justify-between bg-[#171412] text-[#F6F4F0] select-none will-change-transform ${
+      className={`fixed inset-0 z-[99999] flex h-[100dvh] w-full flex-col bg-[#171412] text-[#F6F4F0] select-none will-change-transform ${
         opening ? 'pointer-events-none' : 'pointer-events-auto'
       }`}
     >
@@ -125,7 +111,7 @@ export const GlobalIntroSplash: React.FC<GlobalIntroSplashProps> = ({ onOpen }) 
       <motion.div
         animate={opening ? { opacity: 0.35, scale: 0.94, y: -24 } : { opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.65, ease: CURTAIN_EASE }}
-        className="flex flex-col items-center justify-center px-6"
+        className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6"
       >
         <svg
           viewBox="0 15 1000 430"
@@ -200,34 +186,7 @@ export const GlobalIntroSplash: React.FC<GlobalIntroSplashProps> = ({ onOpen }) 
             </text>
           </g>
         </svg>
-
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 0.72, y: 0 }}
-          transition={{ delay: 1.45, duration: 0.65, ease: EASE_OUT }}
-          className="mt-5 text-[10px] sm:text-[11px] font-mono tracking-[0.3em] uppercase text-[#F6F4F0]"
-        >
-          Portfolio 2026
-        </motion.p>
       </motion.div>
-
-      {/* Bottom 2.5s Progress Hairline & Counter */}
-      <div className="px-6 sm:px-10 pb-7 sm:pb-9 space-y-2.5">
-        <div className="flex items-center justify-between text-[10px] font-mono tracking-[0.2em] uppercase text-[#F6F4F0]/55">
-          <span>Opening Portfolio</span>
-          <span className="tabular-nums text-[#FF4829] font-medium">
-            {String(percent).padStart(2, '0')}%
-          </span>
-        </div>
-        <div className="h-[1.5px] w-full bg-[#F6F4F0]/12 overflow-hidden rounded-full">
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: INTRO_HOLD_MS / 1000, ease: 'linear' }}
-            className="h-full w-full bg-[#FF4829] origin-left"
-          />
-        </div>
-      </div>
     </motion.div>,
     document.body
   );
