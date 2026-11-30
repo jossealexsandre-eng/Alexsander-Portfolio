@@ -13,6 +13,7 @@ import { AboutMe } from './components/AboutMe';
 import { Capabilities } from './components/Capabilities';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { WaveDivider } from './components/WaveDivider';
 import { CustomCursor } from './components/CustomCursor';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Project } from './types';
@@ -52,30 +53,100 @@ function PortfolioApp() {
           {/* Hero Section (synced with GlobalIntroSplash on both Mobile & Desktop) */}
           <Hero onContactClick={scrollToContact} introStarted={introOpened} />
 
+          <WaveDivider
+            fromLight="#F6F4F0"
+            toLight="#FFFFFF"
+            fromDark="#F6F4F0"
+            toDark="#1B1816"
+            mobileFromLight="#141714"
+            mobileFromDark="#141714"
+          />
+
           {/* 01 / Introduction */}
           <Introduction />
+
+          <WaveDivider
+            fromLight="#FFFFFF"
+            toLight="#F2ECE2"
+            fromDark="#1B1816"
+            toDark="#141210"
+            reverse
+          />
 
           {/* 02 / About Me & Education */}
           <AboutMe />
 
+          <WaveDivider
+            fromLight="#F2ECE2"
+            toLight="#FFFFFF"
+            fromDark="#141210"
+            toDark="#1B1816"
+            overlayTop
+          />
+
           {/* 03 / Creative Portfolio: Through My Lens */}
           <CreativeGallery />
+
+          <WaveDivider
+            fromLight="#FFFFFF"
+            toLight="#F6F4F0"
+            fromDark="#1B1816"
+            toDark="#141210"
+            reverse
+          />
 
           {/* 04 / Work Experience */}
           <Experience />
 
+          <WaveDivider
+            fromLight="#F6F4F0"
+            toLight="#EFE9DF"
+            fromDark="#141210"
+            toDark="#1B1816"
+          />
+
           {/* 05 / Achievement */}
           <Achievement />
+
+          <WaveDivider
+            fromLight="#EFE9DF"
+            toLight="#F6F4F0"
+            fromDark="#1B1816"
+            toDark="#141210"
+            reverse
+          />
 
           {/* 06 / Selected Work */}
           <SelectedWork onOpenCaseStudy={(proj) => setSelectedProject(proj)} />
 
+          <WaveDivider
+            fromLight="#F6F4F0"
+            toLight="#EFE9DF"
+            fromDark="#141210"
+            toDark="#1B1816"
+          />
+
           {/* 07 / Skills & Logo Marquee */}
           <Capabilities />
+
+          <WaveDivider
+            fromLight="#EFE9DF"
+            toLight="#FFFFFF"
+            fromDark="#1B1816"
+            toDark="#141210"
+            reverse
+          />
 
           {/* Contact & Socials */}
           <ContactSection onOpenMessageModal={scrollToContact} />
         </div>
+
+        <WaveDivider
+          fromLight="#FFFFFF"
+          toLight="#F6F4F0"
+          fromDark="#141210"
+          toDark="#1B1816"
+        />
 
         {/* Footer */}
         <Footer />

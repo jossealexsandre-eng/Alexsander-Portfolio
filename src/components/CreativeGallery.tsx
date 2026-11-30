@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { GALLERY_ITEMS, PERSONAL_INFO } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
 import Endless from '@/components/ui/endless';
+import { WaveDivider } from './WaveDivider';
 
 export const CreativeGallery: React.FC = () => {
   const { theme } = useTheme();
@@ -59,19 +60,31 @@ export const CreativeGallery: React.FC = () => {
   return (
     <section
       id="creative"
-      className="bg-[#F6F4F0] dark:bg-[#141210] border-b border-[#E3DDD3] dark:border-white/10 transition-colors duration-300"
+      className="bg-[#FFFFFF] dark:bg-[#1B1816] transition-colors duration-300"
     >
       {/* 3D Endless Photography Corridor (GSAP) Clean White Light Mode / Warm Ink Dark Mode */}
-      <Endless
-        images={corridorImages}
-        eyebrow="03 / THROUGH MY LENS"
-        title="Photography"
-        titlePosition="top"
-        caption=""
-        backgroundColor={isDark ? '#141210' : '#FFFFFF'}
-        titleColor={isDark ? '#F6F4F0' : '#171412'}
-        accentColor="#FF4829"
-        height="min(82vh, 720px)"
+      <div className="relative z-0">
+        <Endless
+          images={corridorImages}
+          eyebrow="03 / THROUGH MY LENS"
+          title="Photography"
+          titlePosition="top"
+          caption=""
+          backgroundColor={isDark ? '#1B1816' : '#FFFFFF'}
+          titleColor={isDark ? '#F6F4F0' : '#171412'}
+          accentColor="#FF4829"
+          height="min(82vh, 720px)"
+        />
+      </div>
+
+      {/* Smooth animated lower wave carving cleanly over the bottom edge of the 3D photo corridor */}
+      <WaveDivider
+        fromLight="transparent"
+        toLight="#FFFFFF"
+        fromDark="transparent"
+        toDark="#1B1816"
+        overlayBottom
+        reverse
       />
 
       {/* Compact Control Bar: Expand Full Archive ("Tampilkan Lebih Banyak") + @alxv.films Link */}

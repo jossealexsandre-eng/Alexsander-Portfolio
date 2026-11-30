@@ -727,7 +727,7 @@ export const Experience: React.FC = () => {
   return (
     <section
       id="experience"
-      className="py-14 md:py-20 bg-[#F6F4F0] dark:bg-[#141210] border-b border-[#E3DDD3] dark:border-white/10 transition-colors duration-300"
+      className="py-14 md:py-20 bg-[#F6F4F0] dark:bg-[#141210] transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <SectionHeader

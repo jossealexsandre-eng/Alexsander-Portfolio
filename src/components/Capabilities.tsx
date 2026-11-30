@@ -363,7 +363,7 @@ export const Capabilities: React.FC = () => {
   return (
     <section
       id="skills"
-      className="py-14 md:py-20 bg-[#EFE9DF]/45 dark:bg-[#171412] border-b border-[#E3DDD3] dark:border-white/10 transition-colors duration-300"
+      className="py-14 md:py-20 bg-[#EFE9DF] dark:bg-[#1B1816] transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <SectionHeader

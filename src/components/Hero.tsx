@@ -499,7 +499,7 @@ export const Hero: React.FC<HeroProps> = ({ introStarted = false }) => {
   const isMobile = useIsMobileViewport();
 
   return (
-    <div id="hero" className="relative border-b border-[#E3DDD3] dark:border-white/10">
+    <div id="hero" className="relative">
       {isMobile ? (
         <MobileEditorialHero introStarted={introStarted} />
       ) : (

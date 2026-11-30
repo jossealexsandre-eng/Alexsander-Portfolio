@@ -38,7 +38,10 @@ html.dark {
     color: #f6f4f0;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: 'Inter', 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
@@ -106,6 +109,7 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(-50%, 0, 0);
   }
@@ -115,26 +119,23 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   0% {
     transform: translate3d(-50%, 0, 0);
   }
+
   100% {
     transform: translate3d(0, 0, 0);
   }
 }
 
 .skills-marquee-mask {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 7%,
-    #000 93%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 7%,
-    #000 93%,
-    transparent 100%
-  );
+  -webkit-mask-image: linear-gradient(to right,
+      transparent 0%,
+      #000 7%,
+      #000 93%,
+      transparent 100%);
+  mask-image: linear-gradient(to right,
+      transparent 0%,
+      #000 7%,
+      #000 93%,
+      transparent 100%);
 }
 
 .skills-marquee-track {
@@ -156,21 +157,65 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   animation-play-state: paused;
 }
 
-.skills-stamp-tile {
-  transform: rotate(var(--tile-rot, 0deg));
-  transition:
-    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.25s ease,
-    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+.skills-logo-item {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
 }
 
-.skills-stamp-tile:hover,
-.skills-stamp-tile:focus-visible {
-  transform: rotate(0deg) translateY(-6px) scale(1.1);
+.skills-logo-item:hover,
+.skills-logo-item:focus-visible {
+  transform: translateY(-5px) scale(1.22);
+}
+
+/* Smooth Organic Flowing Section Wave Dividers */
+@keyframes wave-drift-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes wave-drift-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.wave-layer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  display: block;
+  will-change: transform;
+}
+
+.wave-drift-left {
+  animation: wave-drift-left 14s linear infinite;
+}
+
+.wave-drift-right {
+  animation: wave-drift-right 14s linear infinite;
+}
+
+.wave-drift-left-slow {
+  animation: wave-drift-left 22s linear infinite;
+}
+
+.wave-drift-right-slow {
+  animation: wave-drift-right 22s linear infinite;
 }
 
 /* Reduced Motion Safety */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

@@ -56,7 +56,7 @@ export const Footer: React.FC = () => {
   const isDark = theme === 'dark';
 
   return (
-    <div className="w-full border-t border-[#E3DDD3] dark:border-white/10">
+    <div className="w-full">
       <DoodleCrewFooter
         wordmark="BANGPENOM"
         brand="bangpenom"
@@ -69,7 +69,7 @@ export const Footer: React.FC = () => {
         doodleCount={10}
         palette={
           isDark
-            ? { background: '#141210', ink: '#F6F4F0', accent: '#FF4829' }
+            ? { background: '#1B1816', ink: '#F6F4F0', accent: '#FF4829' }
             : { background: '#F6F4F0', ink: '#171412', accent: '#FF4829' }
         }
         fontFamily="'Inter', 'Arial Black', sans-serif"

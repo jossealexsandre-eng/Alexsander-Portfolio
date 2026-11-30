@@ -52,6 +52,8 @@ const css = `
 
 .endless-root {
   position: relative;
+  z-index: 0;
+  isolation: isolate;
   width: 100%;
   height: var(--endless-h, 100vh);
   overflow: hidden;
@@ -131,13 +133,13 @@ const css = `
 }
 
 .endless-root.endless-title-top .endless-center {
-  top: 2.25rem;
+  top: 3.75rem;
   transform: translateX(-50%);
 }
 
 @media (min-width: 768px) {
   .endless-root.endless-title-top .endless-center {
-    top: 2.75rem;
+    top: 4.5rem;
   }
 }
 
