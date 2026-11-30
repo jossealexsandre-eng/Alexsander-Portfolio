@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
+import { GlobalIntroSplash } from './components/GlobalIntroSplash';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Introduction } from './components/Introduction';
@@ -19,6 +20,11 @@ import { PROJECTS } from './data/portfolioData';
 
 function PortfolioApp() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [introOpened, setIntroOpened] = useState(false);
+
+  const handleIntroOpen = useCallback(() => {
+    setIntroOpened(true);
+  }, []);
 
   const scrollToContact = () => {
     const contactEl = document.querySelector('#contact');
@@ -29,6 +35,9 @@ function PortfolioApp() {
 
   return (
     <div className="min-h-screen bg-[#F6F4F0] dark:bg-[#141210] text-[#171412] dark:text-[#F6F4F0] selection:bg-[#FF4829] selection:text-[#F6F4F0] transition-colors duration-300 relative overflow-x-clip">
+      {/* Global 2.5s Intro Animation rendered on top of everything via Portal */}
+      <GlobalIntroSplash onOpen={handleIntroOpen} />
+
       <div className="relative z-10">
         {/* ─── Global: Custom Cursor (desktop pointer only, yields to Elias InkCursor in hero) ─── */}
         <CustomCursor />
@@ -40,8 +49,8 @@ function PortfolioApp() {
         <Navbar onContactClick={scrollToContact} />
 
         <div>
-          {/* Hero Section (Elias Editorial Hero with built-in InkSplash intro) */}
-          <Hero onContactClick={scrollToContact} />
+          {/* Hero Section (synced with GlobalIntroSplash on both Mobile & Desktop) */}
+          <Hero onContactClick={scrollToContact} introStarted={introOpened} />
 
           {/* 01 / Introduction */}
           <Introduction />

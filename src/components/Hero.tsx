@@ -1,13 +1,5 @@
-import React, { useState, useEffect, useCallback, useRef, useId } from 'react';
-import {
-  motion,
-  AnimatePresence,
-  animate,
-  useMotionValue,
-  useTransform,
-  useMotionTemplate,
-  useReducedMotion,
-} from 'motion/react';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, ArrowRight, Download, Instagram } from 'lucide-react';
 import Elias from '@/components/ui/elias-author-hero';
 import type { EliasBook, EliasLetter } from '@/components/ui/elias-author-hero';
@@ -16,6 +8,7 @@ import heroPortraitCutout from '../assets/hero-portrait-cutout.png';
 
 interface HeroProps {
   onContactClick?: () => void;
+  introStarted?: boolean;
 }
 
 const PORTFOLIO_BOOKS: EliasBook[] = [
@@ -92,7 +85,6 @@ const MOBILE_NAV_LINKS = [
 ];
 
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
-const SWEEP_EASE: [number, number, number, number] = [0.76, 0, 0.24, 1];
 
 function useIsMobileViewport(): boolean {
   const [isMobile, setIsMobile] = useState<boolean>(() => {
@@ -111,160 +103,8 @@ function useIsMobileViewport(): boolean {
   return isMobile;
 }
 
-const MobileInkSplash: React.FC<{ onOpen: () => void }> = ({ onOpen }) => {
-  const [tracing, setTracing] = useState(false);
-  const [done, setDone] = useState(false);
-  const openedRef = useRef(false);
-  const wipeId = useId();
-  const clipId = useId();
-
-  const hole = useMotionValue(0);
-  const holeEdge = useTransform(hole, (v) => Math.max(0, v - 1));
-  const maskImage = useMotionTemplate`radial-gradient(circle ${hole}px at 50% 50%, transparent ${holeEdge}px, #000 ${hole}px)`;
-
-  const open = useCallback(() => {
-    if (openedRef.current) return;
-    openedRef.current = true;
-    onOpen();
-    const radius = Math.hypot(window.innerWidth, window.innerHeight) / 2 + 32;
-    animate(hole, radius, { duration: 1.0, ease: SWEEP_EASE }).then(() => setDone(true));
-  }, [hole, onOpen]);
-
-  useEffect(() => {
-    let active = true;
-    const timeout = new Promise((resolve) => window.setTimeout(resolve, 600));
-    Promise.race([document.fonts.ready, timeout]).then(() => {
-      if (active) setTracing(true);
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!tracing) return;
-    const timer = window.setTimeout(open, 2050);
-    return () => window.clearTimeout(timer);
-  }, [tracing, open]);
-
-  useEffect(() => {
-    if (done) return;
-    const root = document.documentElement;
-    const previous = root.style.overflow;
-    root.style.overflow = 'hidden';
-    window.addEventListener('keydown', open);
-    return () => {
-      root.style.overflow = previous;
-      window.removeEventListener('keydown', open);
-    };
-  }, [done, open]);
-
-  if (done) return null;
-
-  return (
-    <motion.div
-      aria-hidden="true"
-      className="fixed inset-0 z-[70] flex h-[100svh] w-full flex-col bg-[#171412]"
-      style={{ maskImage, WebkitMaskImage: maskImage }}
-      onPointerDown={open}
-    >
-      <div className="px-5 pt-6">
-        <motion.p
-          className="flex gap-2 text-[10px] font-mono font-medium tracking-[0.2em] uppercase text-[#F6F4F0]/70"
-          initial={{ opacity: 0 }}
-          animate={tracing ? { opacity: 1 } : undefined}
-          transition={{ delay: 0.15, duration: 0.7 }}
-        >
-          <span>Creative Tech</span>
-          <span className="text-[#FF4829]">/</span>
-          <span>Visual Storyteller</span>
-        </motion.p>
-      </div>
-
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-6">
-        <svg viewBox="0 20 1000 420" className="w-[88vw] max-w-[440px] h-auto overflow-visible">
-          <defs>
-            <clipPath id={wipeId}>
-              <motion.rect
-                x={0}
-                y={0}
-                width={1000}
-                height={460}
-                style={{ originX: 0 }}
-                initial={{ scaleX: 0 }}
-                animate={tracing ? { scaleX: 1 } : undefined}
-                transition={{ delay: 0.15, duration: 1.05, ease: EASE_OUT }}
-              />
-            </clipPath>
-            <clipPath id={clipId}>
-              <motion.circle
-                cx={0}
-                cy={230}
-                r={70}
-                initial={{ x: -240, scale: 1 }}
-                animate={tracing ? { x: 500, scale: 10.8 } : undefined}
-                transition={{ delay: 0.85, duration: 1.1, ease: SWEEP_EASE }}
-              />
-            </clipPath>
-          </defs>
-
-          <g
-            clipPath={`url(#${wipeId})`}
-            textAnchor="middle"
-            style={{ fontFamily: "'Inter', sans-serif", fontWeight: 900 }}
-          >
-            <text
-              x={500}
-              y={250}
-              fontSize={295}
-              letterSpacing="0.02em"
-              fill="none"
-              stroke="#FF4829"
-              strokeWidth={5}
-            >
-              ALEX
-            </text>
-            <text
-              x={500}
-              y={422}
-              fontSize={196}
-              letterSpacing="0.02em"
-              fill="none"
-              stroke="#F6F4F0"
-              strokeWidth={4}
-            >
-              JOSSE
-            </text>
-          </g>
-
-          <g
-            clipPath={`url(#${clipId})`}
-            textAnchor="middle"
-            style={{ fontFamily: "'Inter', sans-serif", fontWeight: 900 }}
-          >
-            <text x={500} y={250} fontSize={295} letterSpacing="0.02em" fill="#FF4829">
-              ALEX
-            </text>
-            <text x={500} y={422} fontSize={196} letterSpacing="0.02em" fill="#F6F4F0">
-              JOSSE
-            </text>
-          </g>
-        </svg>
-      </div>
-    </motion.div>
-  );
-};
-
-const MobileEditorialHero: React.FC = () => {
-  const prefersReducedMotion = useReducedMotion() ?? false;
-  const [introOpened, setIntroOpened] = useState(prefersReducedMotion);
+const MobileEditorialHero: React.FC<{ introStarted: boolean }> = ({ introStarted }) => {
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const started = introOpened || prefersReducedMotion;
-
-  const handleSplashOpen = useCallback(() => {
-    setIntroOpened(true);
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) {
@@ -295,9 +135,6 @@ const MobileEditorialHero: React.FC = () => {
       aria-label="Alexsander Josse Mobile Hero"
       className="relative min-h-[100svh] flex flex-col justify-between bg-[#F6F4F0] text-[#171412] overflow-hidden select-none"
     >
-      {/* Signature InkSplash Intro Animation on Mobile */}
-      {!prefersReducedMotion && <MobileInkSplash onOpen={handleSplashOpen} />}
-
       {/* Background Graphic Accents: Hollow J Watermark + Perspective Wireframe Grid */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <svg
@@ -398,9 +235,9 @@ const MobileEditorialHero: React.FC = () => {
         {/* Overlapping Condensed Poster Name + Sticker Badge + Die-Cut Portrait */}
         <div className="relative w-full flex flex-col items-center justify-end">
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={started ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 0.7, delay: 0.12, ease: EASE_OUT }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={introStarted ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+            transition={{ duration: 0.7, delay: 0.15, ease: EASE_OUT }}
             className="relative z-10 w-full flex flex-col items-center text-center uppercase pointer-events-none select-none"
             style={{ fontFamily: "'Anton', 'Inter', sans-serif" }}
           >
@@ -421,8 +258,8 @@ const MobileEditorialHero: React.FC = () => {
           {/* Tilted "Yo! Wassup!" Stamp Sticker on Right Side */}
           <motion.div
             initial={{ opacity: 0, scale: 0.65, rotate: -20 }}
-            animate={started ? { opacity: 1, scale: 1, rotate: -7 } : undefined}
-            transition={{ duration: 0.6, delay: 0.35, ease: EASE_OUT }}
+            animate={introStarted ? { opacity: 1, scale: 1, rotate: -7 } : { opacity: 0, scale: 0.65, rotate: -20 }}
+            transition={{ duration: 0.6, delay: 0.38, ease: EASE_OUT }}
             aria-hidden="true"
             className="absolute right-3 top-[29%] z-30 w-[76px] h-[76px] rounded-full bg-[#171412] border-[2.5px] border-[#FF4829] flex flex-col items-center justify-center shadow-md"
           >
@@ -439,9 +276,9 @@ const MobileEditorialHero: React.FC = () => {
 
           {/* Centered Die-Cut Portrait Nested Across ALEX & JOSSE */}
           <motion.div
-            initial={{ opacity: 0, y: 28, scale: 0.96 }}
-            animate={started ? { opacity: 1, y: 0, scale: 1 } : undefined}
-            transition={{ duration: 0.8, delay: 0.2, ease: EASE_OUT }}
+            initial={{ opacity: 0, y: 30, scale: 0.96 }}
+            animate={introStarted ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 30, scale: 0.96 }}
+            transition={{ duration: 0.8, delay: 0.24, ease: EASE_OUT }}
             className="relative z-20 -mt-[31vw] sm:-mt-[150px] pt-2 w-[86vw] max-w-[355px] flex justify-center overflow-hidden"
             style={{
               clipPath: 'ellipse(92% 92% at 50% 8%)',
@@ -658,15 +495,17 @@ const MobileEditorialHero: React.FC = () => {
   );
 };
 
-export const Hero: React.FC<HeroProps> = () => {
+export const Hero: React.FC<HeroProps> = ({ introStarted = false }) => {
   const isMobile = useIsMobileViewport();
 
   return (
     <div id="hero" className="relative border-b border-[#E3DDD3] dark:border-white/10">
       {isMobile ? (
-        <MobileEditorialHero />
+        <MobileEditorialHero introStarted={introStarted} />
       ) : (
         <Elias
+          hideSplash
+          introReady={introStarted}
           brand={{ name: 'JOSSE', href: '#hero' }}
           navLinks={{
             left: [

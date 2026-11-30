@@ -149,6 +149,10 @@ export interface EliasProps {
   splash?: Partial< EliasSplash >
   /** Forces reduced motion on or off; by default the visitor's prefers-reduced-motion setting is used */
   reducedMotion?: boolean
+  /** Disables the internal InkSplash when an external global intro splash orchestrates the opening */
+  hideSplash?: boolean
+  /** External signal indicating the global intro has opened (used when hideSplash is true) */
+  introReady?: boolean
   /** Extra classes for the outer wrapper */
   className?: string
 }
@@ -202,6 +206,8 @@ interface EliasContextValue {
   MOTION: EliasMotion
   SPLASH: EliasSplash
   REDUCED: boolean | undefined
+  HIDE_SPLASH: boolean
+  INTRO_READY: boolean
 }
 
 const EMPTY_LETTER: EliasLetter = { eyebrow: '', greeting: '', stamp: '', postmark: '', seal: '', sealing: '', messages: [], counter: '' }
@@ -1778,7 +1784,7 @@ const SPOT_SPRING = { stiffness: 380, damping: 36, mass: 0.6 }
  */
 const HeroSection = () => {
   // Context
-  const { BOOKS, IMAGES, LETTER: letter, MOTION, NAME, REDUCED } = useElias()
+  const { BOOKS, IMAGES, LETTER: letter, MOTION, NAME, REDUCED, HIDE_SPLASH, INTRO_READY } = useElias()
 
   // States
   const [opened, setOpened] = useState(false)
@@ -1824,7 +1830,7 @@ const HeroSection = () => {
   const spotActive = depthActive && composition && spotReady
 
   // The entrance waits for the splash to open, or plays at once when the visitor asks for reduced motion
-  const started = opened || prefersReduced
+  const started = HIDE_SPLASH ? INTRO_READY || prefersReduced : opened || prefersReduced
 
   // The custom cursor replaces the system one only with a mouse, and never under reduced motion
   const cursorActive = finePointer && !prefersReduced
@@ -1912,7 +1918,7 @@ const HeroSection = () => {
     >
       <AuthorInkFilters />
       {cursorActive && <InkCursor />}
-      {!prefersReduced && <InkSplash onOpen={handleSplashOpen} />}
+      {!HIDE_SPLASH && !prefersReduced && <InkSplash onOpen={handleSplashOpen} />}
 
       <IntroContext.Provider value={started}>
         <HeroNavbar />
@@ -3695,6 +3701,8 @@ const Elias = ({
   motion,
   splash,
   reducedMotion,
+  hideSplash = false,
+  introReady = true,
   className
 }: EliasProps) => {
   const value: EliasContextValue = {
@@ -3719,7 +3727,9 @@ const Elias = ({
       cursor: { ...DEFAULT_MOTION.cursor, ...motion?.cursor }
     },
     SPLASH: { ...DEFAULT_SPLASH, ...splash },
-    REDUCED: reducedMotion
+    REDUCED: reducedMotion,
+    HIDE_SPLASH: hideSplash,
+    INTRO_READY: introReady
   }
 
   return (
