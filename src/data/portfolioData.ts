@@ -1,9 +1,92 @@
-import { Project, PhotoItem, ExperienceItem, CapabilityCategory } from '../types';
+import { Project, PhotoItem, ExperienceItem, CapabilityCategory, StudioClientSite } from '../types';
 import etifaPreview from '../assets/etifa-preview.png';
 import etifaLogo from '../assets/etifa-logo.png';
 import easteriaLogo from '../assets/easteria-logo.png';
 import easteriaStorefront from '../assets/easteria-storefront.jpg';
 import easteriaKedai from '../assets/easteria-kedai.jpg';
+import logo799Hi from '../assets/799hi/799hi-logo.png';
+import projAngelus from '../assets/799hi/project-angelus.png';
+import projDuitmoo from '../assets/799hi/project-duitmoo.png';
+import projWheels from '../assets/799hi/project-wheels.png';
+import projYonathan from '../assets/799hi/project-yonathan.png';
+import projRainer from '../assets/799hi/project-rainer.png';
+import projWedding from '../assets/799hi/project-wedding.png';
+import projAlexsander from '../assets/799hi/project-alexsander.png';
+
+export const STUDIO_799HI_LOGO = logo799Hi;
+
+export const STUDIO_799HI_SITES: StudioClientSite[] = [
+  {
+    id: 'angelus-matthew',
+    src: projAngelus,
+    label: 'Matthew Filbert Angelus',
+    role: 'Personal Portfolio',
+    caption: 'Bilingual ID/EN academic and legal portfolio with dark mode, certificate gallery, and CV download.',
+    objectPosition: '50% 0%',
+    liveUrl: 'https://angelusmatthew.vercel.app/',
+    displayUrl: 'angelusmatthew.vercel.app',
+  },
+  {
+    id: 'duitmoo',
+    src: projDuitmoo,
+    label: 'DuitMoo Smart Budgeting',
+    role: 'Custom Web App',
+    caption: 'Full stack personal finance web application with automated 60/30/10 budget allocation and daily expense tracking.',
+    objectPosition: '50% 0%',
+    liveUrl: 'https://duitmoo-production.up.railway.app',
+    displayUrl: 'duitmoo-production.up.railway.app',
+  },
+  {
+    id: 'wheels-coffee',
+    src: projWheels,
+    label: 'Wheels Coffee Roasters',
+    role: 'Cafe & Restaurant',
+    caption: 'Specialty coffee and culinary website in Bandung featuring curated menu showcase and table reservation flow.',
+    objectPosition: '50% 0%',
+    liveUrl: 'https://wheelscompro.vercel.app/',
+    displayUrl: 'wheelscompro.vercel.app',
+  },
+  {
+    id: 'yonathan-piri',
+    src: projYonathan,
+    label: 'Yonathan Piri',
+    role: 'Personal Portfolio',
+    caption: 'High contrast monochrome editorial portfolio for Marketing Management highlighting career and leadership track record.',
+    objectPosition: '50% 0%',
+    liveUrl: 'https://yonathanpiri-portfolio.vercel.app/',
+    displayUrl: 'yonathanpiri-portfolio.vercel.app',
+  },
+  {
+    id: 'rainer-yawan',
+    src: projRainer,
+    label: 'Rainer Jackob Yawan',
+    role: 'Personal Portfolio',
+    caption: 'Bilingual JP/EN academic portfolio documenting Japanese literature studies and international internship in Osaka.',
+    objectPosition: '50% 0%',
+    liveUrl: 'https://raineryawan-portfolio.vercel.app/',
+    displayUrl: 'raineryawan-portfolio.vercel.app',
+  },
+  {
+    id: 'digital-wedding',
+    src: projWedding,
+    label: 'Undangan Pernikahan Digital',
+    role: 'Wedding Invitation',
+    caption: 'Interactive digital wedding invitation featuring animated opening cover, countdown, guest RSVP, and gallery.',
+    objectPosition: '50% 0%',
+    liveUrl: 'https://digital-wedding-invitation-f2ei.vercel.app/',
+    displayUrl: 'digital-wedding-invitation-f2ei.vercel.app',
+  },
+  {
+    id: 'alexsander-josse',
+    src: projAlexsander,
+    label: 'Alexsander Josse',
+    role: 'Personal Portfolio',
+    caption: 'Editorial personal portfolio showcasing web engineering, creative direction, and photography work.',
+    objectPosition: '50% 0%',
+    liveUrl: 'https://alexsander-portfolio-virid.vercel.app/',
+    displayUrl: 'alexsander-portfolio-virid.vercel.app',
+  },
+];
 
 export const PERSONAL_INFO = {
   name: "ALEXSANDER JOSSE",
@@ -216,6 +299,83 @@ export const PROJECTS: Project[] = [
       ],
       outcome: "Membangun Kedai Easteria sebagai destinasi brunch dan sarapan favorit di Biak dengan engagement media sosial yang hidup, identitas brand yang kuat, dan kunjungan pelanggan yang konsisten.",
       reflection: "Berperan sebagai Pengurus Digital Marketing di Easteria menegaskan bahwa pemasaran kuliner modern bertumpu pada sinergi antara rasa otentik makanan, estetika visual yang konsisten, dan kedekatan emosional dengan komunitas."
+    }
+  },
+  {
+    id: "799hi-studio",
+    number: "04",
+    title: "799HI CREATIVES",
+    subtitle: "Independent Web Studio · 7 Shipped Client Websites",
+    category: "Web Studio / Client Delivery",
+    location: "Bandung, Indonesia",
+    year: "2025 to Present",
+    role: "Founder & Web Developer",
+    liveUrl: "https://799hi.vercel.app/",
+    liveLabel: "799hi.vercel.app",
+    description: "An independent web studio designing and shipping custom portfolios, full stack budgeting web apps, cafe brand websites, and interactive digital invitations.",
+    highlight: "Delivered 7 live client websites covering academic portfolios, hospitality, fintech budgeting, and digital events.",
+    technologies: ["React", "TypeScript", "Tailwind CSS", "Vite", "Laravel", "Vercel"],
+    imageUrl: projDuitmoo,
+    caseStudy: {
+      overview: "799Hi Creatives is a Bandung based web studio focused on fast, tailor made websites for individuals, culinary brands, and personal web applications. Every project is built from brief to live production deployment.",
+      problem: "Many students, professionals, and local culinary businesses rely on rigid generic templates that fail to reflect their real story or break on mobile viewports.",
+      objective: "Design and engineer distinct, responsive websites tailored to each client's actual content, brand tone, and live deployment needs.",
+      process: [
+        "Client discovery brief, content structuring, and brand visual direction",
+        "Responsive layout prototyping across mobile, tablet, and desktop breakpoints",
+        "Component driven frontend and full stack implementation",
+        "Performance optimization, accessibility checks, and production deployment on Vercel and Railway"
+      ],
+      features: [
+        {
+          title: "Bilingual Editorial Portfolios",
+          desc: "Shipped custom ID/EN and JP/EN portfolios for Matthew Filbert Angelus, Yonathan Piri, and Rainer Jackob Yawan."
+        },
+        {
+          title: "Custom Full Stack Web App (DuitMoo)",
+          desc: "Built a live budgeting web app with automated 60/30/10 income allocation and daily expense tracking."
+        },
+        {
+          title: "Hospitality & Cafe Showcase (Wheels Coffee)",
+          desc: "Created a warm menu showcase and reservation flow for specialty coffee brand Wheels Coffee Roasters."
+        },
+        {
+          title: "Interactive Digital Wedding Invitation",
+          desc: "Engineered an animated invitation cover, live countdown, photo gallery, and guest RSVP experience."
+        }
+      ],
+      galleryImages: [
+        {
+          url: projDuitmoo,
+          caption: "DuitMoo Smart Budgeting · Full Stack Web App"
+        },
+        {
+          url: projWheels,
+          caption: "Wheels Coffee Roasters · Cafe & Hospitality Website"
+        },
+        {
+          url: projAngelus,
+          caption: "Matthew Filbert Angelus · Bilingual Legal Portfolio"
+        },
+        {
+          url: projWedding,
+          caption: "Undangan Pernikahan Digital · Interactive Event Invite"
+        }
+      ],
+      links: [
+        {
+          label: "Visit 799Hi Creatives Studio",
+          url: "https://799hi.vercel.app/",
+          icon: "external"
+        },
+        {
+          label: "DuitMoo Live Web App",
+          url: "https://duitmoo-production.up.railway.app",
+          icon: "external"
+        }
+      ],
+      outcome: "Seven shipped production websites live on Vercel and Railway, demonstrating reliable delivery across personal branding, F&B, events, and web applications.",
+      reflection: "Running 799Hi Creatives sharpened both client communication and engineering craft: listening closely to each client's story makes every shipped site genuinely distinct."
     }
   }
 ];

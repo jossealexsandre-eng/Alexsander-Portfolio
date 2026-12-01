@@ -1,7 +1,8 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { ArrowUpRight, Instagram, MapPin } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Globe, Instagram, MapPin, X } from 'lucide-react';
 import {
   motion,
+  AnimatePresence,
   useScroll,
   useSpring,
   useTransform,
@@ -9,8 +10,8 @@ import {
   useReducedMotion,
   MotionValue,
 } from 'motion/react';
-import { Project } from '../types';
-import { PROJECTS } from '../data/portfolioData';
+import { Project, StudioClientSite } from '../types';
+import { PROJECTS, STUDIO_799HI_LOGO, STUDIO_799HI_SITES } from '../data/portfolioData';
 import { RealGlassSurface } from './ui/RealGlassSurface';
 
 interface SelectedWorkProps {
@@ -79,9 +80,11 @@ const HorizontalProjectCard: React.FC<HorizontalProjectCardProps> = ({
             style={{
               x: imgParallaxX,
               scale: reducedMotion || isSystemContain ? 1 : 1.1,
+              objectPosition: project.id === '799hi-studio' ? '50% 0%' : '50% 50%',
             }}
-            className={`w-full h-full will-change-transform ${isSystemContain ? 'object-contain p-5 sm:p-7' : 'object-cover'
-              } group-hover/img:brightness-105 transition-[filter] duration-500`}
+            className={`w-full h-full will-change-transform ${
+              isSystemContain ? 'object-contain p-5 sm:p-7' : 'object-cover'
+            } group-hover/img:brightness-105 transition-[filter] duration-500`}
             loading="lazy"
             referrerPolicy="no-referrer"
           />
@@ -180,8 +183,19 @@ const HorizontalProjectCard: React.FC<HorizontalProjectCardProps> = ({
             </span>
           </button>
 
-          {(project.instagramUrl || project.mapsUrl) && (
+          {(project.instagramUrl || project.mapsUrl || project.liveUrl) && (
             <div className="flex items-center gap-2">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] text-[11px] font-mono text-[#77716E] dark:text-[#A8A29E] hover:text-[#FF4829] px-3 py-1 rounded-full bg-[#EFE9DF]/70 dark:bg-white/5 border border-[#E3DDD3] dark:border-white/10 transition-colors"
+                >
+                  <Globe className="w-3.5 h-3.5 text-[#FF4829]" aria-hidden="true" />
+                  <span className="hidden sm:inline">{project.liveLabel ?? 'Live'}</span>
+                </a>
+              )}
               {project.instagramUrl && (
                 <a
                   href={project.instagramUrl}
@@ -282,12 +296,12 @@ const DesktopStickyHorizontalWork: React.FC<SelectedWorkProps> = ({ onOpenCaseSt
     <div
       ref={outerTrackRef}
       className="relative"
-      style={{ height: `${Math.max(220, PROJECTS.length * 85)}vh` }}
+      style={{ height: `${Math.max(240, PROJECTS.length * 76)}vh` }}
     >
       <div className="sticky top-0 min-h-[100svh] flex flex-col justify-center overflow-x-clip pt-20 pb-8">
         <div className="max-w-7xl w-full mx-auto px-6 md:px-12 flex flex-col gap-6">
           {/* Editorial Header + Interactive Project Jump Controls */}
-          <div className="flex items-end justify-between gap-8 pb-4 border-b border-[#E3DDD3] dark:border-white/10">
+          <div className="flex items-end justify-between gap-6 pb-4 border-b border-[#E3DDD3] dark:border-white/10">
             <div className="space-y-1.5">
               <span className="text-[11px] font-mono tracking-[0.22em] text-[#FF4829] uppercase font-medium block">
                 06 / SELECTED WORK
@@ -297,32 +311,31 @@ const DesktopStickyHorizontalWork: React.FC<SelectedWorkProps> = ({ onOpenCaseSt
               </h2>
             </div>
 
-            <div className="flex items-center gap-3">
-              {/* Clickable Project Index Tabs */}
-              <div
-                className="flex items-center gap-1.5 p-1 rounded-full bg-[#EFE9DF] dark:bg-[#1C1917] border border-[#E3DDD3] dark:border-white/10"
-                role="tablist"
-                aria-label="Jump to selected project"
-              >
-                {PROJECTS.map((proj, idx) => {
-                  const isActive = idx === activeIndex;
-                  return (
-                    <button
-                      key={proj.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => scrollToProjectIndex(idx)}
-                      className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-[11px] font-mono tracking-[0.14em] uppercase transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829] ${isActive
+            {/* Clickable Project Index Tabs */}
+            <div
+              className="flex items-center gap-1.5 p-1 rounded-full bg-[#EFE9DF] dark:bg-[#1C1917] border border-[#E3DDD3] dark:border-white/10"
+              role="tablist"
+              aria-label="Jump to selected project"
+            >
+              {PROJECTS.map((proj, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={proj.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => scrollToProjectIndex(idx)}
+                    className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-[11px] font-mono tracking-[0.12em] uppercase transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829] whitespace-nowrap ${
+                      isActive
                         ? 'bg-[#171412] dark:bg-[#F6F4F0] text-[#F6F4F0] dark:text-[#171412] font-semibold'
                         : 'text-[#77716E] dark:text-[#A8A29E] hover:text-[#171412] dark:hover:text-[#F6F4F0]'
-                        }`}
-                    >
-                      {proj.number} · {proj.title}
-                    </button>
-                  );
-                })}
-              </div>
+                    }`}
+                  >
+                    {proj.number} · {proj.title}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -406,9 +419,9 @@ const SnapHorizontalWork: React.FC<SelectedWorkProps & { reducedMotion: boolean 
   };
 
   return (
-    <div className="py-14 md:py-20">
+    <div className="pt-14 md:pt-20 pb-8">
       <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-6">
-        {/* Header + Controls */}
+        {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[#E3DDD3] dark:border-white/10">
           <div className="space-y-2">
             <span className="text-[11px] font-mono tracking-[0.22em] text-[#FF4829] uppercase font-medium block">
@@ -418,7 +431,7 @@ const SnapHorizontalWork: React.FC<SelectedWorkProps & { reducedMotion: boolean 
               Selected Work
             </h2>
             <p className="text-sm text-[#77716E] dark:text-[#A8A29E] max-w-md">
-              Digital systems, brand campaigns, and concepts built across engineering and visual storytelling.
+              Digital systems, brand campaigns, and studio client websites built across engineering and visual storytelling.
             </p>
           </div>
 
@@ -474,10 +487,11 @@ const SnapHorizontalWork: React.FC<SelectedWorkProps & { reducedMotion: boolean 
                 onClick={() => scrollToCard(idx)}
                 aria-label={`Jump to ${proj.title}`}
                 aria-current={idx === activeIndex ? 'true' : undefined}
-                className={`min-w-[44px] min-h-[44px] px-2.5 rounded-full text-[11px] font-mono transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829] ${idx === activeIndex
-                  ? 'bg-[#171412] dark:bg-[#F6F4F0] text-[#F6F4F0] dark:text-[#171412] font-semibold'
-                  : 'text-[#77716E] dark:text-[#A8A29E] hover:text-[#FF4829]'
-                  }`}
+                className={`min-w-[44px] min-h-[44px] px-2.5 rounded-full text-[11px] font-mono transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829] ${
+                  idx === activeIndex
+                    ? 'bg-[#171412] dark:bg-[#F6F4F0] text-[#F6F4F0] dark:text-[#171412] font-semibold'
+                    : 'text-[#77716E] dark:text-[#A8A29E] hover:text-[#FF4829]'
+                }`}
               >
                 {proj.number}
               </button>
@@ -485,6 +499,282 @@ const SnapHorizontalWork: React.FC<SelectedWorkProps & { reducedMotion: boolean 
           </div>
         </div>
       </div>
+    </div>
+  );
+};
+
+/**
+ * 799Hi Creatives Client Archive: Clean Buttonless Horizontal Showcase Strip inside Selected Work
+ */
+const StudioClientShowcaseStrip: React.FC<{
+  sites: StudioClientSite[];
+  reducedMotion: boolean;
+}> = ({ sites, reducedMotion }) => {
+  const stripSectionRef = useRef<HTMLDivElement>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const [scrollRatio, setScrollRatio] = useState(0);
+  const [activeCard, setActiveCard] = useState(1);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: stripSectionRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 115,
+    damping: 26,
+    mass: 0.35,
+  });
+
+  const railDriftX = useTransform(smoothProgress, [0, 1], reducedMotion ? [0, 0] : [20, -20]);
+
+  const syncMetrics = useCallback(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, el.scrollLeft / maxScroll)) : 0;
+    setScrollRatio(ratio);
+    setActiveCard(Math.min(sites.length, Math.max(1, Math.round(ratio * (sites.length - 1)) + 1)));
+  }, [sites.length]);
+
+  useEffect(() => {
+    syncMetrics();
+    const el = scrollerRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(syncMetrics);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [syncMetrics]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) {
+      document.body.style.overflow = '';
+      return;
+    }
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIndex(null);
+      else if (e.key === 'ArrowRight') setLightboxIndex((p) => (p !== null ? (p + 1) % sites.length : null));
+      else if (e.key === 'ArrowLeft') setLightboxIndex((p) => (p !== null ? (p - 1 + sites.length) % sites.length : null));
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [lightboxIndex, sites.length]);
+
+  const activeSite = lightboxIndex !== null ? sites[lightboxIndex] : null;
+
+  return (
+    <div id="studio-archive" ref={stripSectionRef} className="pt-8 pb-16 md:pt-12 md:pb-22 scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-5">
+        <div className="pt-8 border-t border-[#E3DDD3] dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-3.5">
+            <img
+              src={STUDIO_799HI_LOGO}
+              alt="799Hi Creatives Logo"
+              width={112}
+              height={24}
+              className="h-6 w-auto object-contain"
+            />
+            <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#77716E] dark:text-[#A8A29E]">
+              {sites.length} Shipped Client Websites
+            </span>
+            <a
+              href="https://799hi.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 min-h-[44px] text-[11px] font-mono uppercase tracking-[0.16em] text-[#FF4829] hover:text-[#171412] dark:hover:text-[#F6F4F0] transition-colors"
+            >
+              <span>799hi.vercel.app</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          </div>
+
+          <span className="text-[11px] font-mono tracking-[0.16em] uppercase text-[#77716E] dark:text-[#A8A29E]">
+            {String(activeCard).padStart(2, '0')} / {String(sites.length).padStart(2, '0')}
+          </span>
+        </div>
+
+        {/* Clean Horizontal Scrollable Showcase Strip */}
+        <div className="overflow-hidden -mx-1 px-1">
+          <motion.div style={{ x: railDriftX }} className="will-change-transform">
+            <div
+              ref={scrollerRef}
+              onScroll={syncMetrics}
+              tabIndex={0}
+              aria-label="799Hi Creatives shipped websites horizontal gallery"
+              onKeyDown={(e) => {
+                const el = scrollerRef.current;
+                if (!el) return;
+                if (e.key === 'ArrowRight') {
+                  e.preventDefault();
+                  el.scrollBy({ left: 320, behavior: reducedMotion ? 'auto' : 'smooth' });
+                } else if (e.key === 'ArrowLeft') {
+                  e.preventDefault();
+                  el.scrollBy({ left: -320, behavior: reducedMotion ? 'auto' : 'smooth' });
+                }
+              }}
+              className="flex gap-4 md:gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829] rounded-[10px]"
+            >
+              {sites.map((site, idx) => (
+                <figure
+                  key={site.id}
+                  className="w-[78vw] max-w-[330px] sm:w-[300px] md:w-[320px] shrink-0 snap-start space-y-2.5"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex(idx)}
+                    data-cursor="VIEW"
+                    aria-label={`Inspect ${site.label}`}
+                    className="group relative block aspect-[16/10] w-full overflow-hidden rounded-[8px] border border-[#E3DDD3] dark:border-white/10 bg-[#171412] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
+                  >
+                    <img
+                      src={site.src}
+                      alt={site.label}
+                      width={640}
+                      height={400}
+                      style={{ objectPosition: site.objectPosition ?? '50% 0%' }}
+                      className="size-full object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                      loading="lazy"
+                    />
+                    <span className="pointer-events-none absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-[#171412]/80 text-[#F6F4F0] text-[10px] font-mono tracking-[0.14em] uppercase border border-white/15">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                  </button>
+
+                  <figcaption className="flex items-start justify-between gap-2 px-0.5">
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-[#171412] dark:text-[#F6F4F0] truncate">
+                        {site.label}
+                      </p>
+                      <p className="text-[11px] font-mono text-[#77716E] dark:text-[#A8A29E] truncate">
+                        {site.role}
+                      </p>
+                    </div>
+                    <a
+                      href={site.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-0.5 min-h-[32px] px-2 text-[10px] font-mono uppercase tracking-[0.14em] text-[#FF4829] hover:text-[#171412] dark:hover:text-[#F6F4F0] transition-colors shrink-0"
+                    >
+                      <span>Live</span>
+                      <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Live Horizontal Scrub Progress Rail */}
+        <div className="flex items-center gap-3 pt-0.5">
+          <div className="relative flex-1 h-[2px] rounded-full bg-[#E3DDD3] dark:bg-white/12 overflow-hidden">
+            <div
+              className="h-full bg-[#FF4829] rounded-full transition-all duration-150"
+              style={{ width: `${Math.max(14, Math.round(scrollRatio * 100))}%` }}
+            />
+          </div>
+          <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#77716E] dark:text-[#A8A29E] shrink-0">
+            Swipe / Scroll →
+          </span>
+        </div>
+      </div>
+
+      {/* Fullscreen Preview Lightbox for 799Hi Client Websites */}
+      <AnimatePresence>
+        {lightboxIndex !== null && activeSite && (
+          <motion.div
+            id="studio-site-lightbox"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-50 bg-[#171412]/96 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-8 text-[#F6F4F0] select-none"
+            onClick={() => setLightboxIndex(null)}
+          >
+            <div
+              className="flex items-center justify-between pb-4 border-b border-white/10"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center space-x-3">
+                <span className="text-[11px] font-mono tracking-widest text-[#FF4829] uppercase font-semibold">
+                  799HI CREATIVES · SHIPPED WEBSITES
+                </span>
+                <span className="text-xs font-mono text-white/60">
+                  {lightboxIndex + 1} / {sites.length}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(null)}
+                className="w-11 h-11 grid place-items-center text-white/80 hover:text-white hover:bg-white/10 rounded-full transition-colors cursor-pointer"
+                aria-label="Close preview"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div
+              className="relative flex-1 flex items-center justify-center my-4 overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setLightboxIndex((lightboxIndex - 1 + sites.length) % sites.length)}
+                className="absolute left-2 sm:left-6 z-10 w-11 h-11 grid place-items-center rounded-full bg-[#171412]/70 hover:bg-[#FF4829] text-white border border-white/20 transition-colors cursor-pointer"
+                aria-label="Previous client website"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <motion.img
+                key={activeSite.id}
+                src={activeSite.src}
+                alt={activeSite.label}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                className="max-h-[75vh] w-auto max-w-full object-contain rounded-[6px] border border-white/10 shadow-2xl"
+              />
+
+              <button
+                type="button"
+                onClick={() => setLightboxIndex((lightboxIndex + 1) % sites.length)}
+                className="absolute right-2 sm:right-6 z-10 w-11 h-11 grid place-items-center rounded-full bg-[#171412]/70 hover:bg-[#FF4829] text-white border border-white/20 transition-colors cursor-pointer"
+                aria-label="Next client website"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div
+              className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div>
+                <h4 className="text-base font-bold tracking-tight text-white mb-0.5">
+                  {activeSite.label}
+                </h4>
+                <p className="text-white/70 max-w-2xl leading-relaxed">{activeSite.caption}</p>
+              </div>
+              <a
+                href={activeSite.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-[#FF4829] hover:bg-[#F6F4F0] text-[#F6F4F0] hover:text-[#171412] text-[11px] font-mono uppercase tracking-[0.14em] font-semibold transition-colors shrink-0"
+              >
+                <span>Visit Live Site</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
@@ -507,6 +797,12 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onOpenCaseStudy }) =
           reducedMotion={prefersReducedMotion}
         />
       )}
+
+      {/* 799Hi Creatives Client Websites Strip: Consolidated in Selected Work */}
+      <StudioClientShowcaseStrip
+        sites={STUDIO_799HI_SITES}
+        reducedMotion={prefersReducedMotion}
+      />
     </section>
   );
 };

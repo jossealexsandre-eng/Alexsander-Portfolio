@@ -27,6 +27,13 @@ function PortfolioApp() {
     setIntroOpened(true);
   }, []);
 
+  const handleOpenCaseStudyById = useCallback((projectId: string) => {
+    const found = PROJECTS.find((p) => p.id === projectId);
+    if (found) {
+      setSelectedProject(found);
+    }
+  }, []);
+
   const scrollToContact = () => {
     const contactEl = document.querySelector('#contact');
     if (contactEl) {
@@ -96,7 +103,7 @@ function PortfolioApp() {
           />
 
           {/* 04 / Work Experience */}
-          <Experience />
+          <Experience onOpenCaseStudyById={handleOpenCaseStudyById} />
 
           <WaveDivider
             fromLight="#F6F4F0"
