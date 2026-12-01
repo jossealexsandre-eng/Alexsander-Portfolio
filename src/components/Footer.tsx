@@ -69,7 +69,7 @@ export const Footer: React.FC = () => {
         doodleCount={10}
         palette={
           isDark
-            ? { background: '#1B1816', ink: '#F6F4F0', accent: '#FF4829' }
+            ? { background: '#141210', ink: '#F6F4F0', accent: '#FF4829' }
             : { background: '#F6F4F0', ink: '#171412', accent: '#FF4829' }
         }
         fontFamily="'Inter', 'Arial Black', sans-serif"

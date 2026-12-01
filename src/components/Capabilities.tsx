@@ -433,11 +433,11 @@ export const Capabilities: React.FC = () => {
     <section
       ref={sectionRef}
       id="skills"
-      className="py-14 md:py-22 bg-[#EFE9DF] dark:bg-[#1B1816] transition-colors duration-300 overflow-x-clip"
+      className="py-14 md:py-22 bg-[#F6F4F0] dark:bg-[#141210] transition-colors duration-300 overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <SectionHeader
-          number="07"
+          number="06"
           label="SKILLS"
           title="Skills"
           description="Select or hover each discipline to preview work across engineering, visual craft, branding, and leadership."

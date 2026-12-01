@@ -1,13 +1,12 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import { GlobalIntroSplash } from './components/GlobalIntroSplash';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Introduction } from './components/Introduction';
-import { SelectedWork } from './components/SelectedWork';
+import { WorkAndExperience, WorkExperienceTab } from './components/WorkAndExperience';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { CreativeGallery } from './components/CreativeGallery';
-import { Experience } from './components/Experience';
 import { Achievement } from './components/Achievement';
 import { AboutMe } from './components/AboutMe';
 import { Capabilities } from './components/Capabilities';
@@ -22,6 +21,7 @@ import { PROJECTS } from './data/portfolioData';
 function PortfolioApp() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [introOpened, setIntroOpened] = useState(false);
+  const [workTab, setWorkTab] = useState<WorkExperienceTab>('work');
 
   const handleIntroOpen = useCallback(() => {
     setIntroOpened(true);
@@ -32,6 +32,45 @@ function PortfolioApp() {
     if (found) {
       setSelectedProject(found);
     }
+  }, []);
+
+  // Automatically sync #experience and #work links from Hero, Navbar, and Footer to the matching tab
+  useEffect(() => {
+    const syncHashTab = () => {
+      if (window.location.hash === '#experience') {
+        setWorkTab('experience');
+      } else if (window.location.hash === '#work' || window.location.hash === '#studio-archive') {
+        setWorkTab('work');
+      }
+    };
+
+    const handleDocumentAnchorClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      const href = anchor?.getAttribute('href');
+      if (href === '#experience') {
+        setWorkTab('experience');
+      } else if (href === '#work' || href === '#studio-archive') {
+        setWorkTab('work');
+      }
+    };
+
+    const handleCustomTabEvent = (e: Event) => {
+      const detail = (e as CustomEvent<WorkExperienceTab>).detail;
+      if (detail === 'work' || detail === 'experience') {
+        setWorkTab(detail);
+      }
+    };
+
+    syncHashTab();
+    window.addEventListener('hashchange', syncHashTab);
+    window.addEventListener('portfolio:work-tab', handleCustomTabEvent);
+    document.addEventListener('click', handleDocumentAnchorClick, true);
+    return () => {
+      window.removeEventListener('hashchange', syncHashTab);
+      window.removeEventListener('portfolio:work-tab', handleCustomTabEvent);
+      document.removeEventListener('click', handleDocumentAnchorClick, true);
+    };
   }, []);
 
   const scrollToContact = () => {
@@ -47,13 +86,13 @@ function PortfolioApp() {
       <GlobalIntroSplash onOpen={handleIntroOpen} />
 
       <div className="relative z-10">
-        {/* ─── Global: Custom Cursor (desktop pointer only, yields to Elias InkCursor in hero) ─── */}
+        {/* Global: Custom Cursor (desktop pointer only, yields to Elias InkCursor in hero) */}
         <CustomCursor />
 
-        {/* ─── Global: Scroll Progress Bar ─── */}
+        {/* Global: Scroll Progress Bar */}
         <ScrollProgress />
 
-        {/* ─── Sticky Editorial Navigation (appears cleanly after scrolling past Hero) ─── */}
+        {/* Sticky Editorial Navigation (appears cleanly after scrolling past Hero) */}
         <Navbar onContactClick={scrollToContact} />
 
         <main>
@@ -102,8 +141,13 @@ function PortfolioApp() {
             reverse
           />
 
-          {/* 04 / Work Experience */}
-          <Experience onOpenCaseStudyById={handleOpenCaseStudyById} />
+          {/* 04 / Unified Work & Experience Hub (Selected Work | Work Experience Tabs) */}
+          <WorkAndExperience
+            activeTab={workTab}
+            onChangeTab={setWorkTab}
+            onOpenCaseStudy={(proj) => setSelectedProject(proj)}
+            onOpenCaseStudyById={handleOpenCaseStudyById}
+          />
 
           <WaveDivider
             fromLight="#F6F4F0"
@@ -123,25 +167,14 @@ function PortfolioApp() {
             reverse
           />
 
-          {/* 06 / Selected Work */}
-          <SelectedWork onOpenCaseStudy={(proj) => setSelectedProject(proj)} />
-
-          <WaveDivider
-            fromLight="#F6F4F0"
-            toLight="#EFE9DF"
-            fromDark="#141210"
-            toDark="#1B1816"
-          />
-
-          {/* 07 / Skills & Logo Marquee */}
+          {/* 06 / Skills & Logo Marquee */}
           <Capabilities />
 
           <WaveDivider
-            fromLight="#EFE9DF"
+            fromLight="#F6F4F0"
             toLight="#FFFFFF"
-            fromDark="#1B1816"
-            toDark="#141210"
-            reverse
+            fromDark="#141210"
+            toDark="#1B1816"
           />
 
           {/* Contact & Socials */}
@@ -151,8 +184,9 @@ function PortfolioApp() {
         <WaveDivider
           fromLight="#FFFFFF"
           toLight="#F6F4F0"
-          fromDark="#141210"
-          toDark="#1B1816"
+          fromDark="#1B1816"
+          toDark="#141210"
+          reverse
         />
 
         {/* Footer */}

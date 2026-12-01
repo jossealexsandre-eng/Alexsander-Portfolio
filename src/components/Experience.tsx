@@ -218,6 +218,7 @@ interface ExperienceParallaxRowProps {
   onToggleUkorPhotos: () => void;
   onOpenLightbox: (state: LightboxState) => void;
   onOpenCaseStudyById?: (projectId: string) => void;
+  onJumpToStudioArchive?: () => void;
 }
 
 const ExperienceParallaxRow: React.FC<ExperienceParallaxRowProps> = ({
@@ -228,6 +229,7 @@ const ExperienceParallaxRow: React.FC<ExperienceParallaxRowProps> = ({
   onToggleUkorPhotos,
   onOpenLightbox,
   onOpenCaseStudyById,
+  onJumpToStudioArchive,
 }) => {
   const rowRef = useRef<HTMLDivElement>(null);
 
@@ -268,6 +270,10 @@ const ExperienceParallaxRow: React.FC<ExperienceParallaxRowProps> = ({
   const formattedNumber = String(index + 1).padStart(2, '0');
 
   const scrollToStudioArchive = () => {
+    if (onJumpToStudioArchive) {
+      onJumpToStudioArchive();
+      return;
+    }
     const el = document.querySelector('#studio-archive');
     if (el) {
       el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
@@ -499,9 +505,15 @@ const ExperienceParallaxRow: React.FC<ExperienceParallaxRowProps> = ({
 
 interface ExperienceProps {
   onOpenCaseStudyById?: (projectId: string) => void;
+  onJumpToStudioArchive?: () => void;
+  embedded?: boolean;
 }
 
-export const Experience: React.FC<ExperienceProps> = ({ onOpenCaseStudyById }) => {
+export const Experience: React.FC<ExperienceProps> = ({
+  onOpenCaseStudyById,
+  onJumpToStudioArchive,
+  embedded = false,
+}) => {
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
   const [showAllExperiences, setShowAllExperiences] = useState(false);
   const [showAllUkorPhotos, setShowAllUkorPhotos] = useState(false);
@@ -561,19 +573,27 @@ export const Experience: React.FC<ExperienceProps> = ({ onOpenCaseStudyById }) =
 
   const activePhoto = lightbox ? lightbox.photos[lightbox.index] : null;
 
+  const Wrapper = embedded ? 'div' : 'section';
+
   return (
-    <section
-      id="experience"
-      className="py-14 md:py-20 bg-[#F6F4F0] dark:bg-[#141210] transition-colors duration-300 overflow-x-clip"
+    <Wrapper
+      id={embedded ? undefined : 'experience'}
+      className={
+        embedded
+          ? 'pt-2 pb-14 md:pb-20 overflow-x-clip'
+          : 'py-14 md:py-20 bg-[#F6F4F0] dark:bg-[#141210] transition-colors duration-300 overflow-x-clip'
+      }
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <SectionHeader
-          number="04"
-          label="WORK EXPERIENCE"
-          title="Work Experience"
-          description="Roles and leadership track record across web studios, digital marketing, visual media, student organizations, and public systems."
-          align="between"
-        />
+        {!embedded && (
+          <SectionHeader
+            number="04"
+            label="WORK EXPERIENCE"
+            title="Work Experience"
+            description="Roles and leadership track record across web studios, digital marketing, visual media, student organizations, and public systems."
+            align="between"
+          />
+        )}
 
         <div ref={timelineContainerRef} className="relative md:pl-8">
           {/* Static Track Spine */}
@@ -596,6 +616,7 @@ export const Experience: React.FC<ExperienceProps> = ({ onOpenCaseStudyById }) =
                 onToggleUkorPhotos={() => setShowAllUkorPhotos((prev) => !prev)}
                 onOpenLightbox={setLightbox}
                 onOpenCaseStudyById={onOpenCaseStudyById}
+                onJumpToStudioArchive={onJumpToStudioArchive}
               />
             ))}
           </div>
@@ -744,6 +765,6 @@ export const Experience: React.FC<ExperienceProps> = ({ onOpenCaseStudyById }) =
           </motion.div>
         )}
       </AnimatePresence>
-    </section>
+    </Wrapper>
   );
 };

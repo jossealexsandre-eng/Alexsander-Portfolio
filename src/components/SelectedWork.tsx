@@ -16,6 +16,7 @@ import { RealGlassSurface } from './ui/RealGlassSurface';
 
 interface SelectedWorkProps {
   onOpenCaseStudy: (project: Project) => void;
+  embedded?: boolean;
 }
 
 function useIsLargeDesktop(): boolean {
@@ -229,7 +230,10 @@ const HorizontalProjectCard: React.FC<HorizontalProjectCardProps> = ({
 /**
  * Desktop Sticky Vertical-to-Horizontal Scroll Showcase (lg+ & motion enabled)
  */
-const DesktopStickyHorizontalWork: React.FC<SelectedWorkProps> = ({ onOpenCaseStudy }) => {
+const DesktopStickyHorizontalWork: React.FC<SelectedWorkProps> = ({
+  onOpenCaseStudy,
+  embedded = false,
+}) => {
   const outerTrackRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
@@ -302,13 +306,19 @@ const DesktopStickyHorizontalWork: React.FC<SelectedWorkProps> = ({ onOpenCaseSt
         <div className="max-w-7xl w-full mx-auto px-6 md:px-12 flex flex-col gap-6">
           {/* Editorial Header + Interactive Project Jump Controls */}
           <div className="flex items-end justify-between gap-6 pb-4 border-b border-[#E3DDD3] dark:border-white/10">
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               <span className="text-[11px] font-mono tracking-[0.22em] text-[#FF4829] uppercase font-medium block">
-                06 / SELECTED WORK
+                {embedded ? 'SELECTED WORK · HORIZONTAL REEL' : '06 / SELECTED WORK'}
               </span>
-              <h2 className="text-3xl xl:text-4xl font-black text-[#171412] dark:text-[#F6F4F0] tracking-[-0.03em] uppercase leading-none">
-                Selected Work
-              </h2>
+              {embedded ? (
+                <p className="text-xl xl:text-2xl font-black text-[#171412] dark:text-[#F6F4F0] tracking-[-0.025em] uppercase leading-none">
+                  Flagship Case Studies
+                </p>
+              ) : (
+                <h2 className="text-3xl xl:text-4xl font-black text-[#171412] dark:text-[#F6F4F0] tracking-[-0.03em] uppercase leading-none">
+                  Selected Work
+                </h2>
+              )}
             </div>
 
             {/* Clickable Project Index Tabs */}
@@ -388,6 +398,7 @@ const DesktopStickyHorizontalWork: React.FC<SelectedWorkProps> = ({ onOpenCaseSt
 const SnapHorizontalWork: React.FC<SelectedWorkProps & { reducedMotion: boolean }> = ({
   onOpenCaseStudy,
   reducedMotion,
+  embedded = false,
 }) => {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -419,26 +430,37 @@ const SnapHorizontalWork: React.FC<SelectedWorkProps & { reducedMotion: boolean 
   };
 
   return (
-    <div className="pt-14 md:pt-20 pb-8">
+    <div className={embedded ? 'pt-2 pb-8' : 'pt-14 md:pt-20 pb-8'}>
       <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-6">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[#E3DDD3] dark:border-white/10">
-          <div className="space-y-2">
-            <span className="text-[11px] font-mono tracking-[0.22em] text-[#FF4829] uppercase font-medium block">
-              06 / SELECTED WORK
+        {embedded ? (
+          <div className="flex items-center justify-between gap-4">
+            <span className="text-[11px] font-mono tracking-[0.2em] text-[#FF4829] uppercase font-medium">
+              Flagship Case Studies · Swipe →
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#171412] dark:text-[#F6F4F0] tracking-[-0.03em] uppercase leading-none">
-              Selected Work
-            </h2>
-            <p className="text-sm text-[#77716E] dark:text-[#A8A29E] max-w-md">
-              Digital systems, brand campaigns, and studio client websites built across engineering and visual storytelling.
-            </p>
+            <span className="text-xs font-mono tracking-[0.16em] text-[#77716E] dark:text-[#A8A29E] shrink-0">
+              {String(activeIndex + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
+            </span>
           </div>
+        ) : (
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[#E3DDD3] dark:border-white/10">
+            <div className="space-y-2">
+              <span className="text-[11px] font-mono tracking-[0.22em] text-[#FF4829] uppercase font-medium block">
+                06 / SELECTED WORK
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-black text-[#171412] dark:text-[#F6F4F0] tracking-[-0.03em] uppercase leading-none">
+                Selected Work
+              </h2>
+              <p className="text-sm text-[#77716E] dark:text-[#A8A29E] max-w-md">
+                Digital systems, brand campaigns, and studio client websites built across engineering and visual storytelling.
+              </p>
+            </div>
 
-          <span className="text-xs font-mono tracking-[0.16em] text-[#77716E] dark:text-[#A8A29E] self-start sm:self-end shrink-0">
-            {String(activeIndex + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
-          </span>
-        </div>
+            <span className="text-xs font-mono tracking-[0.16em] text-[#77716E] dark:text-[#A8A29E] self-start sm:self-end shrink-0">
+              {String(activeIndex + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
+            </span>
+          </div>
+        )}
 
         {/* Native Touch Horizontal Snap Reel */}
         <div
@@ -779,20 +801,25 @@ const StudioClientShowcaseStrip: React.FC<{
   );
 };
 
-export const SelectedWork: React.FC<SelectedWorkProps> = ({ onOpenCaseStudy }) => {
+export const SelectedWork: React.FC<SelectedWorkProps> = ({
+  onOpenCaseStudy,
+  embedded = false,
+}) => {
   const isLargeDesktop = useIsLargeDesktop();
   const prefersReducedMotion = useReducedMotion() ?? false;
   const useStickyScroll = isLargeDesktop && !prefersReducedMotion;
+  const Wrapper = embedded ? 'div' : 'section';
 
   return (
-    <section
-      id="work"
-      className="bg-[#F6F4F0] dark:bg-[#141210] transition-colors duration-300"
+    <Wrapper
+      id={embedded ? undefined : 'work'}
+      className={embedded ? '' : 'bg-[#F6F4F0] dark:bg-[#141210] transition-colors duration-300'}
     >
       {useStickyScroll ? (
-        <DesktopStickyHorizontalWork onOpenCaseStudy={onOpenCaseStudy} />
+        <DesktopStickyHorizontalWork embedded={embedded} onOpenCaseStudy={onOpenCaseStudy} />
       ) : (
         <SnapHorizontalWork
+          embedded={embedded}
           onOpenCaseStudy={onOpenCaseStudy}
           reducedMotion={prefersReducedMotion}
         />
@@ -803,6 +830,6 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onOpenCaseStudy }) =
         sites={STUDIO_799HI_SITES}
         reducedMotion={prefersReducedMotion}
       />
-    </section>
+    </Wrapper>
   );
 };

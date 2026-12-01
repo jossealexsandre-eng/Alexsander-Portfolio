@@ -124,6 +124,13 @@ const MobileEditorialHero: React.FC<{ introStarted: boolean }> = ({ introStarted
 
   const scrollToSection = (href: string) => {
     setMenuOpen(false);
+    if (href === '#experience' || href === '#work') {
+      window.dispatchEvent(
+        new CustomEvent('portfolio:work-tab', {
+          detail: href === '#experience' ? 'experience' : 'work',
+        })
+      );
+    }
     const el = document.querySelector(href);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });

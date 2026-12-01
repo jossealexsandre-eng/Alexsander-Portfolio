@@ -139,7 +139,7 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
     <section
       ref={sectionRef}
       id="contact"
-      className="py-14 md:py-22 bg-[#FFFFFF] dark:bg-[#141210] transition-colors duration-300 overflow-x-clip"
+      className="py-14 md:py-22 bg-[#FFFFFF] dark:bg-[#1B1816] transition-colors duration-300 overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
