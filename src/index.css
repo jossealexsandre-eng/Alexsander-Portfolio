@@ -89,9 +89,18 @@ html.dark {
   backdrop-filter: blur(8px) saturate(1.55) contrast(1.04) brightness(1.04);
 }
 
+.real-glass-backdrop.is-acrylic {
+  -webkit-backdrop-filter: blur(18px) saturate(1.45) contrast(1.04) brightness(1.03);
+  backdrop-filter: blur(18px) saturate(1.45) contrast(1.04) brightness(1.03);
+}
+
 @supports (backdrop-filter: url(#real-glass-probe)) {
   .real-glass-backdrop.is-refractive {
     backdrop-filter: var(--glass-filter-url) blur(1.2px) saturate(1.6) contrast(1.06) brightness(1.05);
+  }
+
+  .real-glass-backdrop.is-refractive.is-acrylic {
+    backdrop-filter: var(--glass-filter-url) blur(11px) saturate(1.55) contrast(1.05) brightness(1.04);
   }
 }
 

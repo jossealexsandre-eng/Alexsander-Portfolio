@@ -75,15 +75,10 @@ const ParallaxPillar: React.FC<ParallaxPillarProps> = ({
       transition={{ duration: 0.5, delay: index * 0.07, ease: [0.16, 1, 0.3, 1] }}
       className="group py-7 md:py-9 md:px-8 first:md:pl-0 last:md:pr-0 space-y-3 will-change-transform"
     >
-      <div className="flex items-center justify-between gap-3">
-        <span className="text-[11px] font-mono tracking-[0.2em] text-[#FF4829] uppercase font-medium">
-          {pillar.number} / {pillar.verb}
-        </span>
-        <span
-          aria-hidden="true"
-          className="h-[1.5px] w-6 group-hover:w-12 bg-[#E3DDD3] dark:bg-white/15 group-hover:bg-[#FF4829] transition-all duration-300"
-        />
-      </div>
+      <span
+        aria-hidden="true"
+        className="block h-[1.5px] w-6 group-hover:w-12 bg-[#E3DDD3] dark:bg-white/15 group-hover:bg-[#FF4829] transition-all duration-300"
+      />
 
       <h3 className="text-lg sm:text-xl font-bold text-[#171412] dark:text-[#F6F4F0] tracking-tight">
         {pillar.title}
@@ -147,7 +142,7 @@ export const Introduction: React.FC = () => {
             style={{ y: leadY }}
             className="lg:col-span-5 text-sm sm:text-[15px] text-[#77716E] dark:text-[#A8A29E] leading-relaxed lg:pb-1 will-change-transform"
           >
-            Grounded in Informatics Engineering and seven years behind the camera, turning digital systems and everyday light into work people remember.
+            Bridging clean web architecture, purposeful brand direction, and honest documentary frames across digital products and real communities.
           </motion.p>
         </div>
 

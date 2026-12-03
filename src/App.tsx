@@ -21,7 +21,7 @@ import { PROJECTS } from './data/portfolioData';
 function PortfolioApp() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [introOpened, setIntroOpened] = useState(false);
-  const [workTab, setWorkTab] = useState<WorkExperienceTab>('work');
+  const [workTab, setWorkTab] = useState<WorkExperienceTab>('experience');
 
   const handleIntroOpen = useCallback(() => {
     setIntroOpened(true);

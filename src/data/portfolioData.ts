@@ -12,10 +12,33 @@ import projYonathan from '../assets/799hi/project-yonathan.png';
 import projRainer from '../assets/799hi/project-rainer.png';
 import projWedding from '../assets/799hi/project-wedding.png';
 import projAlexsander from '../assets/799hi/project-alexsander.png';
+import projGodspeed from '../assets/799hi/project-godspeed.png';
+import projCleanly from '../assets/799hi/project-cleanly.png';
+import projCleanlyLogin from '../assets/799hi/project-cleanly-login.png';
 
 export const STUDIO_799HI_LOGO = logo799Hi;
 
 export const STUDIO_799HI_SITES: StudioClientSite[] = [
+  {
+    id: 'godspeed-fashion',
+    src: projGodspeed,
+    label: 'GodSpeed. Fashion',
+    role: 'Fashion E-Commerce',
+    caption: 'Editorial fashion storefront with monochrome runway hero, seasonal catalog, archive, search, wishlist, and cart experience.',
+    objectPosition: '50% 0%',
+    liveUrl: 'https://godspeed-fashion.vercel.app/',
+    displayUrl: 'godspeed-fashion.vercel.app',
+  },
+  {
+    id: 'cleanly-laundry',
+    src: projCleanly,
+    label: 'Cleanly Laundry',
+    role: 'Service Web Platform',
+    caption: 'Home pickup and outlet laundry web app with transparent weigh-in approval, pricing, coverage area, order tracking, and account portal.',
+    objectPosition: '50% 0%',
+    liveUrl: 'https://cleanly-laundry.vercel.app/masuk',
+    displayUrl: 'cleanly-laundry.vercel.app',
+  },
   {
     id: 'angelus-matthew',
     src: projAngelus,
@@ -305,19 +328,19 @@ export const PROJECTS: Project[] = [
     id: "799hi-studio",
     number: "04",
     title: "799HI CREATIVES",
-    subtitle: "Independent Web Studio · 7 Shipped Client Websites",
+    subtitle: "Independent Web Studio · 9 Shipped Client Websites",
     category: "Web Studio / Client Delivery",
     location: "Bandung, Indonesia",
     year: "2025 to Present",
     role: "Founder & Web Developer",
     liveUrl: "https://799hi.vercel.app/",
     liveLabel: "799hi.vercel.app",
-    description: "An independent web studio designing and shipping custom portfolios, full stack budgeting web apps, cafe brand websites, and interactive digital invitations.",
-    highlight: "Delivered 7 live client websites covering academic portfolios, hospitality, fintech budgeting, and digital events.",
+    description: "An independent web studio designing and shipping custom portfolios, fashion storefronts, laundry service platforms, budgeting web apps, cafe brand websites, and digital invitations.",
+    highlight: "Delivered 9 live websites covering e-commerce, service platforms, academic portfolios, hospitality, fintech budgeting, and digital events.",
     technologies: ["React", "TypeScript", "Tailwind CSS", "Vite", "Laravel", "Vercel"],
     imageUrl: projDuitmoo,
     caseStudy: {
-      overview: "799Hi Creatives is a Bandung based web studio focused on fast, tailor made websites for individuals, culinary brands, and personal web applications. Every project is built from brief to live production deployment.",
+      overview: "799Hi Creatives is a Bandung based web studio focused on fast, tailor made websites for individuals, culinary brands, e-commerce, and personal web applications. Every project is built from brief to live production deployment.",
       problem: "Many students, professionals, and local culinary businesses rely on rigid generic templates that fail to reflect their real story or break on mobile viewports.",
       objective: "Design and engineer distinct, responsive websites tailored to each client's actual content, brand tone, and live deployment needs.",
       process: [
@@ -374,8 +397,139 @@ export const PROJECTS: Project[] = [
           icon: "external"
         }
       ],
-      outcome: "Seven shipped production websites live on Vercel and Railway, demonstrating reliable delivery across personal branding, F&B, events, and web applications.",
+      outcome: "Nine shipped production websites live on Vercel and Railway, demonstrating reliable delivery across fashion e-commerce, laundry services, personal branding, F&B, events, and web applications.",
       reflection: "Running 799Hi Creatives sharpened both client communication and engineering craft: listening closely to each client's story makes every shipped site genuinely distinct."
+    }
+  },
+  {
+    id: "godspeed-fashion",
+    number: "05",
+    title: "GODSPEED.",
+    subtitle: "Editorial Fashion E-Commerce Storefront",
+    category: "Web Development / E-Commerce",
+    location: "Bandung, Indonesia",
+    year: "2026",
+    role: "Web Designer & Frontend Developer",
+    liveUrl: "https://godspeed-fashion.vercel.app/",
+    liveLabel: "godspeed-fashion.vercel.app",
+    description: "A minimalist editorial fashion e-commerce storefront crafted with monochrome runway art direction, seasonal collection browsing, archive catalog, product search, wishlist, and cart experience.",
+    highlight: "High-fashion lookbook meets responsive e-commerce UX, pairing serif luxury typography with fast storefront navigation.",
+    technologies: ["React", "TypeScript", "Tailwind CSS", "Vite", "Vercel"],
+    imageUrl: projGodspeed,
+    caseStudy: {
+      overview: "GodSpeed. is a contemporary fashion storefront web experience built around restrained luxury art direction. It combines full-bleed motion-blur editorial photography with structured e-commerce navigation across Shop, New Season, Archive, and Sale collections.",
+      problem: "Independent fashion labels often struggle to balance atmospheric editorial storytelling with crisp, frictionless shopping interactions across product discovery, wishlist curation, and cart management.",
+      objective: "Design and build a fast, atmospheric fashion storefront that elevates brand perception through quiet typography and negative space while keeping catalog browsing effortless on both desktop and mobile.",
+      visualDirection: "Monochrome slate and warm off-white palette, high-contrast display serif wordmark, minimal outline CTAs, and clean editorial spacing.",
+      process: [
+        "Art-directed the monochrome hero lookbook and serif brand typography system",
+        "Structured storefront navigation across Shop, New Season, Archive, and Sale views",
+        "Implemented interactive product search, wishlist saving, account entry, and cart state",
+        "Optimized responsive layout rendering and deployed live to Vercel"
+      ],
+      features: [
+        {
+          title: "Full-Bleed Editorial Runway Hero",
+          desc: "Atmospheric monochrome hero stage introducing the GodSpeed. identity with direct collection entry."
+        },
+        {
+          title: "Curated Seasonal & Archive Navigation",
+          desc: "Clear top-bar structure separating Shop, New Season drops, Archive pieces, and Sale highlights."
+        },
+        {
+          title: "Search, Wishlist & Live Cart Experience",
+          desc: "Frictionless shopping utilities allowing visitors to search garments, save favorites, and manage cart items."
+        },
+        {
+          title: "Responsive Minimalist Storefront UI",
+          desc: "Refined visual hierarchy adapting seamlessly from widescreen lookbooks to mobile shopping sessions."
+        }
+      ],
+      galleryImages: [
+        {
+          url: projGodspeed,
+          caption: "GodSpeed. Editorial Hero & Storefront Navigation"
+        }
+      ],
+      links: [
+        {
+          label: "Visit GodSpeed. Live Storefront",
+          url: "https://godspeed-fashion.vercel.app/",
+          icon: "external"
+        }
+      ],
+      outcome: "Delivered a live, production-ready fashion e-commerce showcase on Vercel that demonstrates both brand art direction and modern frontend engineering.",
+      reflection: "Designing GodSpeed. reinforced how restraint, typography spacing, and pacing can communicate luxury without adding heavy visual clutter."
+    }
+  },
+  {
+    id: "cleanly-laundry",
+    number: "06",
+    title: "CLEANLY",
+    subtitle: "Pickup & Outlet Laundry Web Platform",
+    category: "Web Application / Service Platform",
+    location: "Bandung, Indonesia",
+    year: "2026",
+    role: "Full-Stack Web Developer",
+    liveUrl: "https://cleanly-laundry.vercel.app/masuk",
+    liveLabel: "cleanly-laundry.vercel.app",
+    description: "A modern home-pickup and outlet laundry web platform designed for transparent weighing, pickup scheduling, live order tracking, customer weigh-in approval, and outlet management.",
+    highlight: "End-to-end laundry service UX combining a clean booking landing page, customer & outlet login portal (/masuk), order tracking, and WhatsApp support.",
+    technologies: ["React", "TypeScript", "Tailwind CSS", "Web App", "Vercel"],
+    imageUrl: projCleanly,
+    caseStudy: {
+      overview: "Cleanly is a web-based laundry pickup and outlet service platform built around convenience and transparency ('Titip cucian dari rumah. Jemput dari rumah, timbang transparan, kembali rapi.'). It serves both customers booking home pickups and outlet staff managing orders.",
+      problem: "Conventional laundry services frequently suffer from unclear pricing, manual paper receipts, lack of pickup scheduling, and zero visibility into weighing results or wash progress.",
+      objective: "Build a trustworthy, calm, and frictionless digital laundry platform covering service info, transparent pricing, pickup coverage areas, live order tracking, and an authenticated account portal for approving weigh-in results and managing outlet operations.",
+      visualDirection: "Clean warm off-white surface paired with crisp slate navy typography, minimalist front-load washer photography, and straightforward Indonesian microcopy.",
+      process: [
+        "Mapped end-to-end customer pickup scheduling and transparent weigh-in approval flows",
+        "Designed a calm editorial landing page highlighting services, pricing, pickup zones, and order tracking",
+        "Built the dedicated authentication portal (/masuk) for customers and outlet managers",
+        "Integrated quick WhatsApp customer support and deployed production builds to Vercel"
+      ],
+      features: [
+        {
+          title: "Home Pickup Scheduling & Pricing",
+          desc: "Guided pickup booking paired with clear service tiers, transparent pricing, and pickup coverage lookup."
+        },
+        {
+          title: "Customer & Outlet Portal (/masuk)",
+          desc: "Dedicated login and registration portal to monitor active orders, approve weigh-in results, or manage outlet workflows."
+        },
+        {
+          title: "Live Order Tracking (Lacak Pesanan)",
+          desc: "Direct status visibility from doorstep pickup and weighing through washing, ironing, and delivery."
+        },
+        {
+          title: "Direct WhatsApp Assistance",
+          desc: "Accessible floating WhatsApp contact shortcut for quick customer inquiries and order coordination."
+        }
+      ],
+      galleryImages: [
+        {
+          url: projCleanly,
+          caption: "Cleanly Landing Hero · Titip cucian dari rumah."
+        },
+        {
+          url: projCleanlyLogin,
+          caption: "Cleanly Account Portal (/masuk) · Pantau pesanan & kelola gerai"
+        }
+      ],
+      links: [
+        {
+          label: "Buka Portal Masuk Cleanly",
+          url: "https://cleanly-laundry.vercel.app/masuk",
+          icon: "external"
+        },
+        {
+          label: "Buka Beranda Cleanly",
+          url: "https://cleanly-laundry.vercel.app/",
+          icon: "external"
+        }
+      ],
+      outcome: "Shipped a cohesive, live laundry service platform on Vercel that turns everyday domestic logistics into a transparent, approachable digital experience.",
+      reflection: "Building Cleanly highlighted how clear visual calm and transparent workflow states immediately build user trust for real-world local services."
     }
   }
 ];
@@ -523,7 +677,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     organization: "799Hi Creatives",
     location: "Bandung, Indonesia",
     period: "2025 to Present",
-    description: "Designing and shipping modern responsive websites under 799Hi Creatives, spanning personal portfolios, custom budgeting web apps, hospitality sites, and interactive wedding invitations.",
+    description: "Designing and shipping modern responsive websites under 799Hi Creatives, spanning fashion e-commerce, service web platforms, custom budgeting apps, hospitality sites, personal portfolios, and digital invitations.",
     responsibilities: [
       "Personal Portfolios",
       "Custom Web Apps",
@@ -548,17 +702,17 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
   {
     id: "free-and-safe",
-    role: "Visual Content Creator",
+    role: "Creative & Social Media Specialist",
     type: "Part Time",
-    organization: "Free and Safe Indonesia",
+    organization: "Free and Safe Indonesia Foundation",
     location: "Bandung, Indonesia",
     period: "2026 to Present",
-    description: "Producing photography, videography, event coverage, and edited social media content for Free and Safe Indonesia in Bandung.",
+    description: "Serving as creative designer, photographer, videographer, and social media specialist for the official Free and Safe Indonesia Foundation (@freeandsafe.id) and its social-enterprise culinary brand Bowlah! (@bowlah.id).",
     responsibilities: [
+      "Creative Design",
+      "Videography & Reels",
       "Photography",
-      "Videography",
-      "Event Coverage",
-      "Video Editing"
+      "Social Media Management"
     ]
   },
   {

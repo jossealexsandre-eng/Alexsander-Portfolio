@@ -78,8 +78,8 @@ const MOBILE_NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Photography', href: '#creative' },
   { label: 'Work Experience', href: '#experience' },
-  { label: 'Achievement', href: '#achievement' },
   { label: 'Selected Work', href: '#work' },
+  { label: 'Achievement', href: '#achievement' },
   { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ];

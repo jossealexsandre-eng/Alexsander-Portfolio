@@ -3,6 +3,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 interface RealGlassSurfaceProps {
   children: React.ReactNode;
   className?: string;
+  contentClassName?: string;
   /** CSS border radius in px matching the rounded class */
   radius?: number;
   /** Thickness of the curved optical bevel rim in px */
@@ -11,6 +12,8 @@ interface RealGlassSurfaceProps {
   refractionScale?: number;
   /** Dark smoked tint keeps WCAG AA contrast over bright and dark photography */
   tone?: 'dark' | 'adaptive';
+  /** Crystal = ultra-clear optical lens; Acrylic = satin frosted acrylic slab with curved refractive rim */
+  variant?: 'crystal' | 'acrylic';
 }
 
 /**
@@ -105,10 +108,12 @@ function buildRoundedRectRefractionMap(
 export const RealGlassSurface: React.FC<RealGlassSurfaceProps> = ({
   children,
   className = '',
+  contentClassName = '',
   radius = 16,
   bevel = 20,
   refractionScale = 28,
   tone = 'dark',
+  variant = 'crystal',
 }) => {
   const reactId = useId();
   const filterId = `real-glass-${reactId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
@@ -158,9 +163,13 @@ export const RealGlassSurface: React.FC<RealGlassSurfaceProps> = ({
   };
 
   const tintClass =
-    tone === 'dark'
-      ? 'bg-[#171412]/34 text-[#F6F4F0]'
-      : 'bg-[#FBF9F5]/42 dark:bg-[#171412]/38 text-[#171412] dark:text-[#F6F4F0]';
+    variant === 'acrylic'
+      ? tone === 'dark'
+        ? 'bg-[#141210]/56 text-[#F6F4F0]'
+        : 'bg-[#FBF9F5]/62 dark:bg-[#141210]/56 text-[#171412] dark:text-[#F6F4F0]'
+      : tone === 'dark'
+        ? 'bg-[#171412]/34 text-[#F6F4F0]'
+        : 'bg-[#FBF9F5]/42 dark:bg-[#171412]/38 text-[#171412] dark:text-[#F6F4F0]';
 
   return (
     <>
@@ -212,7 +221,7 @@ export const RealGlassSurface: React.FC<RealGlassSurfaceProps> = ({
         }
         className={`real-glass-shell real-glass-backdrop ${
           mapUrl ? 'is-refractive' : ''
-        } relative overflow-hidden ${tintClass} ${className}`}
+        } ${variant === 'acrylic' ? 'is-acrylic' : ''} relative overflow-hidden ${tintClass} ${className}`}
       >
         {/* Layer 1: Fresnel Rim Refraction & Specular Caustic Glaze */}
         <div
@@ -239,7 +248,7 @@ export const RealGlassSurface: React.FC<RealGlassSurfaceProps> = ({
         />
 
         {/* Foreground Content */}
-        <div className="relative z-20">{children}</div>
+        <div className={`relative z-20 ${contentClassName}`}>{children}</div>
       </div>
     </>
   );

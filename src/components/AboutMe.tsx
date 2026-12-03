@@ -112,14 +112,9 @@ export const AboutMe: React.FC = () => {
                   className="pointer-events-auto px-4 py-3"
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#FF4829] font-semibold">
-                        02 / Portrait
-                      </p>
-                      <p className="text-xs sm:text-sm font-bold text-[#F6F4F0] tracking-tight truncate drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
-                        Alexsander Josse
-                      </p>
-                    </div>
+                    <p className="text-xs sm:text-sm font-bold text-[#F6F4F0] tracking-tight truncate drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
+                      Alexsander Josse Sulistio
+                    </p>
                     <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#F6F4F0]/90 shrink-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
                       Biak · Bandung
                     </span>
@@ -136,7 +131,7 @@ export const AboutMe: React.FC = () => {
           >
             <div className="space-y-4">
               <p className="text-xl sm:text-2xl font-bold text-[#171412] dark:text-[#F6F4F0] leading-[1.35] tracking-[-0.015em]">
-                Hi, I'm Alexsander Josse, an Informatics Engineering student at Maranatha Christian University based in Bandung, originally from Biak, Papua.
+                Hi, I'm Alexsander Josse Sulistio, an Informatics Engineering student at Maranatha Christian University based in Bandung, originally from Biak, Papua.
               </p>
 
               <p className="text-sm sm:text-base text-[#77716E] dark:text-[#A8A29E] leading-relaxed">

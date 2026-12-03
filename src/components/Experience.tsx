@@ -3,10 +3,7 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  ChevronDown,
-  ChevronUp,
   ArrowUpRight,
-  ArrowDownRight,
 } from 'lucide-react';
 import {
   motion,
@@ -15,11 +12,51 @@ import {
   useSpring,
   useTransform,
   useReducedMotion,
-  MotionValue,
 } from 'motion/react';
-import { EXPERIENCES, STUDIO_799HI_LOGO } from '../data/portfolioData';
+import {
+  EXPERIENCES,
+  STUDIO_799HI_LOGO,
+  STUDIO_799HI_SITES,
+} from '../data/portfolioData';
 import { ExperienceItem } from '../types';
 import { SectionHeader } from './SectionHeader';
+import { useTheme } from '../context/ThemeContext';
+import JournalSpreadCarousel, {
+  type JournalSpread,
+} from '@/components/ui/journal-spread-carousel';
+import {
+  SocialPhoneShowcase,
+  type SocialPhoneAccount,
+} from '@/components/ui/SocialPhoneShowcase';
+import easteriaLogo from '../assets/easteria-logo.png';
+import etifaLogo from '../assets/etifa-logo.png';
+import fsiLogo from '../assets/fsi-logo.png';
+import fsiLogoDark from '../assets/fsi-logo-dark.png';
+import bowlahLogo from '../assets/bowlah-logo.png';
+import bowlah1 from '../assets/freeandsafe/bowlah-1.jpg';
+import bowlah2 from '../assets/freeandsafe/bowlah-2.jpg';
+import bowlah3 from '../assets/freeandsafe/bowlah-3.jpg';
+import bowlah4 from '../assets/freeandsafe/bowlah-4.jpg';
+import bowlah5 from '../assets/freeandsafe/bowlah-5.jpg';
+import bowlah6 from '../assets/freeandsafe/bowlah-6.jpg';
+import bowlah7 from '../assets/freeandsafe/bowlah-7.jpg';
+import bowlah8 from '../assets/freeandsafe/bowlah-8.jpg';
+import bowlah9 from '../assets/freeandsafe/bowlah-9.jpg';
+import bowlah10 from '../assets/freeandsafe/bowlah-10.jpg';
+import bowlah11 from '../assets/freeandsafe/bowlah-11.jpg';
+import bowlah12 from '../assets/freeandsafe/bowlah-12.jpg';
+import fsi1 from '../assets/freeandsafe/fsi-1.jpg';
+import fsi2 from '../assets/freeandsafe/fsi-2.jpg';
+import fsi3 from '../assets/freeandsafe/fsi-3.jpg';
+import fsi4 from '../assets/freeandsafe/fsi-4.jpg';
+import fsi5 from '../assets/freeandsafe/fsi-5.jpg';
+import fsi6 from '../assets/freeandsafe/fsi-6.jpg';
+import fsi7 from '../assets/freeandsafe/fsi-7.jpg';
+import fsi8 from '../assets/freeandsafe/fsi-8.jpg';
+import fsi9 from '../assets/freeandsafe/fsi-9.jpg';
+import fsi10 from '../assets/freeandsafe/fsi-10.jpg';
+import fsi11 from '../assets/freeandsafe/fsi-11.jpg';
+import fsi12 from '../assets/freeandsafe/fsi-12.jpg';
 import ukorSocial from '../assets/ukor-social.jpg';
 import ukorSpeech from '../assets/ukor-speech.jpg';
 import ukorEvent from '../assets/ukor-event.jpg';
@@ -40,7 +77,324 @@ interface GalleryPhoto {
   role?: string;
   caption: string;
   objectPosition?: string;
+  liveUrl?: string;
+  displayUrl?: string;
 }
+
+const STUDIO_799HI_MEDIA: GalleryPhoto[] = STUDIO_799HI_SITES.map((site) => ({
+  src: site.src,
+  label: site.label,
+  role: site.role,
+  caption: site.caption,
+  objectPosition: site.objectPosition,
+  liveUrl: site.liveUrl,
+  displayUrl: site.displayUrl,
+}));
+
+const STUDIO_799HI_JOURNAL_SPREADS: JournalSpread[] = STUDIO_799HI_SITES.map((site) => ({
+  id: `studio-${site.id}`,
+  label: site.label,
+  paper: '#f4efe6',
+  alt: `${site.label} website preview built by 799Hi Creatives`,
+  prints: [
+    {
+      src: site.src,
+      alt: `${site.label} website screenshot`,
+      x: 6,
+      y: 8,
+      w: 88,
+      rotate: 0,
+      clean: true,
+      aspectRatio: '16/9',
+      imagePosition: site.objectPosition ?? '50% 0%',
+    },
+  ],
+  notes: [
+    {
+      x: 6,
+      y: 74,
+      w: 42,
+      style: 'plain',
+      title: site.label,
+      body: site.role,
+    },
+    {
+      x: 54,
+      y: 79,
+      w: 40,
+      style: 'plain',
+      body: site.displayUrl,
+    },
+  ],
+}));
+
+const FREE_AND_SAFE_ACCOUNTS: SocialPhoneAccount[] = [
+  {
+    id: 'bowlah',
+    tabLabel: 'Bowlah! · @bowlah.id',
+    handle: 'bowlah.id',
+    name: 'Bowlah! Rice Bowl & Noodle',
+    category: 'Social Enterprise Culinary Brand',
+    avatarSrc: bowlahLogo,
+    avatarBgClass: 'bg-[#FFB74A]',
+    logoLightSrc: bowlahLogo,
+    logoClassName: 'h-12 w-auto object-contain shrink-0',
+    postsCount: '413',
+    followersCount: '946',
+    bio: 'We donate 100% profit #WeNeedYou · Authentic flavored rice bowl made with love · Kantin Eureka Univ. Maranatha',
+    summary:
+      'Leading creative design, food photography, short-form reels videography, and daily social media content for Bowlah!, the culinary social enterprise under Free and Safe Indonesia.',
+    deliverables: [
+      'Creative Design',
+      'Food Photography',
+      'Reels Videography',
+      'Social Media Strategy',
+    ],
+    instagramUrl: 'https://www.instagram.com/bowlah.id/',
+    posts: [
+      {
+        src: bowlah1,
+        label: '1 Bowlah! 1 Dukungan',
+        caption: 'Social impact campaign photography and visual design for Bowlah! (@bowlah.id).',
+      },
+      {
+        src: bowlah2,
+        label: 'Behind the Kitchen',
+        caption: 'Short-form reel videography capturing kitchen production at Kantin Eureka Maranatha.',
+        isReel: true,
+      },
+      {
+        src: bowlah3,
+        label: 'Seblak Chicken Rice',
+        caption: 'Product photography and GrabFood promotional graphic design.',
+      },
+      {
+        src: bowlah4,
+        label: 'Black Pepper Chicken',
+        caption: 'Playful campaign poster design highlighting the Black Pepper Chicken menu.',
+      },
+      {
+        src: bowlah5,
+        label: 'POV: Ngonten Sama Talent',
+        caption: 'Short-form comedy reel direction, filming, and video editing.',
+        isReel: true,
+      },
+      {
+        src: bowlah6,
+        label: 'Chicken Salted Egg · This or That',
+        caption: 'Interactive engagement visual comparing signature rice bowl sauces.',
+      },
+      {
+        src: bowlah7,
+        label: 'Bowlah Bazaar',
+        caption: 'Event coverage videography and promotional reel at Bowlah! Bazaar.',
+        isReel: true,
+      },
+      {
+        src: bowlah8,
+        label: 'Mieteor Bowlah',
+        caption: 'Food photography and high-impact promotional feed design.',
+      },
+      {
+        src: bowlah9,
+        label: 'POV: Mau Pesen Tapi Lupa Bawa Duit',
+        caption: 'Relatable store skit reel shot and edited for Instagram Reels.',
+        isReel: true,
+      },
+      {
+        src: bowlah10,
+        label: '1 Porsi Mana Cukup?',
+        caption: 'Dual-bowl promotional creative design for social media campaigns.',
+      },
+      {
+        src: bowlah11,
+        label: 'Behind the Edit · Gen Z Creator',
+        caption: 'Behind-the-scenes short-form reel production in the kitchen.',
+        isReel: true,
+      },
+      {
+        src: bowlah12,
+        label: 'Lebih Asik Makan Bareng Bestie',
+        caption: 'Lifestyle product photography and community engagement post.',
+      },
+    ],
+  },
+  {
+    id: 'fsi-official',
+    tabLabel: 'FSI Official · @freeandsafe.id',
+    handle: 'freeandsafe.id',
+    name: 'Free and Safe Indonesia Foundation',
+    category: 'Nonprofit Organization · Bandung & Bali',
+    avatarSrc: fsiLogo,
+    avatarBgClass: 'bg-white',
+    logoLightSrc: fsiLogo,
+    logoDarkSrc: fsiLogoDark,
+    logoClassName: 'h-11 w-auto max-w-[116px] object-contain shrink-0',
+    postsCount: '887',
+    followersCount: '2,287',
+    bio: 'Home of Hope and Future | Transition Home & Center of Hope · Providing the 2nd chance that we all deserve',
+    summary:
+      'Producing documentary photography, event videography, scholarship storytelling reels, and structured visual feed layouts for the official Free and Safe Indonesia Foundation account.',
+    deliverables: [
+      'Campaign Design',
+      'Event Videography',
+      'Documentary Photography',
+      'Official Account Content',
+    ],
+    instagramUrl: 'https://www.instagram.com/freeandsafe.id/',
+    posts: [
+      {
+        src: fsi1,
+        label: 'What Happens When Someone Believes in You?',
+        caption: 'Master degree scholarship storytelling visual for Feri and Rikzar.',
+      },
+      {
+        src: fsi2,
+        label: '733 Miles',
+        caption: 'Documentary short-form reel edited for @freeandsafe.id.',
+        isReel: true,
+      },
+      {
+        src: fsi3,
+        label: 'Where Dreams Begin',
+        caption: 'Scholarship for Grace editorial portrait and campaign design.',
+      },
+      {
+        src: fsi4,
+        label: 'Maranatha University Internship',
+        caption: 'Institutional partnership photography and official announcement layout.',
+      },
+      {
+        src: fsi5,
+        label: 'Bandung City Inter-Prison Futsal Tournament',
+        caption: 'Sports tournament videography and highlight reel production.',
+        isReel: true,
+      },
+      {
+        src: fsi6,
+        label: 'UNIBI Internship Program',
+        caption: 'Campus collaboration documentation and feed design.',
+      },
+      {
+        src: fsi7,
+        label: 'Liga Futsal Anak Binaan',
+        caption: 'Community sports documentation photography and graphic layout.',
+      },
+      {
+        src: fsi8,
+        label: 'Kids Olympic 2026',
+        caption: 'Youth sports event videography and reel coverage.',
+        isReel: true,
+      },
+      {
+        src: fsi9,
+        label: 'Sportswear Donation Outreach',
+        caption: 'Community outreach photography and social media storytelling.',
+      },
+      {
+        src: fsi10,
+        label: 'Bali Bulldogs Cup V 2026 Champions',
+        caption: 'Championship team photography and milestone announcement visual.',
+      },
+      {
+        src: fsi11,
+        label: '#FSIChangeMakers',
+        caption: 'Volunteer community spotlight photography and editorial design.',
+      },
+      {
+        src: fsi12,
+        label: 'Community Economic Empowerment',
+        caption: 'Field program documentation photography and social layout.',
+      },
+    ],
+  },
+];
+
+const ExperienceLogoBadge: React.FC<{
+  expId: string;
+  organization: string;
+  isDark: boolean;
+}> = ({
+  expId,
+  organization,
+  isDark,
+}) => {
+  const slotClass =
+    'inline-flex items-center justify-end h-9 sm:h-10 shrink-0 select-none';
+
+  switch (expId) {
+    case '799hi-creatives':
+      return (
+        <div className={slotClass} title={organization}>
+          <img
+            src={STUDIO_799HI_LOGO}
+            alt="799Hi Creatives Logo"
+            width={104}
+            height={26}
+            className="h-6 sm:h-7 w-auto max-w-[108px] object-contain"
+          />
+        </div>
+      );
+    case 'easteria-marketing':
+      return (
+        <div className={slotClass} title={organization}>
+          <img
+            src={easteriaLogo}
+            alt="Easteria Logo"
+            width={104}
+            height={36}
+            className="h-8 sm:h-9 w-auto max-w-[108px] object-contain dark:brightness-125"
+          />
+        </div>
+      );
+    case 'ukor-maranatha':
+      return (
+        <div className={slotClass} title={organization}>
+          <img
+            src={ukorLogo}
+            alt="UKOR Maranatha Logo"
+            width={40}
+            height={40}
+            className="h-9 sm:h-10 w-auto object-contain"
+          />
+        </div>
+      );
+    case 'fisheries-biak':
+      return (
+        <div className={slotClass} title={organization}>
+          <img
+            src={etifaLogo}
+            alt="E-TIFA Logo"
+            width={108}
+            height={34}
+            className="h-7 sm:h-8 w-auto max-w-[112px] object-contain dark:invert dark:opacity-90"
+          />
+        </div>
+      );
+    case 'free-and-safe':
+      return (
+        <div className={slotClass} title={organization}>
+          <img
+            src={isDark ? fsiLogoDark : fsiLogo}
+            alt="Free and Safe Indonesia Foundation Logo"
+            width={116}
+            height={42}
+            className="h-9 sm:h-10 w-auto max-w-[116px] object-contain"
+          />
+        </div>
+      );
+    case 'ps-victor-waang':
+      return (
+        <div className={slotClass} title={organization} aria-label={`${organization} monogram`}>
+          <span className="text-sm sm:text-base font-black tracking-[0.04em] text-[#171412]/80 dark:text-[#F6F4F0]/80">
+            VW
+          </span>
+        </div>
+      );
+    default:
+      return null;
+  }
+};
 
 const PS_VICTOR_MEDIA: GalleryPhoto[] = [
   {
@@ -65,6 +419,185 @@ const PS_VICTOR_MEDIA: GalleryPhoto[] = [
     objectPosition: '50% 42%',
   },
 ];
+
+const PS_VICTOR_JOURNAL_SPREADS: JournalSpread[] = [
+  {
+    id: 'ps-victor-portrait',
+    label: 'Key Visual Portrait',
+    paper: '#272a30',
+    alt: 'Studio portrait for Ps. Victor Waang spiritual media identity',
+    prints: [
+      {
+        src: psVictorPortrait,
+        alt: 'Studio portrait of Ps. Victor Waang',
+        x: 7,
+        y: 8,
+        w: 35,
+        rotate: -1.5,
+        caption: 'Studio Portrait',
+        imagePosition: '50% 18%',
+        aspectRatio: '2/3',
+      },
+      {
+        src: psVictorForeverYoung,
+        alt: 'Forever Young poster preview',
+        x: 60,
+        y: 49,
+        w: 24,
+        rotate: 4,
+        tape: true,
+        caption: 'Series Preview',
+        imagePosition: '50% 25%',
+      },
+    ],
+    notes: [
+      {
+        x: 56,
+        y: 12,
+        w: 36,
+        rotate: 1.5,
+        title: 'Ps. Victor Waang',
+        body: 'Spiritual content direction, portraits, and visual identity.',
+      },
+    ],
+  },
+  {
+    id: 'ps-victor-forever-young',
+    label: 'Forever Young',
+    paper: '#edeae3',
+    alt: 'Forever Young sermon poster and collage typography for Ps. Victor Waang',
+    prints: [
+      {
+        src: psVictorPortrait,
+        alt: 'Key visual studio portrait',
+        x: 10,
+        y: 48,
+        w: 24,
+        rotate: -3.5,
+        tape: true,
+        caption: 'Key Visual',
+        captionTone: 'dark',
+        imagePosition: '50% 18%',
+      },
+      {
+        src: psVictorForeverYoung,
+        alt: 'Forever Young editorial sermon poster',
+        x: 56,
+        y: 5,
+        w: 36,
+        rotate: 1.5,
+        tape: true,
+        aspectRatio: '9/16',
+        imagePosition: '50% 50%',
+      },
+    ],
+    notes: [
+      {
+        x: 6,
+        y: 12,
+        w: 36,
+        rotate: -2,
+        title: 'Forever Young.',
+        body: 'Sermon poster art direction with torn archival collage.',
+      },
+    ],
+  },
+  {
+    id: 'ps-victor-run-in-god',
+    label: 'Run in God',
+    paper: '#e4e0d8',
+    alt: 'Run in God short form reel cover and visual direction for Ps. Victor Waang',
+    prints: [
+      {
+        src: psVictorRunInGod,
+        alt: 'Run in God vertical reel cover',
+        x: 7,
+        y: 5,
+        w: 36,
+        rotate: -1.5,
+        tape: true,
+        aspectRatio: '9/16',
+        imagePosition: '50% 50%',
+      },
+      {
+        src: psVictorPortrait,
+        alt: 'Ps. Victor Waang portrait inset',
+        x: 60,
+        y: 49,
+        w: 24,
+        rotate: -3,
+        caption: 'Identity',
+        imagePosition: '50% 18%',
+      },
+    ],
+    notes: [
+      {
+        x: 56,
+        y: 12,
+        w: 36,
+        rotate: 2,
+        title: 'Run in God',
+        body: 'Short-form reel visual blending vermilion script and film grain.',
+      },
+    ],
+  },
+  {
+    id: 'ps-victor-archive',
+    label: 'Editorial Archive',
+    paper: '#efe8da',
+    alt: 'Complete visual direction archive for Ps. Victor Waang',
+    prints: [
+      {
+        src: psVictorPortrait,
+        alt: 'Studio portrait',
+        x: 5,
+        y: 9,
+        w: 21,
+        rotate: -4,
+        caption: 'Portrait',
+        imagePosition: '50% 18%',
+      },
+      {
+        src: psVictorForeverYoung,
+        alt: 'Forever Young poster',
+        x: 26,
+        y: 34,
+        w: 21,
+        rotate: 3,
+        tape: true,
+        caption: 'Forever Young',
+        captionTone: 'dark',
+        aspectRatio: '2/3',
+        imagePosition: '50% 35%',
+      },
+      {
+        src: psVictorRunInGod,
+        alt: 'Run in God reel visual',
+        x: 55,
+        y: 8,
+        w: 21,
+        rotate: -2.5,
+        tape: true,
+        caption: 'Run in God',
+        captionTone: 'dark',
+        aspectRatio: '2/3',
+        imagePosition: '50% 42%',
+      },
+    ],
+    notes: [
+      {
+        x: 55,
+        y: 63,
+        w: 38,
+        rotate: 1.5,
+        title: 'Spiritual Media',
+        body: 'Video reels, sermon posters, and consistent visual direction.',
+      },
+    ],
+  },
+];
+
+const PS_VICTOR_SPREAD_TO_MEDIA = [0, 1, 2, 0];
 
 const UKOR_MOMENTS: GalleryPhoto[] = [
   {
@@ -123,99 +656,246 @@ const UKOR_MOMENTS: GalleryPhoto[] = [
   },
 ];
 
-const INITIAL_EXPERIENCE_COUNT = 4;
+const UKOR_JOURNAL_SPREADS: JournalSpread[] = [
+  {
+    id: 'inauguration',
+    label: 'Presidential Address',
+    image: ukorSpeech,
+    alt: 'Representing UKOR Maranatha at institutional forum',
+    imagePosition: '50% 35%',
+    paper: '#1b1815',
+    prints: [
+      {
+        src: ukorPodium,
+        alt: 'Official university podium address at Universitas Kristen Maranatha',
+        x: 73,
+        y: 11,
+        w: 21,
+        rotate: 5,
+        caption: 'Maranatha Podium',
+        imagePosition: '50% 58%',
+      },
+    ],
+    notes: [
+      {
+        x: 6,
+        y: 12,
+        w: 25,
+        rotate: -3,
+        title: 'Inauguration',
+        body: 'Stepping up as President of UKOR Maranatha 2025.',
+      },
+    ],
+  },
+  {
+    id: 'tournament-speech',
+    label: 'Tournament Leadership',
+    image: ukorSportsSpeech,
+    alt: 'Opening remarks and leadership speech at UKOR Sports Championship',
+    imagePosition: '50% 24%',
+    paper: '#27231f',
+    prints: [
+      {
+        src: ukorPodium,
+        alt: 'University podium moment with trophies',
+        x: 76,
+        y: 50,
+        w: 19,
+        rotate: 5,
+        tape: true,
+        caption: 'Opening Night',
+        imagePosition: '50% 56%',
+      },
+    ],
+    notes: [
+      {
+        x: 5,
+        y: 62,
+        w: 26,
+        rotate: -2,
+        title: 'Game Day',
+        body: 'Opening remarks and campus championship operations.',
+      },
+    ],
+  },
+  {
+    id: 'ukor-united',
+    label: 'UKORIAN United',
+    image: ukorTeam,
+    alt: 'Official UKOR Core Committee studio team portrait',
+    imagePosition: '50% 42%',
+    paper: '#3c362e',
+    notes: [
+      {
+        x: 4,
+        y: 6,
+        w: 28,
+        rotate: -2,
+        style: 'ink',
+        title: 'UKOR United',
+        body: 'Core committee, 2025.',
+      },
+    ],
+  },
+  {
+    id: 'sport-and-kindness',
+    label: 'Sport & Kindness',
+    image: ukorEvent,
+    alt: 'UKOR Maranatha Sport and Kindness community outreach event',
+    imagePosition: '50% 58%',
+    paper: '#2c2723',
+    prints: [
+      {
+        src: ukorSocial,
+        alt: 'Community outreach moment during Sport and Kindness',
+        x: 74,
+        y: 6,
+        w: 20,
+        rotate: 5,
+        caption: '28 Juni 2025',
+        imagePosition: '50% 25%',
+      },
+    ],
+    notes: [
+      {
+        x: 5,
+        y: 7,
+        w: 27,
+        rotate: -2,
+        title: 'Sport & Kindness',
+        body: 'My body, my power. Community outreach day.',
+      },
+    ],
+  },
+  {
+    id: 'iconic-coaching',
+    label: 'ICONIC 2K25 Coaching',
+    image: ukorCoaching,
+    alt: 'Orientation, coaching, and mentoring new student organization members',
+    imagePosition: '50% 24%',
+    paper: '#2c1e19',
+    prints: [
+      {
+        src: ukorCampTeam,
+        alt: 'ICONIC 2K25 full camp delegation',
+        x: 75,
+        y: 12,
+        w: 20,
+        rotate: 5,
+        tape: true,
+        caption: 'Camp Delegation',
+      },
+    ],
+    notes: [
+      {
+        x: 6,
+        y: 67,
+        w: 30,
+        rotate: -2,
+        style: 'ink',
+        title: 'ICONIC 2K25',
+        body: 'Orientation, coaching, and mentoring new members.',
+      },
+    ],
+  },
+  {
+    id: 'camp-assembly',
+    label: 'ICONIC 2K25 Assembly',
+    image: ukorCampTeam,
+    alt: 'Together as Champion, full UKOR committee and camp delegation',
+    imagePosition: '50% 52%',
+    paper: '#2c241d',
+    prints: [
+      {
+        src: ukorTeamSelfie,
+        alt: 'UKOR core committee and leadership team bonding selfie',
+        x: 75,
+        y: 5,
+        w: 19,
+        rotate: 4,
+        caption: 'Committee Energy',
+        imagePosition: '50% 40%',
+      },
+    ],
+    notes: [
+      {
+        x: 6,
+        y: 6,
+        w: 34,
+        rotate: -1,
+        style: 'ink',
+        title: 'Together as Champion',
+        body: 'Full UKOR 2025 camp delegation.',
+      },
+    ],
+  },
+  {
+    id: 'year-in-frames',
+    label: 'Year in Frames',
+    paper: '#efe8da',
+    alt: 'Scrapbook collage of UKOR Maranatha 2025 highlights',
+    prints: [
+      {
+        src: ukorPodium,
+        alt: 'Presidential podium address',
+        x: 6,
+        y: 10,
+        w: 21,
+        rotate: -4,
+        caption: 'Inauguration',
+        imagePosition: '50% 56%',
+      },
+      {
+        src: ukorTeamSelfie,
+        alt: 'UKOR crew bonding selfie',
+        x: 25,
+        y: 42,
+        w: 21,
+        rotate: 4,
+        caption: 'UKOR Crew',
+        imagePosition: '50% 40%',
+      },
+      {
+        src: ukorSocial,
+        alt: 'Sport and Kindness community moment',
+        x: 56,
+        y: 8,
+        w: 21,
+        rotate: 3,
+        tape: true,
+        caption: 'Outreach',
+        captionTone: 'dark',
+        imagePosition: '50% 24%',
+      },
+    ],
+    notes: [
+      {
+        x: 56,
+        y: 60,
+        w: 36,
+        rotate: -2,
+        title: 'UKOR Maranatha 2025',
+        body: 'One full year of sports, leadership, and brotherhood.',
+      },
+    ],
+  },
+];
+
+const UKOR_SPREAD_TO_MOMENT = [0, 1, 2, 7, 3, 4, 5];
 
 interface LightboxState {
   eyebrow: string;
   footerNote: string;
   photos: GalleryPhoto[];
   index: number;
+  largePortrait?: boolean;
 }
-
-interface ParallaxPhotoFrameProps {
-  photo: GalleryPhoto;
-  aspectClass: string;
-  colIndex: number;
-  progress: MotionValue<number>;
-  reducedMotion: boolean;
-  indexLabel?: string;
-  showCaptionBelow?: boolean;
-  onClick: () => void;
-}
-
-const ParallaxPhotoFrame: React.FC<ParallaxPhotoFrameProps> = ({
-  photo,
-  aspectClass,
-  colIndex,
-  progress,
-  reducedMotion,
-  indexLabel,
-  showCaptionBelow = false,
-  onClick,
-}) => {
-  const columnShift = (colIndex % 3) * 12;
-  const cardY = useTransform(
-    progress,
-    [0, 1],
-    reducedMotion ? [0, 0] : [18 + columnShift, -(12 + columnShift * 0.4)]
-  );
-  const innerY = useTransform(progress, [0, 1], reducedMotion ? [0, 0] : [-14, 14]);
-
-  return (
-    <motion.figure
-      style={{ y: cardY }}
-      className="space-y-2.5 will-change-transform"
-    >
-      <button
-        type="button"
-        onClick={onClick}
-        data-cursor="VIEW"
-        aria-label={`Inspect ${photo.label}`}
-        className={`group relative block ${aspectClass} w-full overflow-hidden rounded-[8px] border border-[#E3DDD3] dark:border-white/10 bg-[#171412] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]`}
-      >
-        <motion.img
-          src={photo.src}
-          alt={photo.label}
-          width={640}
-          height={480}
-          style={{
-            objectPosition: photo.objectPosition ?? '50% 50%',
-            y: innerY,
-            scale: reducedMotion ? 1 : 1.09,
-          }}
-          className="size-full object-cover will-change-transform"
-          loading="lazy"
-        />
-
-        {indexLabel && (
-          <span className="pointer-events-none absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-[#171412]/80 text-[#F6F4F0] text-[10px] font-mono tracking-[0.14em] uppercase border border-white/15">
-            {indexLabel}
-          </span>
-        )}
-      </button>
-
-      {showCaptionBelow && (
-        <figcaption className="px-0.5 min-w-0">
-          <p className="text-xs font-bold text-[#171412] dark:text-[#F6F4F0] truncate">
-            {photo.label}
-          </p>
-          {photo.role && (
-            <p className="text-[11px] font-mono text-[#77716E] dark:text-[#A8A29E] truncate">
-              {photo.role}
-            </p>
-          )}
-        </figcaption>
-      )}
-    </motion.figure>
-  );
-};
 
 interface ExperienceParallaxRowProps {
   exp: ExperienceItem;
   index: number;
+  isDark: boolean;
   reducedMotion: boolean;
-  showAllUkorPhotos: boolean;
-  onToggleUkorPhotos: () => void;
   onOpenLightbox: (state: LightboxState) => void;
   onOpenCaseStudyById?: (projectId: string) => void;
   onJumpToStudioArchive?: () => void;
@@ -224,9 +904,8 @@ interface ExperienceParallaxRowProps {
 const ExperienceParallaxRow: React.FC<ExperienceParallaxRowProps> = ({
   exp,
   index,
+  isDark,
   reducedMotion,
-  showAllUkorPhotos,
-  onToggleUkorPhotos,
   onOpenLightbox,
   onOpenCaseStudyById,
   onJumpToStudioArchive,
@@ -266,19 +945,7 @@ const ExperienceParallaxRow: React.FC<ExperienceParallaxRowProps> = ({
     reducedMotion ? [1, 1] : [0.22, 1]
   );
 
-  const visibleUkorPhotos = showAllUkorPhotos ? UKOR_MOMENTS : UKOR_MOMENTS.slice(0, 3);
   const formattedNumber = String(index + 1).padStart(2, '0');
-
-  const scrollToStudioArchive = () => {
-    if (onJumpToStudioArchive) {
-      onJumpToStudioArchive();
-      return;
-    }
-    const el = document.querySelector('#studio-archive');
-    if (el) {
-      el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-    }
-  };
 
   return (
     <article
@@ -321,13 +988,20 @@ const ExperienceParallaxRow: React.FC<ExperienceParallaxRowProps> = ({
           className="lg:col-span-9 space-y-4 will-change-transform"
         >
           <div className="space-y-2">
-            <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-3">
-              <h3 className="text-2xl sm:text-3xl font-black text-[#171412] dark:text-[#F6F4F0] tracking-[-0.025em] uppercase leading-tight">
-                {exp.role}
-              </h3>
-              <span className="text-sm sm:text-base font-medium text-[#77716E] dark:text-[#A8A29E]">
-                at {exp.organization}
-              </span>
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-3 min-w-0">
+                <h3 className="text-2xl sm:text-3xl font-black text-[#171412] dark:text-[#F6F4F0] tracking-[-0.025em] uppercase leading-tight">
+                  {exp.role}
+                </h3>
+                <span className="text-sm sm:text-base font-medium text-[#77716E] dark:text-[#A8A29E]">
+                  at {exp.organization}
+                </span>
+              </div>
+              <ExperienceLogoBadge
+                expId={exp.id}
+                organization={exp.organization}
+                isDark={isDark}
+              />
             </div>
 
             <p className="text-sm sm:text-[15px] text-[#77716E] dark:text-[#A8A29E] max-w-2xl leading-relaxed">
@@ -341,33 +1015,62 @@ const ExperienceParallaxRow: React.FC<ExperienceParallaxRowProps> = ({
             )}
           </div>
 
-          {/* 799Hi Creatives: Clean Direct Cross-Link to Selected Work Studio Showcase (Zero Duplication) */}
+          {/* 799Hi Creatives: Interactive 3D Journal Spread Carousel (7 Shipped Client Websites) */}
           {exp.id === '799hi-creatives' && (
-            <div className="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2">
-              <img
-                src={STUDIO_799HI_LOGO}
-                alt="799Hi Creatives Logo"
-                width={100}
-                height={20}
-                className="h-5 w-auto object-contain"
-              />
-              <button
-                type="button"
-                onClick={scrollToStudioArchive}
-                className="inline-flex items-center gap-1.5 min-h-[44px] text-[11px] font-mono uppercase tracking-[0.16em] text-[#171412] dark:text-[#F6F4F0] hover:text-[#FF4829] dark:hover:text-[#FF4829] font-semibold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829] rounded"
-              >
-                <span>Lihat 7 Karya di Selected Work</span>
-                <ArrowDownRight className="w-3.5 h-3.5 text-[#FF4829]" aria-hidden="true" />
-              </button>
-              <a
-                href="https://799hi.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 min-h-[44px] text-[11px] font-mono uppercase tracking-[0.16em] text-[#77716E] dark:text-[#A8A29E] hover:text-[#FF4829] transition-colors"
-              >
-                <span>799hi.vercel.app</span>
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
+            <div className="pt-2 space-y-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#77716E] dark:text-[#A8A29E]">
+                    {STUDIO_799HI_SITES.length} Shipped Websites
+                  </span>
+                  <a
+                    href="https://799hi.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 min-h-[44px] text-[11px] font-mono uppercase tracking-[0.16em] text-[#171412] dark:text-[#F6F4F0] hover:text-[#FF4829] transition-colors"
+                  >
+                    <span>799hi.vercel.app</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#FF4829]" aria-hidden="true" />
+                  </a>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenLightbox({
+                      eyebrow: '799HI CREATIVES · CLIENT WEBSITES',
+                      footerNote: 'Founder & Web Developer · 799hi.vercel.app',
+                      photos: STUDIO_799HI_MEDIA,
+                      index: 0,
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 min-h-[44px] text-[11px] font-mono uppercase tracking-[0.16em] text-[#FF4829] hover:text-[#171412] dark:hover:text-[#F6F4F0] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829] rounded"
+                >
+                  <span>Lihat Semua Preview ({STUDIO_799HI_SITES.length})</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
+
+              <div className="overflow-hidden rounded-[12px] border border-[#E3DDD3] dark:border-white/10 shadow-[0_14px_34px_rgba(23,20,18,0.06)] dark:shadow-[0_14px_34px_rgba(0,0,0,0.28)]">
+                <JournalSpreadCarousel
+                  spreads={STUDIO_799HI_JOURNAL_SPREADS}
+                  title="799Hi Creatives Client Websites"
+                  theme={isDark ? 'dark' : 'light'}
+                  hideChrome
+                  height="clamp(340px, 46vw, 490px)"
+                  initialIndex={2}
+                  autoPlay={3600}
+                  footerHint="Drag or click pages · Tap center to zoom"
+                  onActiveSpreadClick={(spreadIdx) =>
+                    onOpenLightbox({
+                      eyebrow: '799HI CREATIVES · CLIENT WEBSITES',
+                      footerNote: 'Founder & Web Developer · 799hi.vercel.app',
+                      photos: STUDIO_799HI_MEDIA,
+                      index: spreadIdx,
+                    })
+                  }
+                />
+              </div>
             </div>
           )}
 
@@ -396,90 +1099,137 @@ const ExperienceParallaxRow: React.FC<ExperienceParallaxRowProps> = ({
             </div>
           )}
 
-          {/* Ps. Victor Waang: Unique Editorial Media (Not Duplicated in Selected Work) */}
+          {/* Free and Safe Indonesia Foundation: Interactive Animated Smartphone Showcase (Bowlah! & FSI Official) */}
+          {exp.id === 'free-and-safe' && (
+            <div className="pt-2">
+              <SocialPhoneShowcase
+                accounts={FREE_AND_SAFE_ACCOUNTS}
+                isDark={isDark}
+                reducedMotion={reducedMotion}
+                onSelectPost={(account, postIndex) =>
+                  onOpenLightbox({
+                    eyebrow: `${account.name.toUpperCase()} · @${account.handle.toUpperCase()}`,
+                    footerNote: `${account.category} · Creative Design, Photo & Reels`,
+                    photos: account.posts.map((post) => ({
+                      src: post.src,
+                      label: post.label,
+                      caption: post.caption,
+                      liveUrl: account.instagramUrl,
+                    })),
+                    index: postIndex,
+                    largePortrait: true,
+                  })
+                }
+                onOpenAllPosts={(account) =>
+                  onOpenLightbox({
+                    eyebrow: `${account.name.toUpperCase()} · @${account.handle.toUpperCase()}`,
+                    footerNote: `${account.category} · Creative Design, Photo & Reels`,
+                    photos: account.posts.map((post) => ({
+                      src: post.src,
+                      label: post.label,
+                      caption: post.caption,
+                      liveUrl: account.instagramUrl,
+                    })),
+                    index: 0,
+                    largePortrait: true,
+                  })
+                }
+              />
+            </div>
+          )}
+
+          {/* Ps. Victor Waang: Interactive 3D Journal Spread Carousel */}
           {exp.id === 'ps-victor-waang' && (
-            <div className="pt-2 pb-3 grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-5 max-w-3xl">
-              {PS_VICTOR_MEDIA.map((item, mediaIdx) => (
-                <ParallaxPhotoFrame
-                  key={item.label}
-                  photo={item}
-                  aspectClass="aspect-[2/3]"
-                  colIndex={mediaIdx}
-                  progress={smoothProgress}
-                  reducedMotion={reducedMotion}
-                  indexLabel={String(mediaIdx + 1).padStart(2, '0')}
-                  showCaptionBelow
+            <div className="pt-2 space-y-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#77716E] dark:text-[#A8A29E]">
+                  {PS_VICTOR_MEDIA.length} Editorial Visuals · {PS_VICTOR_JOURNAL_SPREADS.length} Journal Spreads
+                </span>
+
+                <button
+                  type="button"
                   onClick={() =>
                     onOpenLightbox({
                       eyebrow: 'SPIRITUAL MEDIA · PS. VICTOR WAANG',
                       footerNote: 'Spiritual Content Editor · Video Reels & Editorial Posters',
                       photos: PS_VICTOR_MEDIA,
-                      index: mediaIdx,
+                      index: 0,
                     })
                   }
-                />
-              ))}
-            </div>
-          )}
-
-          {/* UKOR Maranatha: Unique Organization Leadership Proof */}
-          {exp.id === 'ukor-maranatha' && (
-            <div className="pt-2 space-y-3.5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 shrink-0 rounded-[6px] flex items-center justify-center bg-[#FBF9F5] dark:bg-white/10 border border-[#E3DDD3] dark:border-white/10 p-1">
-                    <img
-                      src={ukorLogo}
-                      alt="UKOR Maranatha Logo"
-                      width={32}
-                      height={32}
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#77716E] dark:text-[#A8A29E]">
-                    {UKOR_MOMENTS.length} Leadership Moments
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={onToggleUkorPhotos}
-                  aria-expanded={showAllUkorPhotos}
                   className="inline-flex items-center gap-1.5 min-h-[44px] text-[11px] font-mono uppercase tracking-[0.16em] text-[#FF4829] hover:text-[#171412] dark:hover:text-[#F6F4F0] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829] rounded"
                 >
-                  <span>
-                    {showAllUkorPhotos
-                      ? 'Tampilkan Lebih Sedikit'
-                      : `Tampilkan Lebih Banyak (+${UKOR_MOMENTS.length - 3} Foto)`}
-                  </span>
-                  {showAllUkorPhotos ? (
-                    <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
-                  ) : (
-                    <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
-                  )}
+                  <span>Lihat Semua Foto ({PS_VICTOR_MEDIA.length})</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="pb-3 grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-5">
-                {visibleUkorPhotos.map((moment, photoIdx) => (
-                  <ParallaxPhotoFrame
-                    key={moment.label}
-                    photo={moment}
-                    aspectClass="aspect-[4/3]"
-                    colIndex={photoIdx}
-                    progress={smoothProgress}
-                    reducedMotion={reducedMotion}
-                    showCaptionBelow
-                    onClick={() =>
-                      onOpenLightbox({
-                        eyebrow: 'UKOR MARANATHA MOMENTS',
-                        footerNote: 'Unit Kegiatan Olahraga · Universitas Kristen Maranatha',
-                        photos: UKOR_MOMENTS,
-                        index: photoIdx,
-                      })
-                    }
-                  />
-                ))}
+              <div className="overflow-hidden rounded-[12px] border border-[#E3DDD3] dark:border-white/10 shadow-[0_14px_34px_rgba(23,20,18,0.06)] dark:shadow-[0_14px_34px_rgba(0,0,0,0.28)]">
+                <JournalSpreadCarousel
+                  spreads={PS_VICTOR_JOURNAL_SPREADS}
+                  title="Ps. Victor Waang Visual Lookbook"
+                  theme={isDark ? 'dark' : 'light'}
+                  hideChrome
+                  height="clamp(340px, 46vw, 490px)"
+                  initialIndex={1}
+                  autoPlay={3800}
+                  footerHint="Drag or click pages · Tap center to zoom"
+                  onActiveSpreadClick={(spreadIdx) =>
+                    onOpenLightbox({
+                      eyebrow: 'SPIRITUAL MEDIA · PS. VICTOR WAANG',
+                      footerNote: 'Spiritual Content Editor · Video Reels & Editorial Posters',
+                      photos: PS_VICTOR_MEDIA,
+                      index: PS_VICTOR_SPREAD_TO_MEDIA[spreadIdx] ?? 0,
+                    })
+                  }
+                />
+              </div>
+            </div>
+          )}
+
+          {/* UKOR Maranatha: Interactive 3D Journal Spread Carousel (All 9 Leadership Photos) */}
+          {exp.id === 'ukor-maranatha' && (
+            <div className="pt-2 space-y-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#77716E] dark:text-[#A8A29E]">
+                  {UKOR_MOMENTS.length} Leadership Moments · {UKOR_JOURNAL_SPREADS.length} Journal Spreads
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenLightbox({
+                      eyebrow: 'UKOR MARANATHA MOMENTS',
+                      footerNote: 'Unit Kegiatan Olahraga · Universitas Kristen Maranatha',
+                      photos: UKOR_MOMENTS,
+                      index: 0,
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 min-h-[44px] text-[11px] font-mono uppercase tracking-[0.16em] text-[#FF4829] hover:text-[#171412] dark:hover:text-[#F6F4F0] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829] rounded"
+                >
+                  <span>Lihat Semua Foto ({UKOR_MOMENTS.length})</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
+
+              <div className="overflow-hidden rounded-[12px] border border-[#E3DDD3] dark:border-white/10 shadow-[0_14px_34px_rgba(23,20,18,0.06)] dark:shadow-[0_14px_34px_rgba(0,0,0,0.28)]">
+                <JournalSpreadCarousel
+                  spreads={UKOR_JOURNAL_SPREADS}
+                  title="UKOR Maranatha 2025 Journal"
+                  theme={isDark ? 'dark' : 'light'}
+                  hideChrome
+                  height="clamp(340px, 46vw, 490px)"
+                  initialIndex={2}
+                  autoPlay={3400}
+                  footerHint="Drag or click pages · Tap center to zoom"
+                  onActiveSpreadClick={(spreadIdx) =>
+                    onOpenLightbox({
+                      eyebrow: 'UKOR MARANATHA MOMENTS',
+                      footerNote: 'Unit Kegiatan Olahraga · Universitas Kristen Maranatha',
+                      photos: UKOR_MOMENTS,
+                      index: UKOR_SPREAD_TO_MOMENT[spreadIdx] ?? 0,
+                    })
+                  }
+                />
               </div>
             </div>
           )}
@@ -514,16 +1264,11 @@ export const Experience: React.FC<ExperienceProps> = ({
   onJumpToStudioArchive,
   embedded = false,
 }) => {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
-  const [showAllExperiences, setShowAllExperiences] = useState(false);
-  const [showAllUkorPhotos, setShowAllUkorPhotos] = useState(false);
   const timelineContainerRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion() ?? false;
-
-  const hasMoreExperiences = EXPERIENCES.length > INITIAL_EXPERIENCE_COUNT;
-  const visibleExperiences = showAllExperiences
-    ? EXPERIENCES
-    : EXPERIENCES.slice(0, INITIAL_EXPERIENCE_COUNT);
 
   const { scrollYProgress } = useScroll({
     target: timelineContainerRef,
@@ -606,14 +1351,13 @@ export const Experience: React.FC<ExperienceProps> = ({
           />
 
           <div>
-            {visibleExperiences.map((exp, idx) => (
+            {EXPERIENCES.map((exp, idx) => (
               <ExperienceParallaxRow
                 key={exp.id}
                 exp={exp}
                 index={idx}
+                isDark={isDark}
                 reducedMotion={prefersReducedMotion}
-                showAllUkorPhotos={showAllUkorPhotos}
-                onToggleUkorPhotos={() => setShowAllUkorPhotos((prev) => !prev)}
                 onOpenLightbox={setLightbox}
                 onOpenCaseStudyById={onOpenCaseStudyById}
                 onJumpToStudioArchive={onJumpToStudioArchive}
@@ -621,34 +1365,6 @@ export const Experience: React.FC<ExperienceProps> = ({
             ))}
           </div>
         </div>
-
-        {/* Clean "Tampilkan Lebih Banyak" Toggle When More Than 4 Work Experiences */}
-        {hasMoreExperiences && (
-          <div className="mt-6 pt-8 border-t border-[#E3DDD3] dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#77716E] dark:text-[#A8A29E]">
-              Menampilkan {visibleExperiences.length} dari {EXPERIENCES.length} Work Experience
-            </span>
-
-            <button
-              type="button"
-              id="toggle-more-experience-btn"
-              onClick={() => setShowAllExperiences((prev) => !prev)}
-              aria-expanded={showAllExperiences}
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-full border border-[#171412]/30 dark:border-white/25 bg-[#FBF9F5] dark:bg-[#1C1917] text-[#171412] dark:text-[#F6F4F0] hover:border-[#FF4829] hover:text-[#FF4829] dark:hover:border-[#FF4829] dark:hover:text-[#FF4829] text-xs font-semibold tracking-[0.12em] uppercase transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
-            >
-              <span>
-                {showAllExperiences
-                  ? 'Tampilkan Lebih Sedikit'
-                  : `Tampilkan Lebih Banyak (+${EXPERIENCES.length - INITIAL_EXPERIENCE_COUNT} Pengalaman)`}
-              </span>
-              {showAllExperiences ? (
-                <ChevronUp className="w-4 h-4" aria-hidden="true" />
-              ) : (
-                <ChevronDown className="w-4 h-4" aria-hidden="true" />
-              )}
-            </button>
-          </div>
-        )}
       </div>
 
       {/* Unified Clean Editorial Lightbox (Ps. Victor & UKOR Leadership Photos) */}
@@ -724,7 +1440,11 @@ export const Experience: React.FC<ExperienceProps> = ({
                 <img
                   src={activePhoto.src}
                   alt={activePhoto.label}
-                  className="max-h-[75vh] w-auto max-w-full object-contain rounded-[6px] border border-white/10 shadow-2xl"
+                  className={
+                    lightbox.largePortrait
+                      ? 'h-[66vh] sm:h-[74vh] w-auto max-w-[90vw] object-contain rounded-[8px] border border-white/10 shadow-2xl'
+                      : 'max-h-[75vh] w-auto max-w-full object-contain rounded-[6px] border border-white/10 shadow-2xl'
+                  }
                 />
               </motion.div>
 
@@ -758,9 +1478,26 @@ export const Experience: React.FC<ExperienceProps> = ({
                   {activePhoto.caption}
                 </p>
               </div>
-              <span className="text-[11px] font-mono text-white/50 shrink-0">
-                {lightbox.footerNote}
-              </span>
+              <div className="flex items-center gap-4 shrink-0">
+                {activePhoto.liveUrl && (
+                  <a
+                    href={activePhoto.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FF4829] hover:bg-[#ff5f43] text-white text-[11px] font-mono uppercase tracking-[0.14em] font-semibold transition-colors"
+                  >
+                    <span>
+                      {activePhoto.liveUrl.includes('instagram.com')
+                        ? 'Buka Instagram'
+                        : 'Kunjungi Website'}
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                )}
+                <span className="text-[11px] font-mono text-white/50">
+                  {lightbox.footerNote}
+                </span>
+              </div>
             </div>
           </motion.div>
         )}

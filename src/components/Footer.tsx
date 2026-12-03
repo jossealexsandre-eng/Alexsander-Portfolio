@@ -14,38 +14,20 @@ const BANGPENOM_CREW: CrewMember[] = [
 
 const FOOTER_COLUMNS: FooterColumn[] = [
   {
-    title: 'Explore',
+    title: 'Navigate',
     links: [
       { label: 'About', href: '#about' },
       { label: 'Photography', href: '#creative' },
       { label: 'Experience', href: '#experience' },
-      { label: 'Achievement', href: '#achievement' },
-    ],
-  },
-  {
-    title: 'Selected Work',
-    links: [
-      { label: 'E-TIFA Fisheries', href: '#work' },
-      { label: 'Maranatha Pro League', href: '#work' },
-      { label: 'Easteria Biak', href: '#work' },
-      { label: 'Skills', href: '#skills' },
-    ],
-  },
-  {
-    title: 'Creative',
-    links: [
-      { label: '@bangpenom', href: PERSONAL_INFO.socials.personalInstagram.url, external: true },
-      { label: '@alxv.films', href: PERSONAL_INFO.socials.photographyInstagram.url, external: true },
-      { label: 'Easteria IG', href: 'https://instagram.com/hello.easteria', external: true },
-      { label: 'Work Experience', href: '#experience' },
+      { label: 'Selected Work', href: '#work' },
     ],
   },
   {
     title: 'Connect',
     links: [
-      { label: 'Send a Message', href: '#contact' },
+      { label: '@bangpenom', href: PERSONAL_INFO.socials.personalInstagram.url, external: true },
+      { label: '@alxv.films', href: PERSONAL_INFO.socials.photographyInstagram.url, external: true },
       { label: 'LinkedIn', href: PERSONAL_INFO.socials.linkedin.url, external: true },
-      { label: 'Email Directly', href: `mailto:${PERSONAL_INFO.email}` },
       { label: 'Download CV', href: '/CV_Alexsander_Josse_Sulistio.pdf' },
     ],
   },
@@ -60,13 +42,13 @@ export const Footer: React.FC = () => {
       <DoodleCrewFooter
         wordmark="BANGPENOM"
         brand="bangpenom"
-        blurb="Alexsander Josse, Creative Technologist & Visual Storyteller crafting web systems, photography, and digital brand experiences between Bandung & Biak, Papua."
+        blurb="Alexsander Josse Sulistio, Creative Technologist & Visual Storyteller between Bandung & Biak, Papua."
         tagline=""
         columns={FOOTER_COLUMNS}
         actions={[]}
         crew={BANGPENOM_CREW}
-        doodles={['flame', 'star', 'sparkle', 'bolt', 'heart', 'plane', 'spiral']}
-        doodleCount={10}
+        doodles={['star', 'sparkle', 'plane']}
+        doodleCount={3}
         palette={
           isDark
             ? { background: '#141210', ink: '#F6F4F0', accent: '#FF4829' }
@@ -74,15 +56,11 @@ export const Footer: React.FC = () => {
         }
         fontFamily="'Inter', 'Arial Black', sans-serif"
         serifFamily="'Figtree', Georgia, serif"
-        copyright="© 2026 BANGPENOM · Alexsander Josse Sulistio. Bandung & Biak, Papua."
+        copyright="© 2026 BANGPENOM · Alexsander Josse Sulistio."
         legal={[]}
-        socials={[
-          { label: '@bangpenom', href: PERSONAL_INFO.socials.personalInstagram.url, external: true },
-          { label: '@alxv.films', href: PERSONAL_INFO.socials.photographyInstagram.url, external: true },
-          { label: 'LinkedIn', href: PERSONAL_INFO.socials.linkedin.url, external: true },
-        ]}
+        socials={[]}
         backToTop
-        height="520px"
+        height="420px"
       />
     </div>
   );

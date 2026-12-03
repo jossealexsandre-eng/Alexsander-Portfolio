@@ -66,7 +66,7 @@ export const CreativeGallery: React.FC = () => {
       <div className="relative z-0">
         <Endless
           images={corridorImages}
-          eyebrow="03 / THROUGH MY LENS"
+          eyebrow=""
           title="Photography"
           titlePosition="top"
           caption=""
@@ -90,14 +90,9 @@ export const CreativeGallery: React.FC = () => {
       {/* Compact Control Bar: Expand Full Archive ("Tampilkan Lebih Banyak") + @alxv.films Link */}
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-8 md:py-10">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <span className="text-[11px] font-mono tracking-[0.22em] text-[#FF4829] uppercase font-medium block">
-              03 / Visual Archive · {GALLERY_ITEMS.length} Curated Frames
-            </span>
-            <p className="text-sm sm:text-base text-[#77716E] dark:text-[#A8A29E]">
-              Jelajahi koleksi fotografi pilihan atau buka arsip lengkap untuk melihat detail tiap frame.
-            </p>
-          </div>
+          <p className="text-sm sm:text-base text-[#77716E] dark:text-[#A8A29E]">
+            Jelajahi koleksi fotografi pilihan atau buka arsip lengkap untuk melihat detail tiap frame.
+          </p>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button

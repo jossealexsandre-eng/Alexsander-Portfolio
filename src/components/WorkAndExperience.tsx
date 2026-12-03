@@ -15,8 +15,8 @@ interface WorkAndExperienceProps {
 }
 
 const TABS: { id: WorkExperienceTab; label: string; count: number }[] = [
-  { id: 'work', label: 'Selected Work', count: PROJECTS.length },
   { id: 'experience', label: 'Work Experience', count: EXPERIENCES.length },
+  { id: 'work', label: 'Selected Work', count: PROJECTS.length },
 ];
 
 export const WorkAndExperience: React.FC<WorkAndExperienceProps> = ({
@@ -27,16 +27,6 @@ export const WorkAndExperience: React.FC<WorkAndExperienceProps> = ({
 }) => {
   const prefersReducedMotion = useReducedMotion() ?? false;
 
-  const handleJumpToStudioArchive = () => {
-    onChangeTab('work');
-    window.setTimeout(() => {
-      const el = document.querySelector('#studio-archive');
-      if (el) {
-        el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-      }
-    }, 120);
-  };
-
   return (
     <section
       id="work"
@@ -46,26 +36,23 @@ export const WorkAndExperience: React.FC<WorkAndExperienceProps> = ({
       <span id="experience" aria-hidden="true" className="block scroll-mt-16" />
 
       {/* Unified Editorial Hub Header & Tab Switcher */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12 pt-14 md:pt-20 pb-6 md:pb-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#E3DDD3] dark:border-white/10">
-          <div className="space-y-2.5 max-w-2xl">
-            <span className="text-[11px] font-mono tracking-[0.22em] text-[#FF4829] uppercase font-medium block">
-              04 / WORK &amp; EXPERIENCE
-            </span>
+      <div className="max-w-7xl mx-auto px-6 md:px-12 pt-14 md:pt-18 pb-3 md:pb-4">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-5 border-b border-[#E3DDD3] dark:border-white/10">
+          <div className="space-y-2 max-w-2xl">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#171412] dark:text-[#F6F4F0] tracking-[-0.03em] uppercase leading-[0.98]">
-              Work &amp; Experience
+              Experience &amp; Work
             </h2>
             <p className="text-sm sm:text-[15px] text-[#77716E] dark:text-[#A8A29E] leading-relaxed">
-              {activeTab === 'work'
-                ? 'Shipped digital systems, brand campaigns, and studio client websites.'
-                : 'Roles and leadership across web studios, digital marketing, visual media, and organizations.'}
+              {activeTab === 'experience'
+                ? 'Roles and leadership across web studios, digital marketing, visual media, and organizations.'
+                : 'Shipped digital systems, brand campaigns, and studio client websites.'}
             </p>
           </div>
 
           {/* Editorial Animated Tab Switcher */}
           <div
             role="tablist"
-            aria-label="Switch between Selected Work and Work Experience"
+            aria-label="Switch between Work Experience and Selected Work"
             className="inline-flex items-center p-1.5 rounded-full bg-[#EFE9DF] dark:bg-[#1C1917] border border-[#E3DDD3] dark:border-white/10 self-start lg:self-end shrink-0"
           >
             {TABS.map((tab) => {
@@ -142,7 +129,6 @@ export const WorkAndExperience: React.FC<WorkAndExperienceProps> = ({
             <Experience
               embedded
               onOpenCaseStudyById={onOpenCaseStudyById}
-              onJumpToStudioArchive={handleJumpToStudioArchive}
             />
           </motion.div>
         )}
